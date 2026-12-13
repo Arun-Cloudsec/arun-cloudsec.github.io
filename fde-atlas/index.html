@@ -179,18 +179,108 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 <style>
 #path{background:var(--ink);color:var(--bg)}#path .mute{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;margin-top:22px;background:color-mix(in srgb,var(--bg) 25%,transparent)}
-.steps div{background:var(--ink);padding:22px}.steps b{display:block;color:var(--acc);font-size:22px;font-weight:600;margin-bottom:8px}
-.steps a{color:var(--bg)}
+#path a{color:var(--bg)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px;margin-top:22px;background:color-mix(in srgb,var(--bg) 25%,transparent)}
+.pg>div{background:var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px}
+.pg .ph2{color:var(--acc);font-size:22px;font-weight:600}.pg .goal{font-size:15px}
+.pg details{border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);padding-top:10px}
+.pg summary{cursor:pointer;font-weight:600;min-height:32px;list-style-position:outside}
+.pg ul{margin:8px 0 0;padding-left:18px}.pg li{margin:5px 0;font-size:15px}
+.pg .done{margin-top:auto;border:1px solid var(--acc);border-radius:4px;padding:10px 12px;font-size:15px}
+.pg .done b{color:var(--acc)}
+.base{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.base div{border-left:3px solid var(--acc);padding:6px 0 6px 12px;font-size:15px}
 </style>
 <section class="band" id="path"><div class="in">
 <h2>A 90-day route into an FDE role</h2>
-<div class="steps">
- <div><b>Days 1–30 · Build</b>Ship one small agent end to end on a real API: tool calling, an MCP server, logging and a basic eval. Free courses: <a href="https://academy.claude.com/courses/building-with-the-claude-api">Building with the Claude API</a>, <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Introduction to MCP</a>.</div>
- <div><b>Days 31–60 · Deploy</b>Put it behind real identity (OAuth or SSO), on a cloud you know, with secrets, logging and a cost view. Write a one-page design note a customer CISO would sign off.</div>
- <div><b>Days 61–90 · Show</b>Turn it into a case study: the problem, what you built, before-and-after numbers. Practise the customer-simulation interview: scope a vague ask in 20 minutes, then whiteboard it.</div>
+<p class="mute" style="margin-top:10px;max-width:72ch">A week-by-week baseline: what to learn, what to build and how you know you're done. Open each week for the detail. Already strong in one area? Skip ahead, but still produce the "done when" evidence, because that is what interviewers ask to see.</p>
+<div class="pg">
+ <div>
+  <span class="ph2">Days 1–30 · Build</span>
+  <p class="goal">Goal: ship one small, working AI agent end to end, on a real model API.</p>
+  <details open><summary>Week 1 · Coding and tooling basics</summary><ul>
+   <li>Python (or TypeScript): functions, classes, virtual environments, packages</li>
+   <li>Git and GitHub: branches, pull requests, a clean README</li>
+   <li>Call a REST API, parse JSON, handle errors and retries</li>
+   <li>Keep API keys in environment variables, never in code</li></ul></details>
+  <details><summary>Week 2 · How LLMs work in practice</summary><ul>
+   <li>System prompts, user prompts and examples (few-shot)</li>
+   <li>Structured output: get reliable JSON back</li>
+   <li>Tool or function calling: let the model call your code</li>
+   <li>Tokens, context limits, latency and cost per call</li></ul></details>
+  <details><summary>Week 3 · Agents, MCP and RAG</summary><ul>
+   <li>The agent loop: plan, call a tool, read the result, decide the next step</li>
+   <li>Build a small MCP server with two tools (for example, search documents and create a ticket)</li>
+   <li>RAG basics: chunking, embeddings, retrieval and citing sources</li>
+   <li>Pick a real use case: answering policy questions, triaging tickets, summarising contracts</li></ul></details>
+  <details><summary>Week 4 · Evals and logging</summary><ul>
+   <li>Write 20–30 test cases with the expected answer</li>
+   <li>Measure accuracy, then fix the top three failure types</li>
+   <li>Log every call: prompt, tool used, latency, tokens and cost</li>
+   <li>Draw a simple architecture diagram</li></ul></details>
+  <p class="done"><b>Done when:</b> the agent is in a public GitHub repo with a README, a diagram and eval results. Free courses: <a href="https://academy.claude.com/courses/building-with-the-claude-api">Building with the Claude API</a>, <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Introduction to MCP</a>, <a href="https://academy.claude.com/courses/introduction-to-evals">Introduction to evals</a>.</p>
+ </div>
+ <div>
+  <span class="ph2">Days 31–60 · Deploy</span>
+  <p class="goal">Goal: run it the way a bank or government customer would accept in production.</p>
+  <details open><summary>Week 5 · Cloud deployment</summary><ul>
+   <li>Package it in a container (Docker)</li>
+   <li>Deploy on AWS, Azure or GCP (for example ECS, App Service or Cloud Run)</li>
+   <li>Automate build and deploy with GitHub Actions (CI/CD)</li>
+   <li>Separate dev and prod settings</li></ul></details>
+  <details><summary>Week 6 · Identity and secrets</summary><ul>
+   <li>Sign-in with SSO or OAuth (for example Entra ID, Cognito or Google)</li>
+   <li>Roles and least privilege: who can use which tool</li>
+   <li>Secrets in Key Vault, Secrets Manager or Secret Manager</li>
+   <li>Human approval before risky actions (sending, deleting, paying)</li></ul></details>
+  <details><summary>Week 7 · AI security and data protection</summary><ul>
+   <li>OWASP Top 10 for LLMs: prompt injection, data leakage, excessive agency</li>
+   <li>Input and output guardrails, PII masking</li>
+   <li>Data residency: where data and the model run</li>
+   <li>Audit logs and rate limits</li></ul></details>
+  <details><summary>Week 8 · Operate it</summary><ul>
+   <li>A dashboard for usage, errors, latency and cost per user</li>
+   <li>Fallbacks when the model or a tool fails</li>
+   <li>A short runbook: how to restart, roll back and rotate keys</li>
+   <li>A one-page design note: architecture, data flow, risks and controls</li></ul></details>
+  <p class="done"><b>Done when:</b> there's a live URL behind sign-in, a cost and monitoring view, and a design note a customer's CISO could sign off.</p>
+ </div>
+ <div>
+  <span class="ph2">Days 61–90 · Show</span>
+  <p class="goal">Goal: prove you can do the customer side of the job, and get interviews.</p>
+  <details open><summary>Week 9 · Customer discovery</summary><ul>
+   <li>Write the 10 questions you'd ask a customer: today's process, volume, error rate, cost, data access, who signs off, how success is measured</li>
+   <li>Turn a vague ask ("we want AI for claims") into a one-page scoped plan</li>
+   <li>Practise explaining trade-offs (cost, accuracy, speed, risk) in plain words</li></ul></details>
+  <details><summary>Week 10 · Case study</summary><ul>
+   <li>Write it up: the problem, your approach, what you built, before-and-after numbers, lessons</li>
+   <li>Record a 3-minute demo video</li>
+   <li>Publish on GitHub and LinkedIn</li></ul></details>
+  <details><summary>Week 11 · Interview preparation</summary><ul>
+   <li>Coding round: APIs and data handling in Python</li>
+   <li>System design: an AI agent for 10,000 users, covering scale, security and cost</li>
+   <li>Customer simulation: scope a vague problem in 20 minutes, then whiteboard it</li>
+   <li>Behavioural stories (STAR): ambiguity, conflict, delivering under pressure</li></ul></details>
+  <details><summary>Week 12 · Apply</summary><ul>
+   <li>Retitle your CV headline for FDE work and lead with the shipped build</li>
+   <li>Apply to 10–15 roles from the list above</li>
+   <li>Message FDEs at target companies on LinkedIn and ask about the role</li>
+   <li>Follow up weekly and track every application</li></ul></details>
+  <p class="done"><b>Done when:</b> the case study is public, you've done at least two mock interviews and your applications are out.</p>
+ </div>
 </div>
-<p class="mute" style="margin-top:16px">Coming from security, cloud, data or solutions work? You already have half the job. The gap is usually shipping production code with LLMs.</p>
+<p style="margin-top:28px"><b>Baseline checklist: before you apply, you should be able to…</b></p>
+<div class="base">
+ <div>Build and explain an agent that calls tools through an API or MCP</div>
+ <div>Show eval results and how you improved them</div>
+ <div>Deploy to a cloud with sign-in, secrets and logging</div>
+ <div>Name the top AI security risks and how you controlled them</div>
+ <div>Estimate monthly cost and explain how to cut it</div>
+ <div>Scope a vague business problem into a plan with success measures</div>
+ <div>Explain your build to an engineer and to an executive</div>
+ <div>Point to public evidence: repo, case study, demo</div>
+</div>
+<p class="mute" style="margin-top:16px">Coming from security, cloud, data or solutions work? You already have half the job. The gap is usually shipping production code with LLMs, so spend most of your time on days 1–30.</p>
 </div></section>
 
 <style>
