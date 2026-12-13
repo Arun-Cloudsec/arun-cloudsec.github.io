@@ -370,6 +370,10 @@ header{animation:fadeUp .6s cubic-bezier(.22,1,.36,1) both;}
 
   <div class="divider"></div>
 
+  <!-- ── Featured (rendered by JS) ── -->
+  <div class="section-label">Featured</div>
+  <div class="portal-grid" id="featured-grid" style="margin-bottom:40px"></div>
+
   <!-- ── Category Tabs (rendered by JS) ── -->
   <div class="tabs-wrap" id="tabs"></div>
 
@@ -410,6 +414,25 @@ const CATEGORIES = [
   { id:"Finance",    label:"Finance",    icon:"💰" },
   { id:"Travel",     label:"Travel",     icon:"✈️" },
   { id:"Legal",      label:"Legal",      icon:"⚖️" },
+];
+
+
+/* Featured on the home page, above the category tabs (also listed under Security). */
+const FEATURED = [
+  {
+    icon:"🌍", color:"#22d3ee", cat:"Security", badge:"Live breach tracker",
+    name:"Incident Atlas",
+    desc:"A single pane of glass for verified cyber incidents worldwide. Interactive map, sourced timelines, root causes and regulator actions, supply-chain knock-on effects, time to disclose and lessons learned, with extra depth on Asia and the Middle East. Updated twice a day.",
+    tags:["Global Map","Verified Sources","Root Cause","Regulator Actions","Lessons Learned"],
+    external:"https://arun-cloudsec.github.io/incident-atlas/", live:true
+  },
+  {
+    icon:"🗺️", color:"#a78bfa", cat:"Security", badge:"AI security reference",
+    name:"AI Security Map",
+    desc:"See where AI can be attacked and how to protect it. Animated reference architecture with attack walkthroughs, 13 security domains with real incidents, lifecycle actions, a 78-control checklist, and a compliance map across OWASP LLM, Agentic and MCP Top 10, ISO/IEC 42001, EU AI Act, DORA, CBUAE, HKMA and MAS.",
+    tags:["Animated Architecture","13 Domains","OWASP LLM · ASI · MCP","Compliance Map","Checklist"],
+    path:"ai-security-map/index.html", live:true
+  },
 ];
 
 /* Agents — each has a single `color` hex that drives the whole card theme. */
@@ -466,6 +489,7 @@ const AGENTS = [
   },
 
   /* ─── Security ─── */
+  ...FEATURED,
   {
     icon:"🎛️", color:"#4f8ef7", cat:"Security", badge:"AI Security Blueprint",
     name:"Azure AI Foundry Security Command Centre",
@@ -730,7 +754,10 @@ function renderGrid(){
     return;
   }
 
-  grid.innerHTML = items.map((a, i) => {
+  grid.innerHTML = items.map((a, i) => cardHtml(a, i)).join('');
+}
+
+function cardHtml(a, i){
     const style = cardStyle(a.color, i * 0.05);
     const url = resolveUrl(a);
     const inner = `
@@ -752,13 +779,17 @@ function renderGrid(){
       return `<a class="card" href="${url}" target="_blank" rel="noopener noreferrer" style="${style}">${inner}</a>`;
     }
     return `<div class="card coming-soon" style="${style}">${inner}</div>`;
-  }).join('');
+}
+
+function renderFeatured(){
+  document.getElementById('featured-grid').innerHTML = FEATURED.map((a, i) => cardHtml(a, i)).join('');
 }
 
 /* ═══════════════════════════════════════════════════════════════════
    INIT
 ═══════════════════════════════════════════════════════════════════ */
 document.getElementById('live-total').textContent = AGENTS.filter(a => a.live).length;
+renderFeatured();
 renderTabs();
 renderGrid();
 </script>
