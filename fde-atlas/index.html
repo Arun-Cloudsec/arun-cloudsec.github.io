@@ -90,30 +90,164 @@ nav b{font-weight:700}nav b span{color:var(--acc)}nav a{text-decoration:none;col
 </div></section>
 
 <style>
-.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:24px;border:2px solid var(--ink);background:var(--card)}
-.ph div{padding:18px;border-right:1px solid var(--line);position:relative}.ph div:last-child{border-right:0}
-.ph b{display:block;font-size:20px;font-weight:600;margin-bottom:6px}.ph i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}
-.les{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:22px}
+#playbook .lead{margin-top:10px;max-width:72ch}
+.mm{margin-top:24px;background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:16px 16px 6px}
+.mmbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mmbar button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:22px;cursor:pointer}
+.mmsvg{display:block;width:100%;min-width:760px;height:auto;margin-top:6px;color:var(--ink)}.mmwrap{overflow-x:auto}.mmhint{display:none}@media(max-width:800px){.mmhint{display:block}}
+.mmsvg .trk{stroke:var(--line);stroke-width:10;fill:none;stroke-linecap:round}
+.mmsvg .lit{stroke:var(--acc);stroke-width:10;fill:none;stroke-linecap:round;transition:stroke-dashoffset .9s ease}
+.mmsvg .off{stroke:var(--line);stroke-width:4;fill:none;stroke-dasharray:6 6}
+.mmsvg .st{cursor:pointer}.mmsvg .st circle{fill:var(--card);stroke:var(--ink);stroke-width:5;transition:fill .3s}
+.mmsvg .st.on circle{fill:var(--acc);stroke:var(--acc)}
+.mmsvg .st:focus-visible circle{stroke:var(--acc);stroke-width:7}
+.mmsvg text{fill:currentColor;font-family:inherit}
+.mmsvg .gate rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.mmsvg .gate.pass rect{fill:var(--accs);stroke:var(--acc)}
+.mmsvg .tok{fill:var(--acc);transition:transform .9s ease}
+.mmsvg .bk text{fill:var(--mute)}
+.pd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:2px;margin-top:14px;background:var(--line);border:2px solid var(--ink)}
+.pd>div{background:var(--card);padding:16px 18px}.pd h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.pd ul{margin:0;padding-left:18px}.pd li{margin:4px 0;font-size:15px}
+.pdh{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-top:18px}
+.pdh b{font-size:24px;font-weight:600}.pdh a{font-weight:600;color:var(--acc);text-decoration:none}.pdh a:hover{text-decoration:underline}
+.les{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:26px}
 .les div{border-left:4px solid var(--acc);padding:4px 0 4px 14px}
 .rd{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.rd a{border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:18px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.sorter{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px)}
+.sorter fieldset{border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin:0 0 12px;background:var(--card)}
+.sorter legend{font-weight:600;padding:0 6px}
+.sorter label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:36px;cursor:pointer;font-size:15px}
+.sorter input{width:18px;height:18px;accent-color:var(--acc);margin-top:2px;flex:none}
+.bucket{background:var(--ink);color:var(--bg);padding:24px;border-radius:4px;align-self:start;position:sticky;top:70px}
+.bucket b{display:block;font-size:clamp(40px,6vw,60px);line-height:1;color:var(--acc);font-weight:600;margin:8px 0}
+.bucket ul{margin:10px 0 0;padding-left:18px}.bucket li{margin:5px 0}
+.bucket .bks{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}.bucket .bks span{border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:12px;padding:2px 10px;font-size:13px}
+.bucket .bks span.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:900px){.bucket{position:static}}
 </style>
 <section class="band" id="playbook"><div class="in">
 <h2>How Anthropic's own FDEs take an agent from idea to production</h2>
-<p class="mute" style="margin-top:10px;max-width:70ch">From Anthropic's "Notes from the Field" guide, written by its forward deployed engineers so customer teams can repeat the method without them in the room.</p>
-<div class="ph">
- <div><i>Phase 1</i><b>Triage</b>Check each backlog item twice: is the work agent-shaped, and is the organisation ready? Only one of four buckets earns a dedicated team.</div>
- <div><i>Phase 2</i><b>Discovery</b>Recorded deep dives with subject experts, an Agent Requirement Document, and baseline metrics: volume, cycle time, error rate.</div>
- <div><i>Phase 3</i><b>Build</b>Prototype, write evals, then hill-climb the agent against them.</div>
- <div><i>Phase 4</i><b>Shadow and go-live</b>Run the agent in production shadow mode beside today's workers, then decide go or no-go on that evidence.</div>
- <div><i>Phase 5</i><b>Sustain</b>Roll out, reduce human review as trust grows, and name an owner who keeps measuring.</div>
+<p class="mute lead">Anthropic's forward deployed engineers published the five-phase method they use with customers, in the guide <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">How Anthropic's engineers turn ideas into AI agents</a>. Follow one use case along the line below: tap a station, or press play to watch it pass each gate. Every phase links to its section of the guide, so everyone reads the same source.</p>
+
+<div class="mm">
+ <div class="mmbar"><span class="mute small">Stations are phases. Boxes on the line are the gates a use case must pass.</span><button id="mmplay" type="button">▶ Play the journey</button></div>
+ <p class="mmhint small mute" style="margin-top:6px">Swipe sideways to see all five phases →</p><div class="mmwrap"><svg class="mmsvg" viewBox="0 0 1000 250" role="img" aria-labelledby="mmt">
+  <title id="mmt">A use case travelling through five phases with gates between them; at phase 1 some use cases branch off to Delay, Redirect or Backlog</title>
+  <path class="off" d="M100 170 C 110 190, 140 200, 165 216"/><path class="off" d="M100 170 C 90 190, 60 200, 35 216"/><path class="off" d="M100 170 L100 216"/>
+  <g class="bk" font-size="13" text-anchor="middle"><text x="34" y="236">Delay</text><text x="100" y="236">Redirect</text><text x="168" y="236">Backlog</text></g>
+  <path class="trk" d="M100 110 H900"/>
+  <path class="lit" id="mmlit" d="M100 110 H900" stroke-dasharray="800" stroke-dashoffset="800"/>
+  <g id="mmgates" font-size="12" text-anchor="middle"></g>
+  <g id="mmst"></g>
+  <g class="tok" id="mmtok"><path d="M0 46 L-8 34 H8 Z"/><rect x="-36" y="12" width="72" height="22" rx="11"/><text x="0" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" style="fill:#fff">Use case</text></g>
+ </svg></div>
 </div>
+
+<div class="pdh"><b id="pdt"></b><a id="pdl" href="#">Read this phase in the guide →</a></div>
+<div class="pd" id="pd"></div>
+
 <div class="les">
- <div><b>Try plain code first.</b> If the work is deterministic, a script, a solver or one API call beats an agent.</div>
- <div><b>Readiness is the real schedule risk.</b> Credentials, test environments, data access and expert time. Start the security review on day one.</div>
- <div><b>One platform per enterprise.</b> Keep a repeatable process on a shared platform, not one stack per use case.</div>
+ <div><b>Try plain code first.</b> If the work is fully deterministic, a script, a solver, a model or one API call will beat an agent.</div>
+ <div><b>Readiness is the real schedule risk.</b> Request access, environments and the security review on day one.</div>
+ <div><b>The process is a product too.</b> A repeatable method on one shared agent platform is worth as much as any single agent.</div>
 </div>
-<div class="rd"><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">Read the guide →</a><a href="https://claude.com/resources/articles/building-always-on-agents">Building always-on agents</a><a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">When to fold subagents into the main loop</a><a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">Preparing for AI-driven code modernisation</a></div>
+
+<div class="sorter" id="sorter">
+ <div>
+  <h3 style="margin:0 0 6px;font-size:22px">Sort your own use case</h3>
+  <p class="mute" style="margin-bottom:14px">Phase 1 sends every idea to one of four buckets. Tick what is true for your idea to see where it would likely land. This is a self-check based on the guide's two checkpoints, not an official Anthropic tool.</p>
+  <fieldset><legend>Before anything: is an agent the right tool?</legend>
+   <label><input type="checkbox" data-k="simple"><span>Plain code, a solver, an ML model, an existing product or one API call could do this job</span></label>
+  </fieldset>
+  <fieldset id="cp1"><legend>Checkpoint 1 · Is it agent-shaped?</legend></fieldset>
+  <fieldset id="cp2"><legend>Checkpoint 2 · Is the organisation ready?</legend></fieldset>
+ </div>
+ <div class="bucket" aria-live="polite"><span>Likely bucket</span><b id="bk">Backlog</b><p id="bkw"></p><ul id="bkl"></ul>
+  <div class="bks"><span data-b="Build">Build</span><span data-b="Delay">Delay</span><span data-b="Redirect">Redirect</span><span data-b="Backlog">Backlog</span></div></div>
+</div>
+
+<div class="rd"><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">Read the full guide →</a><a href="https://claude.com/resources/collections/notes-from-the-field">All Notes from the Field</a><a href="https://claude.com/resources/articles/building-always-on-agents">Building always-on agents</a><a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">When to fold subagents into the main loop</a><a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">Preparing for AI-driven code modernisation</a></div>
 </div></section>
+<script>
+{
+const G='https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents#';
+const P=[
+ {n:'Prioritise',a:'phase-1-prioritize',
+  what:['Cut a backlog of tens or hundreds of ideas down to the few worth building now','Run every idea through two checkpoints: is it agent-shaped, and is the organisation ready?'],
+  who:['FDE team','The business','Transformation office, which keeps it aligned with strategy'],
+  out:['Each idea sorted into Build, Delay, Redirect or Backlog','Ideas marked Build get a dedicated team; Delay comes with a short list of what must change'],
+  watch:['Building an agent for work that turns out to be fully deterministic','Leaving access requests, environments and security review until later: start them on day one']},
+ {n:'Discover and design',a:'phase-2-discover-and-design',
+  what:['Deep-dive sessions with subject experts and engineers, watching the work end to end','Design the target process, agent architecture, platform and acceptance criteria'],
+  who:['Business subject experts and engineers','A business owner who settles disagreements','Risk and compliance approvers'],
+  out:['Agent Requirement Document: problem and impact, current workflow, scope, guardrails, evaluation criteria, security, roles, risks, timeline','Target-state workflow, architecture, MCP server and runtime design','Baseline numbers: volume, cycle time, error rate, quality'],
+  watch:['Start the requirement document on day one; its gaps set the agenda for expert sessions','Reuse one central platform instead of building a new one per use case','Late security surprises push timelines out']},
+ {n:'Build, evaluate, prove',a:'phase-3-build-evaluate-and-prove-it-in-production',
+  what:['Prototype, write evals, then hill-climb the agent against them','Set up production, then run in shadow mode beside today’s team'],
+  who:['Build team','Subject experts reviewing outputs in plain words','Claude Code workflows that analyse traces'],
+  out:['Prototype: system prompt, skills, tools, knowledge','Golden dataset, graders and an evaluation harness','Versioned releases and a production stack: MCP servers, runtime, agent UI'],
+  watch:['Build evals from production snapshots, not hand-picked history, and keep a held-out set','Limit synthetic data to early prototypes','Set a budget and stop rule for hill-climbing; freeze and version eval sets']},
+ {n:'Go live',a:'phase-4-go-live',
+  what:['Make the go or no-go call against the evidence and record it','Finalise sign-off from the business sponsor and governance'],
+  who:['One named decision owner','Business sponsor','Governance and risk stakeholders'],
+  out:['A recorded go or no-go decision with its evidence'],
+  watch:['No single decision owner','Operations not ready: no named owner, rollback trigger or trained team','Governance documents that still describe the old process']},
+ {n:'Sustain',a:'phase-5-sustain',
+  what:['Roll out in stages, starting with the case types that did best in shadow mode','Reduce human review as trust grows; this phase lasts until the agent is retired'],
+  who:['Named owner: usually the tech lead and the subject-expert lead','Trained users','Business and risk teams who agree when review can drop'],
+  out:['Runbooks, eval suite, rollback procedure and updated SOPs','Ongoing checks: sampled QA, regression evals on every change including model upgrades, drift alerts, cost per case'],
+  watch:['A rollback trigger precise enough to act on without a meeting','Update the agent and the SOP together','Plan change management, not just training']}
+];
+const X=[100,300,500,700,900],GATES=['Agent-shaped and ready?','Acceptance criteria signed','Passes golden set and shadow','Go / no-go recorded'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ns='http://www.w3.org/2000/svg';
+document.getElementById('mmgates').innerHTML=GATES.map((g,i)=>{const x=(X[i]+X[i+1])/2;return `<g class="gate" data-i="${i}"><rect x="${x-60}" y="58" width="120" height="26" rx="4"/><text x="${x}" y="75">${esc(g)}</text><line x1="${x}" y1="84" x2="${x}" y2="104" stroke="currentColor" stroke-width="1.5"/></g>`}).join('');
+document.querySelectorAll('#mmgates .gate').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect'),w=t.getBBox().width+16,x=+t.getAttribute('x');if(w>16){r.setAttribute('x',x-w/2);r.setAttribute('width',w)}});
+document.getElementById('mmst').innerHTML=P.map((p,i)=>`<g class="st" data-i="${i}" tabindex="0" role="button" aria-label="Phase ${i+1}: ${esc(p.n)}"><circle cx="${X[i]}" cy="110" r="20"/><text x="${X[i]}" y="116" text-anchor="middle" font-size="16" font-weight="700">${i+1}</text><text x="${X[i]}" y="160" text-anchor="middle" font-size="15" font-weight="600">${esc(p.n)}</text></g>`).join('');
+let cur=0,timer=null;
+const show=i=>{
+ cur=i;const p=P[i];
+ document.querySelectorAll('#mmst .st').forEach((g,k)=>g.classList.toggle('on',k<=i));
+ document.querySelectorAll('#mmgates .gate').forEach((g,k)=>g.classList.toggle('pass',k<i));
+ document.getElementById('mmlit').setAttribute('stroke-dashoffset',800-(X[i]-100));
+ document.getElementById('mmtok').style.transform=`translateX(${X[i]}px)`;
+ document.getElementById('pdt').textContent=`Phase ${i+1} · ${p.n}`;
+ document.getElementById('pdl').href=G+p.a;
+ const box=(h,l)=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ document.getElementById('pd').innerHTML=box('What happens',p.what)+box('Who is involved',p.who)+box('What it produces',p.out)+box('Watch out for',p.watch);
+};
+const stop=()=>{clearInterval(timer);timer=null;document.getElementById('mmplay').textContent='▶ Play the journey'};
+document.getElementById('mmst').addEventListener('click',e=>{const g=e.target.closest('.st');if(g){stop();show(+g.dataset.i)}});
+document.getElementById('mmst').addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stop();show(+g.dataset.i)}});
+document.getElementById('mmplay').addEventListener('click',()=>{
+ if(timer){stop();return}
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ show(0);document.getElementById('mmplay').textContent='❚❚ Pause';
+ timer=setInterval(()=>{if(cur>=4){stop();return}show(cur+1)},still?2600:2200);
+});
+show(0);
+
+const C1=[['orch','It needs several steps, tools or systems in one flow (orchestration)'],['judg','It needs judgment, not just fixed rules'],['steer','People can steer it with instructions and examples'],['verify','Its output can be checked as right or wrong'],['define','The task and a good result can be clearly defined'],['value','It has clear business value'],['vol','It happens at enough volume to matter'],['err','The process can tolerate some errors'],['ctrl','There are compensating controls, such as human review'],['dur','The need will last, not vanish next quarter']];
+const C2=[['sys','Access to the systems the agent must use'],['proc','People who know the process well and will share it'],['data','Access to the data it needs'],['ppl','Named people with time to work on it'],['sec','A path through security and compliance review']];
+const lab=(id,t)=>`<label><input type="checkbox" data-k="${id}"><span>${esc(t)}</span></label>`;
+document.getElementById('cp1').insertAdjacentHTML('beforeend',C1.map(([k,t])=>lab(k,t)).join(''));
+document.getElementById('cp2').insertAdjacentHTML('beforeend',C2.map(([k,t])=>lab(k,t)).join(''));
+const sort=()=>{
+ const on=k=>document.querySelector(`#sorter input[data-k="${k}"]`).checked;
+ const s1=C1.filter(([k])=>on(k)).length,miss=C2.filter(([k])=>!on(k));
+ let b,w,l=[];
+ if(on('simple')){b='Redirect';w='A simpler tool fits. Use it instead of an agent.'}
+ else if(s1>=8&&!miss.length){b='Build';w='Agent-shaped and ready: it moves on to discovery with a dedicated team.'}
+ else if(s1>=8){b='Delay';w='Agent-shaped but not ready yet. Fix these first:';l=miss.map(x=>x[1])}
+ else{b='Backlog';w=`Only ${s1} of 10 agent-shaped signs so far. Keep it on the list and revisit.`;l=C1.filter(([k])=>!on(k)).slice(0,3).map(x=>x[1])}
+ document.getElementById('bk').textContent=b;document.getElementById('bkw').textContent=w;
+ document.getElementById('bkl').innerHTML=l.map(x=>`<li>${esc(x)}</li>`).join('');
+ document.querySelectorAll('.bks span').forEach(s=>s.classList.toggle('on',s.dataset.b===b));
+};
+document.getElementById('sorter').addEventListener('change',sort);sort();
+}
+</script>
 
 <style>
 .ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px);margin-top:22px}
