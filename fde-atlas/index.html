@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE Atlas</title>
+<meta name="description" content="A field guide and job board for the Forward Deployed Engineer (FDE) role: what FDEs do, a readiness self-check, open roles across APAC, the Middle East, Europe and the US, free training and student programmes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#0d0d0e,#eeeff1);--mute:light-dark(#55585e,#a3a7ad);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--accs:light-dark(#fff0e8,#2a1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:0}a{color:inherit}.mute{color:var(--mute)}.small{font-size:13px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:22px;align-items:center;padding:12px max(5vw,16px);white-space:nowrap}
+nav b{font-weight:700}nav b span{color:var(--acc)}nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="in scroll"><a href="../" style="color:var(--ink)">← Hub</a><b>FDE<span>·</span>Atlas</b><a href="#role">The role</a><a href="#timeline">Timeline</a><a href="#playbook">Anthropic playbook</a><a href="#check">Self-check</a><a href="#jobs">Open roles</a><a href="#pay">Pay</a><a href="#path">Get in</a><a href="#training">Free training</a><a href="#students">Students</a><a href="#sources">Sources</a></div></nav>
+
+<style>
+.hero h1{font-size:clamp(36px,5vw,52px);max-width:15ch}
+.hero .lede{font-size:18px;max-width:58ch;margin-top:16px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;margin-top:34px;background:var(--line);border:2px solid var(--ink)}
+.read div{background:var(--card);padding:18px 20px}.read b{display:block;font-size:clamp(34px,4.5vw,52px);font-weight:600;line-height:1}.read b.o{color:var(--acc)}
+.scale{margin-top:30px;background:var(--card);border:2px solid var(--ink);padding:22px 22px 14px}
+.scale .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6em;gap:12px;align-items:center;margin:10px 0}
+.scale .bar{height:28px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 10px);border-radius:2px;position:relative}
+.scale .fill{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:2px}
+.scale .n{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section class="band hero"><div class="in">
+<h1>Forward deployed engineers are now tech's fastest-growing job</h1>
+<p class="lede">FDEs sit inside the customer, write production code there and turn AI pilots into systems that run. This page explains the role, lets you check your readiness, and lists open roles across APAC, the Middle East, Europe and the US with links to apply.</p>
+<div class="read">
+ <div><b class="o">35,745</b><span>FDE job postings, Jan–Nov 2026: 6.1× the same months of 2025 (FourWeekMBA)</span></div>
+ <div><b>1,000%+</b><span>rise in FDE postings, Jan–Aug 2026 vs 2025, against 13% for all tech jobs (Lightcast via Fortune)</span></div>
+ <div><b>~$190K</b><span>median posted US pay, range midpoint (FourWeekMBA, Dec 2026)</span></div>
+</div>
+<div class="scale"><p class="small mute">Postings with "forward deployed" in the title</p>
+ <div class="row"><span>All of 2024</span><div class="bar"><div class="fill" style="width:1.1%"></div></div><span class="n">378</span></div>
+ <div class="row"><span>Jan–Nov 2025</span><div class="bar"><div class="fill" style="width:16.3%"></div></div><span class="n">5,833</span></div>
+ <div class="row"><span>Jan–Nov 2026</span><div class="bar"><div class="fill" style="width:100%"></div></div><span class="n">35,745</span></div>
+ <p class="small mute">Source: FourWeekMBA, The State of the Forward Deployed Engineer 2027 (Dec 2026)</p>
+</div>
+</div></section>
+
+<style>
+#role{background:var(--card);border-block:2px solid var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);margin-top:22px}
+.cmp .r{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cmp .r b{font-weight:600}.cmp .r.me b{color:var(--acc)}
+.mix{margin-top:8px}.mix .r{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:9px 0}
+.mix .t{height:12px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:5px}.mix .t i{display:block;height:100%;background:var(--ink)}
+.mix .r:first-child .t i{background:var(--acc)}
+</style>
+<section class="band" id="role"><div class="in">
+<h2>An FDE ships code inside the customer's walls, not behind a product team</h2>
+<div class="two">
+ <div class="cmp">
+  <div class="r"><b>Software engineer</b><span>Builds the product for many customers. Optimises for depth in one codebase.</span></div>
+  <div class="r me"><b>Forward deployed engineer</b><span>Embeds with one strategic customer and ships production code in their environment: agents, integrations, data pipelines, evals. Owns the customer's technical outcome.</span></div>
+  <div class="r"><b>Solutions engineer</b><span>Shows what the product can do and wins the deal. Writes demos and proofs of concept, rarely production code.</span></div>
+  <p class="small mute" style="margin-top:12px">Interviews usually add a case study, and sometimes a customer simulation, on top of a coding round (Paraform).</p>
+ </div>
+ <div>
+  <p><b>What FDE job ads ask for</b> <span class="mute">· share of postings mentioning it</span></p>
+  <div class="mix" id="mix"></div>
+  <p class="small mute">Source: FourWeekMBA sample of 4,534 FDE postings, Dec 2026. Today's FDEs came mostly from software engineering (30%), data/ML/AI roles (16%) and solutions or sales engineering (12%), with about 7 years of experience before taking the title.</p>
+ </div>
+</div>
+</div></section>
+
+<style>
+.tl{margin-top:22px;border-left:3px solid var(--ink);padding-left:0}
+.tl .e{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:10px 0 10px 18px;position:relative}
+.tl .e::before{content:"";position:absolute;left:-8px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl .e.k::before{background:var(--acc);border-color:var(--acc)}.tl .d{font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<section class="band" id="timeline"><div class="in">
+<h2>From niche Palantir title to mainstream job in two years</h2>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:24px;border:2px solid var(--ink);background:var(--card)}
+.ph div{padding:18px;border-right:1px solid var(--line);position:relative}.ph div:last-child{border-right:0}
+.ph b{display:block;font-size:20px;font-weight:600;margin-bottom:6px}.ph i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}
+.les{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:22px}
+.les div{border-left:4px solid var(--acc);padding:4px 0 4px 14px}
+.rd{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.rd a{border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:18px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="band" id="playbook"><div class="in">
+<h2>How Anthropic's own FDEs take an agent from idea to production</h2>
+<p class="mute" style="margin-top:10px;max-width:70ch">From Anthropic's "Notes from the Field" guide, written by its forward deployed engineers so customer teams can repeat the method without them in the room.</p>
+<div class="ph">
+ <div><i>Phase 1</i><b>Triage</b>Check each backlog item twice: is the work agent-shaped, and is the organisation ready? Only one of four buckets earns a dedicated team.</div>
+ <div><i>Phase 2</i><b>Discovery</b>Recorded deep dives with subject experts, an Agent Requirement Document, and baseline metrics: volume, cycle time, error rate.</div>
+ <div><i>Phase 3</i><b>Build</b>Prototype, write evals, then hill-climb the agent against them.</div>
+ <div><i>Phase 4</i><b>Shadow and go-live</b>Run the agent in production shadow mode beside today's workers, then decide go or no-go on that evidence.</div>
+ <div><i>Phase 5</i><b>Sustain</b>Roll out, reduce human review as trust grows, and name an owner who keeps measuring.</div>
+</div>
+<div class="les">
+ <div><b>Try plain code first.</b> If the work is deterministic, a script, a solver or one API call beats an agent.</div>
+ <div><b>Readiness is the real schedule risk.</b> Credentials, test environments, data access and expert time. Start the security review on day one.</div>
+ <div><b>One platform per enterprise.</b> Keep a repeatable process on a shared platform, not one stack per use case.</div>
+</div>
+<div class="rd"><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">Read the guide →</a><a href="https://claude.com/resources/articles/building-always-on-agents">Building always-on agents</a><a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">When to fold subagents into the main loop</a><a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">Preparing for AI-driven code modernisation</a></div>
+</div></section>
+
+<style>
+.ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px);margin-top:22px}
+.sk{display:grid;gap:8px}
+.sk label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:12px 14px;min-height:44px;cursor:pointer;border-radius:4px}
+.sk label:has(input:checked){border-color:var(--acc);background:var(--accs)}
+.sk input{width:20px;height:20px;accent-color:var(--acc);margin-top:2px;flex:none}
+.sk small{display:block;color:var(--mute);font-size:14px}
+.dial{background:var(--ink);color:var(--bg);padding:26px;border-radius:4px;align-self:start}
+.dial b{font-size:clamp(48px,7vw,72px);font-weight:600;line-height:1;color:var(--acc);display:block}
+.dial .t{height:10px;background:color-mix(in srgb,var(--bg) 25%,transparent);margin:16px 0;border-radius:5px;overflow:hidden}.dial .t i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.dial ul{margin:12px 0 0;padding-left:18px}.dial li{margin:6px 0}.dial a{color:var(--bg)}
+</style>
+<section class="band" id="check"><div class="in">
+<h2>Check your readiness in a minute</h2>
+<p class="mute" style="margin-top:10px;max-width:62ch">Tick what you can do today. The score updates as you go and points you to free courses for the gaps. Your answers stay in your browser.</p>
+<div class="ck"><div class="sk" id="sk"></div>
+<div class="dial" aria-live="polite"><span>Your FDE readiness</span><b id="sc">0%</b><div class="t"><i id="bar" style="width:0"></i></div><p id="verdict"></p><ul id="gaps"></ul></div></div>
+</div></section>
+
+<style>
+#jobs{background:var(--card);border-block:2px solid var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.tools button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:22px;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;flex:1 1 200px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.jl{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.job{border:1px solid var(--line);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.job .co{font-weight:600;font-size:18px}.job .loc{color:var(--mute);font-size:14px}
+.job .tag{align-self:flex-start;font-size:13px;padding:2px 10px;border-radius:12px;background:var(--accs);color:var(--acc);font-weight:600}
+.job a.go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--acc);text-decoration:none}
+.job a.go:hover{text-decoration:underline}
+.count{font-weight:600}
+.upd{display:inline-block;margin-top:14px;background:var(--accs);border:1px solid var(--acc);padding:8px 14px;border-radius:18px}
+.watch{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}.watch a{border:1px solid var(--line);padding:8px 14px;border-radius:18px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="band" id="jobs"><div class="in">
+<h2>Open FDE roles posted in the last 14 days</h2>
+<p class="upd"><b>Verified <span id="upd"></span></b> · only open roles posted in the last 14 days</p>
+<p class="mute" id="srcnote" style="margin-top:10px;max-width:70ch">Every role below was checked against the company's own job board (Greenhouse or Ashby): still open, with its original posting date. Roles drop off automatically once they are more than 14 days old.</p>
+<div class="tools" role="group" aria-label="Filter by region">
+ <button id="r-all" data-r="all" aria-pressed="true">All</button><button id="r-apac" data-r="APAC" aria-pressed="false">APAC</button><button id="r-eu" data-r="Europe" aria-pressed="false">Europe</button><button id="r-me" data-r="Middle East" aria-pressed="false">Middle East</button><button id="r-us" data-r="US" aria-pressed="false">US</button>
+ <input id="q" type="search" placeholder="Search company or city" aria-label="Search company or city">
+</div>
+<p style="margin-top:14px"><span class="count" id="cnt"></span> <span class="mute">roles shown</span></p>
+<div class="jl" id="jl"></div>
+<p style="margin-top:28px"><b>Live search on LinkedIn, past 14 days</b></p>
+<div class="watch" id="lnk"></div>
+<p style="margin-top:22px"><b>Career pages to watch</b> <span class="mute">· Databricks, Palantir and OpenAI held 188 of 358 open FDE roles at AI-era companies on 8 Dec 2026 (FourWeekMBA)</span></p>
+<div class="watch" id="watch"></div>
+</div></section>
+
+<style>
+.pay .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.pay .v{font-size:clamp(22px,2.6vw,30px);font-weight:600}.pay .r:first-child .v{color:var(--acc)}
+</style>
+<section class="band pay" id="pay"><div class="in">
+<h2>FDE pay runs above software engineering in most markets</h2>
+<div style="margin-top:18px" id="payl"></div>
+<p class="small mute" style="margin-top:12px">Ranges are as posted by employers or reported by the sources named. Few postings outside the US show pay.</p>
+</div></section>
+
+<style>
+#path{background:var(--ink);color:var(--bg)}#path .mute{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;margin-top:22px;background:color-mix(in srgb,var(--bg) 25%,transparent)}
+.steps div{background:var(--ink);padding:22px}.steps b{display:block;color:var(--acc);font-size:22px;font-weight:600;margin-bottom:8px}
+.steps a{color:var(--bg)}
+</style>
+<section class="band" id="path"><div class="in">
+<h2>A 90-day route into an FDE role</h2>
+<div class="steps">
+ <div><b>Days 1–30 · Build</b>Ship one small agent end to end on a real API: tool calling, an MCP server, logging and a basic eval. Free courses: <a href="https://academy.claude.com/courses/building-with-the-claude-api">Building with the Claude API</a>, <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Introduction to MCP</a>.</div>
+ <div><b>Days 31–60 · Deploy</b>Put it behind real identity (OAuth or SSO), on a cloud you know, with secrets, logging and a cost view. Write a one-page design note a customer CISO would sign off.</div>
+ <div><b>Days 61–90 · Show</b>Turn it into a case study: the problem, what you built, before-and-after numbers. Practise the customer-simulation interview: scope a vague ask in 20 minutes, then whiteboard it.</div>
+</div>
+<p class="mute" style="margin-top:16px">Coming from security, cloud, data or solutions work? You already have half the job. The gap is usually shipping production code with LLMs.</p>
+</div></section>
+
+<style>
+.tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:22px}
+.tr div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.tr b{font-size:19px;font-weight:600}.tr i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc)}
+.tr a{margin-top:auto;padding-top:8px;font-weight:600;color:var(--acc);text-decoration:none}.tr a:hover{text-decoration:underline}
+</style>
+<section class="band" id="training"><div class="in">
+<h2>Free training from the companies that hire FDEs</h2>
+<p class="mute" style="margin-top:10px;max-width:70ch">No vendor offers an official "FDE" course yet. These free programmes teach the skills FDE job ads ask for: agents, tool calling and MCP, cloud deployment and AI on real infrastructure.</p>
+<div class="tr" id="trl"></div>
+<p class="small mute" style="margin-top:12px">Checked 13 Dec 2026. Free access and credit allowances are set by each provider and can change.</p>
+</div></section>
+
+<style>
+.sc .st{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.02em}
+.st.o{background:#dff5e3;color:#13612a}.st.r{background:#e4ecfb;color:#1a4fa0}.st.c{background:#eee;color:#555}
+.sc h3{margin:28px 0 0;font-size:17px}
+</style>
+<section class="band" id="students"><div class="in">
+<h2>Scholarships and student programmes</h2>
+<p class="mute" style="margin-top:10px;max-width:70ch">Funded places, free credits and paid fellowships for students and early-career builders. Each card says whether it is open now. Closed ones stay listed so you can watch for the next round.</p>
+<div class="sc"><h3>Open now or always open</h3><div class="tr" id="sco"></div>
+<h3>Closed for now: watch for the next round</h3><div class="tr" id="scc"></div></div>
+<p class="small mute" style="margin-top:12px">Status checked 13 Dec 2026 on each provider's own page. Eligibility rules (age, country, enrolment) apply.</p>
+</div></section>
+
+<style>
+#sources ol{padding-left:20px;margin:16px 0 0}#sources li{margin:8px 0}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+<section class="band" id="sources"><div class="in">
+<h2>Sources</h2>
+<ol>
+ <li><a href="https://fourweekmba.com/state-of-the-fde-2027/">FourWeekMBA, The State of the Forward Deployed Engineer 2027</a> (Dec 2026): posting counts, US pay, skills and backgrounds</li>
+ <li><a href="https://fourweekmba.com/ai-358-forward-deployed-engineer-jobs-are-open-databricks-has-81/">FourWeekMBA, 358 FDE jobs are open; Databricks has 81</a> (8 Dec 2026)</li>
+ <li><a href="https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/">Fortune, Lightcast data on FDE postings</a> (Sep 2026)</li>
+ <li><a href="https://www.cpomagazine.com/?p=42726">CPO Magazine, Indeed counts for the US and India</a></li>
+ <li><a href="https://www.paraform.com/insights/how-to-hire-a-forward-deployed-engineer">Paraform, How to hire a forward deployed engineer</a> (Sep 2026)</li>
+ <li><a href="https://leaddev.com/hiring/the-rise-of-the-forward-deployed-engineer">LeadDev, The rise of the forward-deployed engineer</a> (Jul 2026)</li>
+ <li><a href="https://claude.com/resources/collections/notes-from-the-field">Anthropic, Notes from the Field</a> and <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">How Anthropic's engineers turn ideas into AI agents</a> (Abby Sticha)</li>
+ <li>Job roles: checked against each company's Greenhouse or Ashby job board (open status and original posting date), last verified <span class="updt"></span></li>
+</ol>
+</div></section>
+<footer>FDE Atlas · a free guide for engineers exploring the forward deployed role · last updated <span class="updt"></span></footer>
+
+<script>
+{
+const UPDATED='13 Dec 2026, 14:20 HKT';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mix=[["Agents",68],["LLMs",68],["Python",63],["Customer-facing work",56],["Travel",45]];
+document.getElementById('upd').textContent=UPDATED;document.querySelectorAll('.updt').forEach(e=>e.textContent=UPDATED);
+document.getElementById('mix').innerHTML=mix.map(([k,v])=>`<div class="r"><div>${k}<div class="t"><i style="width:${v}%"></i></div></div><b>${v}%</b></div>`).join('');
+
+const tl=[
+ ["2024","Just 378 job postings carry “forward deployed” in the title all year (FourWeekMBA)",0],
+ ["Apr 2026","Indeed counts 5,330 FDE postings, up from 643 a year earlier (Business Insider)",0],
+ ["Jun 2026","FDE postings in India reach nearly 19 times the year before (Indeed)",0],
+ ["Sep 2026","Fortune reports FDE postings up more than 1,000% for Jan–Aug, against 13% for all tech jobs (Lightcast)",1],
+ ["23 Sep 2026","Notes from the Field, written by Anthropic's FDEs: preparing for AI-driven code modernisation",0],
+ ["Oct 2026","Record month: 6,084 FDE postings (FourWeekMBA)",1],
+ ["22 Oct 2026","Notes from the Field: when to fold subagents into the main agent loop",0],
+ ["13 Nov 2026","Notes from the Field: building always-on agents",0],
+ ["Early Dec 2026","Anthropic's five-phase FDE playbook, How Anthropic's engineers turn ideas into AI agents, draws wide coverage",1],
+ ["8 Dec 2026","358 FDE roles open at 152 AI-era companies; Databricks, Palantir and OpenAI hold 188 (FourWeekMBA)",0]
+];
+document.getElementById('tl').innerHTML=tl.map(([d,t,k])=>`<div class="e${k?' k':''}"><span class="d">${d}</span><span>${t}</span></div>`).join('');
+const skills=[
+ ["py","Write production Python or TypeScript","63% of FDE ads ask for Python",null],
+ ["llm","Build with LLM APIs: prompts, tool calling, structured output","68% mention LLMs",["Building with the Claude API","https://academy.claude.com/courses/building-with-the-claude-api"]],
+ ["agent","Design agents and connect tools with MCP","68% mention agents",["Introduction to MCP","https://academy.claude.com/courses/introduction-to-model-context-protocol"]],
+ ["eval","Write evals and measure model quality","Turns a demo into something a customer trusts",["Introduction to evals","https://academy.claude.com/courses/introduction-to-evals"]],
+ ["data","Wrangle messy data: SQL, pipelines, integrations","Customer data is never clean",null],
+ ["cloud","Deploy on AWS, Azure or GCP with identity and secrets","Production means inside their cloud",["Claude with Amazon Bedrock","https://academy.claude.com/courses/claude-with-amazon-bedrock"]],
+ ["sec","Handle security reviews, OAuth and data residency","Enterprise deals stall here",null],
+ ["disc","Scope a vague business problem with a customer","56% of ads describe customer-facing work",null],
+ ["exec","Explain trade-offs to executives in plain words","You represent the vendor in the room",null],
+ ["ship","Use AI coding tools to ship fast","Speed is the job",["Claude Code in action","https://academy.claude.com/courses/claude-code-in-action"]]
+];
+let saved={};try{saved=JSON.parse(localStorage.getItem('fde-sk')||'{}')}catch(e){}
+document.getElementById('sk').innerHTML=skills.map(([id,t,s])=>`<label for="s-${id}"><input type="checkbox" id="s-${id}" data-id="${id}"${saved[id]?' checked':''}><span>${t}<small>${s}</small></span></label>`).join('');
+const score=()=>{
+ const on=skills.filter(([id])=>document.getElementById('s-'+id).checked);
+ const p=Math.round(on.length/skills.length*100);
+ document.getElementById('sc').textContent=p+'%';document.getElementById('bar').style.width=p+'%';
+ document.getElementById('verdict').textContent=p>=80?'Ready to apply. Lead your CV with a shipped, customer-facing AI build.':p>=50?'Close. Close one or two gaps below and build a public case study.':'Early days. Start with the build step in the 90-day route below.';
+ const gaps=skills.filter(([id])=>!document.getElementById('s-'+id).checked).slice(0,4);
+ document.getElementById('gaps').innerHTML=gaps.map(([,t,,c])=>`<li>${c?`<a href="${c[1]}">${c[0]}</a>`:t}</li>`).join('');
+ const o={};on.forEach(([id])=>o[id]=1);try{localStorage.setItem('fde-sk',JSON.stringify(o))}catch(e){}
+};
+document.getElementById('sk').addEventListener('change',score);score();
+
+const jobs=[
+ ["APAC", "Anthropic", "Forward Deployed Engineer", "Tokyo", "2026-12-04", "https://job-boards.greenhouse.io/anthropic/jobs/5497409008"],
+ ["APAC", "Snowflake", "Forward Deployed Engineer", "Sydney", "2026-11-30", "https://jobs.ashbyhq.com/snowflake/d5717e58-41aa-4e77-9385-721de688df9e"],
+ ["APAC", "Snowflake", "Forward Deployed Engineer, Frontier Engineering", "Bengaluru", "2026-12-03", "https://jobs.ashbyhq.com/snowflake/a276eb40-644b-4384-9d9a-bae1c263baa6"],
+ ["APAC", "Wonderful", "Forward Deployed Engineer", "Mumbai", "2026-12-01", "https://jobs.ashbyhq.com/wonderful/486126ff-8df1-485c-b136-f221968b4559"],
+ ["Middle East", "Harmattan AI", "Forward Deployed Software Engineer – KSA", "Jeddah", "2026-12-11", "https://jobs.ashbyhq.com/harmattan-ai/b646f49c-1608-408d-b02e-8ae93e76f0e7"],
+ ["Europe", "Honeycomb", "Forward Deployed Engineer", "Remote, United Kingdom", "2026-12-11", "https://job-boards.greenhouse.io/honeycomb/jobs/5494206008"],
+ ["Europe", "UiPath", "Senior Forward Deployed Engineer", "Paris", "2026-12-11", "https://jobs.ashbyhq.com/uipath/5e7cf364-8056-491c-ba08-e3d6411712ab"],
+ ["Europe", "RobCo", "Forward Deployed Engineer – Physical AI", "Munich", "2026-12-11", "https://jobs.ashbyhq.com/robco/c714b3cd-f947-49cf-8f52-c36b32dde2ca"],
+ ["Europe", "Datafold", "Forward Deployed Engineer – Europe", "Remote, Europe", "2026-12-11", "https://jobs.ashbyhq.com/datafold/32bf7832-3c77-436a-96df-fe75bee2369f"],
+ ["Europe", "Cosine", "Forward Deployed Engineer, Defence", "London", "2026-12-10", "https://jobs.ashbyhq.com/cosine/dccd3697-1ffd-47ab-8658-105665481546"],
+ ["Europe", "Appnovation", "Staff Data Engineer, Forward Deployed", "London", "2026-12-10", "https://job-boards.greenhouse.io/appnovation/jobs/8975543002"],
+ ["Europe", "Honeycomb", "Forward Deployed Engineer – EMEA", "Remote, Ireland", "2026-12-01", "https://job-boards.greenhouse.io/honeycomb/jobs/5497620008"],
+ ["Europe", "AssemblyAI", "Forward Deployed Engineer, Onboarding", "London", "2026-12-01", "https://job-boards.greenhouse.io/assemblyai/jobs/4757907005"],
+ ["Europe", "Modal", "Forward Deployed Engineer – ML", "Stockholm", "2026-11-30", "https://jobs.ashbyhq.com/modal/0d9c249b-f305-4b0e-b325-3242ac7274e7"],
+ ["US", "Dyna Robotics", "Forward Deployed Engineer, Robotics Software", "Redwood City, CA", "2026-12-12", "https://jobs.ashbyhq.com/dyna-robotics/1c66aa32-f782-45fa-b0d6-7d246959b4d2"],
+ ["US", "Cohere", "Forward Deployed Engineer, Agentic Platform", "San Francisco", "2026-12-11", "https://jobs.ashbyhq.com/cohere/1fa01a03-9253-4f62-8f10-0fe368b38cb9"],
+ ["US", "Handshake", "Forward Deployed Engineer, LLM Safety", "San Francisco", "2026-12-11", "https://jobs.ashbyhq.com/handshake/900c3f02-ea0e-493c-b2c9-51d444003bc1"],
+ ["US", "Commure", "Senior Forward Deployed Engineer", "Mountain View, CA", "2026-12-11", "https://jobs.ashbyhq.com/Commure/61965fb1-439b-4d66-9d75-ab7b0197b705"],
+ ["US", "Tennr", "Associate Forward Deployed Engineer", "New York", "2026-12-11", "https://jobs.ashbyhq.com/tennr/4b19b1ec-a7ee-43ba-9882-f75bed884b62"],
+ ["US", "Datafold", "Forward Deployed Engineer – US & Canada", "Remote, US", "2026-12-11", "https://jobs.ashbyhq.com/datafold/8abdbcd8-8602-4154-96ad-6f525aa2e05e"],
+ ["US", "n8n", "Forward Deployed Engineer – US East Coast", "Massachusetts", "2026-12-09", "https://jobs.ashbyhq.com/n8n/98dc8c86-b135-4803-8044-1d6f6a631aa8"],
+ ["US", "Databricks", "AI Engineer – FDE, US Public Sector", "Maryland, Virginia, Washington DC", "2026-12-08", "https://job-boards.greenhouse.io/databricks/jobs/8931449002"],
+ ["US", "Snowflake", "Senior Forward Deployed Engineer – AI/ML", "Menlo Park, CA", "2026-12-08", "https://jobs.ashbyhq.com/snowflake/2cdae7d2-7886-4739-b9fe-3b3565ba65d1"],
+ ["US", "Databricks", "Senior Forward Deployed Engineer (Retail)", "Atlanta, Austin, Boston and more", "2026-12-07", "https://job-boards.greenhouse.io/databricks/jobs/8971681002"],
+ ["US", "OpenAI", "Forward Deployed Engineer, Legal", "San Francisco", "2026-12-04", "https://jobs.ashbyhq.com/openai/832094fd-4d89-4fe4-bc18-9ba88d347a18"],
+ ["US", "Snowflake", "Staff FDE, Frontier Engineering – Applied AI", "Menlo Park, CA", "2026-12-04", "https://jobs.ashbyhq.com/snowflake/33082967-4ade-4094-a267-9bb670c70ec7"],
+ ["US", "OpenAI", "Forward Deployed Engineer – AI Infra", "San Francisco", "2026-12-02", "https://jobs.ashbyhq.com/openai/7472e486-0aa6-4f9d-86da-2105a42b2dce"],
+ ["US", "Anthropic", "Staff Forward Deployed Engineer, Life Sciences", "San Francisco or New York", "2026-12-01", "https://job-boards.greenhouse.io/anthropic/jobs/5495262008"],
+ ["US", "AssemblyAI", "Forward Deployed Engineer, Onboarding", "San Francisco", "2026-12-01", "https://job-boards.greenhouse.io/assemblyai/jobs/4759840005"],
+ ["US", "Honeycomb", "Forward Deployed Engineer", "Remote, US", "2026-11-30", "https://job-boards.greenhouse.io/honeycomb/jobs/5492289008"]
+];
+let region='all';try{region=localStorage.getItem('fde-r')||'all'}catch(e){}
+let live=jobs,src='verified';
+const MAXD=14,DAY=864e5;
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const ago=iso=>{const [y,m,d]=iso.split('-').map(Number);return Math.round((today()-new Date(y,m-1,d))/DAY)};
+const fmt=iso=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const draw=()=>{
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const list=live.filter(j=>ago(j[4])<=MAXD).filter(j=>(region==='all'||j[0]===region)&&(!q||(j[1]+' '+j[3]+' '+j[2]).toLowerCase().includes(q))).sort((a,b)=>b[4].localeCompare(a[4]));
+ document.getElementById('cnt').textContent=list.length;
+ document.getElementById('jl').innerHTML=list.map(([r,c,t,l,d,u])=>{const n=ago(d);return `<div class="job"><span class="tag">${esc(r)}</span><span class="co">${esc(c)}</span><span>${esc(t)}</span><span class="loc">${esc(l)}</span><span class="loc">Posted ${esc(fmt(d))} · ${n<=0?'today':n===1?'1 day ago':n+' days ago'}</span><a class="go" href="${esc(u)}">View and apply →</a></div>`}).join('')||'<p class="mute">No roles in this region were posted in the last 14 days. Try the live LinkedIn search below.</p>';
+ document.querySelectorAll('.tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===region));
+ try{localStorage.setItem('fde-r',region)}catch(e){}
+};
+document.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b){region=b.dataset.r;draw()}});
+document.getElementById('q').addEventListener('input',draw);draw();
+const regionOf=l=>{const s=' '+l+' ';
+ if(/singapore|tokyo|japan|sydney|melbourne|australia|seoul|korea|india|bengaluru|bangalore|mumbai|hyderabad|pune|delhi|hong kong|taipei|taiwan|jakarta|manila|bangkok|vietnam|kuala lumpur|\b(IN|AU|SG|JP|KR)-/i.test(s))return 'APAC';
+ if(/dubai|abu dhabi|uae|riyadh|jeddah|ksa|saudi|doha|qatar|middle east|tel aviv|israel/i.test(s))return 'Middle East';
+ if(/london|united kingdom|\bUK\b|ireland|dublin|paris|france|berlin|munich|germany|amsterdam|netherlands|stockholm|sweden|madrid|barcelona|spain|lisbon|portugal|zurich|switzerland|warsaw|poland|europe|emea|brussels|belgium|milan|italy|copenhagen|oslo|helsinki|vienna|prague/i.test(s))return 'Europe';
+ if(/united states|\bUSA\b|\bUS\b|US-|san francisco|new york|seattle|boston|austin|washington|atlanta|chicago|denver|mountain view|menlo park|redwood city|palo alto|massachusetts|maryland|virginia|texas|california|, CA\b|, NY\b/i.test(s))return 'US';
+ return '';};
+const GH=["anthropic","databricks","honeycomb","assemblyai","appnovation","stacklok","dialpad","workato","vercel","scaleai","mongodb","datadog","airtable","figma","brex","samsara","twilio","cloudflare","elastic","gitlab"];
+const AS=["openai","cohere","snowflake","wonderful","cosine","uipath","robco","datafold","modal","harmattan-ai","n8n","handshake","Commure","tennr","dyna-robotics","cognition","elevenlabs","harvey","decagon","sierra","glean","notion","ramp","perplexity","langchain","telnyx","replit","clay"];
+const isFDE=t=>/forward[- ]deploy/i.test(t)&&/engineer/i.test(t);
+(async()=>{
+ const found=[];let ok=0;
+ await Promise.all([
+  ...GH.map(async b=>{try{const r=await fetch(`https://boards-api.greenhouse.io/v1/boards/${b}/jobs`);if(!r.ok)return;const j=await r.json();ok++;for(const x of j.jobs||[]){const d=(x.first_published||x.updated_at||'').slice(0,10);const rg=regionOf((x.location&&x.location.name)||'');if(isFDE(x.title)&&d&&rg)found.push([rg,j.meta&&j.meta.name||b,x.title.replace(/\s+/g,' ').trim(),(x.location&&x.location.name)||'',d,`https://job-boards.greenhouse.io/${b}/jobs/${x.id}`])}}catch(e){}}),
+  ...AS.map(async b=>{try{const r=await fetch(`https://api.ashbyhq.com/posting-api/job-board/${b}`);if(!r.ok)return;const j=await r.json();ok++;for(const x of j.jobs||[]){const d=(x.publishedAt||'').slice(0,10);const rg=regionOf(x.location||'');if(x.isListed!==false&&isFDE(x.title)&&d&&rg)found.push([rg,b.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),x.title.replace(/\s+/g,' ').trim(),x.location||'',d,(x.jobUrl||'').split('?')[0]])}}catch(e){}})
+ ]);
+ if(ok>5&&found.length){live=found;src='live';document.getElementById('srcnote').textContent='Live: pulled just now from company job boards (Greenhouse and Ashby). Only open roles posted in the last 14 days are shown.';draw();}
+})();
+
+const tr=[
+ ["Anthropic","Claude Academy","Free courses on building with the Claude API, MCP, agent skills and Claude Code, plus the Notes from the Field guides written by Anthropic's own FDEs.","https://academy.claude.com/courses"],
+ ["AWS","AWS Skill Builder","More than 1,000 free learning resources, including over 220 free AI courses: Amazon Bedrock, agents and generative AI development.","https://skillbuilder.aws/"],
+ ["Microsoft","Develop AI agents on Azure","A free Microsoft Learn path: build, test and deploy agents with Foundry Agent Service, connect MCP tools and ground agents in enterprise data.","https://learn.microsoft.com/training/paths/develop-ai-agents-on-azure/"],
+ ["Microsoft","Applied Skill: Create an AI agent with Microsoft Foundry","A free learning path that prepares you for a hands-on, assessed Microsoft Applied Skill credential.","https://learn.microsoft.com/training/paths/apl-3031/"],
+ ["Google","Gemini Enterprise Agent Ready (GEAR)","Google's agent-building programme: intro to agents, MCP, sub-agents and the Agent Development Kit, with 35 free learning credits a month in Google Skills.","https://developers.google.com/program/gear"],
+ ["Cisco","Networking Academy and Cisco U. AI courses","Free courses such as Introduction to Modern AI, plus a free Cisco U. path on AI and LLMs for network engineers with a digital badge.","https://blogs.cisco.com/learning/ai-training-for-network-engineers"],
+ ["Dell Technologies","Dell Learning: AI and ML","A free on-demand Generative AI course on LLMs, alongside paid AI infrastructure training with NVIDIA. Useful for FDE roles on GPU and on-premises AI.","https://learning.dell.com/content/dell/en-us/home/training/aiml.html"]
+];
+document.getElementById('trl').innerHTML=tr.map(([v,n,d,u])=>`<div><i>${v}</i><b>${n}</b><span>${d}</span><a href="${u}">Start free →</a></div>`).join('');
+const sc=[
+ ["o","Open · deadline 28 Feb 2027","Anthropic + CodePath","Claude Corps fellowship","A 12-month, full-time paid fellowship ($85,000) putting AI to work inside US nonprofits. No degree needed; students can apply if it won't pause their studies. Must be 18+ and authorised to work in the US.","https://www.codepath.org/claude-corps"],
+ ["o","Open · 2027 round","Microsoft","Imagine Cup 2027","Microsoft's global startup competition, now with a student startup prize. Teams can unlock up to $5,000 in Azure credits to build their product. Check the site for round deadlines.","https://imaginecup.microsoft.com/"],
+ ["r","Always open","Microsoft","Azure for Students","$100 of Azure credit with no credit card, plus free tiers of popular services, including Azure OpenAI. Full-time university students; renew every year while enrolled.","https://azure.microsoft.com/free/students/"],
+ ["r","Always open","Google Cloud","Google Cloud for Students","200 free Google Skills credits for labs, courses and skill badges. For verified college and university students in eligible countries; credits expire after a year.","https://cloud.google.com/edu/students"],
+ ["r","Always open","GitHub","Student Developer Pack","Free professional developer tools and cloud offers for verified students aged 13+. GitHub changed its Copilot student plan during 2026, so check what is currently included.","https://education.github.com/pack"],
+ ["r","Varies by country","Google","Google Career Certificate scholarships","Local partners give free places on Google certificates, including the new AI Professional Certificate. Availability and rules depend on your country.","https://grow.google/certificates/"],
+ ["c","Closed · 2026 places filled","AWS + Udacity","AWS AI & ML Scholars","Funded 100,000 learners in 2026, with the top 4,500 going on to a free Udacity Nanodegree that includes an agent-developer track. The 2026 application window ran from March to June.","https://aws.amazon.com/ai/learn/scholarship/"],
+ ["c","Closed · Sept 2026 intake","Anthropic","Claude Campus Ambassadors and Builder Clubs","Students lead a Claude Builder Club or campus programme with API credits for members and a $3,600 stipend. The current cohort runs to June 2027.","https://claude.com/programs/campus"]
+];
+const scard=([k,t,v,n,d,u])=>`<div><span class="st ${k}">${t}</span><i>${v}</i><b>${n}</b><span>${d}</span><a href="${u}">Details →</a></div>`;
+document.getElementById('sco').innerHTML=sc.filter(x=>x[0]!='c').map(scard).join('');
+document.getElementById('scc').innerHTML=sc.filter(x=>x[0]=='c').map(scard).join('');
+const lk=[["Singapore","Singapore"],["Hong Kong","Hong Kong SAR"],["Tokyo","Tokyo, Japan"],["Sydney","Sydney, Australia"],["India","India"],["UAE","United Arab Emirates"],["London","London, United Kingdom"],["Europe","European Union"],["United States","United States"]];
+document.getElementById('lnk').innerHTML=lk.map(([n,l])=>`<a href="https://www.linkedin.com/jobs/search/?keywords=%22forward%20deployed%20engineer%22&location=${encodeURIComponent(l)}&f_TPR=r1209600">${n}</a>`).join('');
+const watch=[["Databricks","https://www.databricks.com/company/careers"],["Palantir","https://www.palantir.com/careers/"],["OpenAI","https://openai.com/careers/"],["Anthropic","https://www.anthropic.com/careers"],["Scale AI","https://scale.com/careers"],["Cohere","https://cohere.com/careers"],["Google Cloud","https://www.google.com/about/careers/applications/jobs/results/?q=forward%20deployed"]];
+document.getElementById('watch').innerHTML=watch.map(([n,u])=>`<a href="${u}">${n}</a>`).join('');
+
+const pay=[
+ ["Anthropic FDE, US","$280K–$320K a year (posted range)"],
+ ["US median, all FDE postings","about $190K range midpoint; 22% top out at $300K+"],
+ ["US average base (Indeed)","$171,911 a year"],
+ ["US FDE vs software engineer (Lightcast)","$188K+ median vs about $145K"],
+ ["Tokyo, first FDE at a global AI firm (Aquent)","¥8M–¥15M a year"]
+];
+document.getElementById('payl').innerHTML=pay.map(([k,v])=>`<div class="r"><span>${k}</span><span class="v">${v}</span></div>`).join('');
+}
+</script>
+</body></html>
