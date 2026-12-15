@@ -3,6 +3,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FDE Atlas</title>
 <meta name="description" content="A field guide and job board for the Forward Deployed Engineer (FDE) role: what FDEs do, a readiness self-check, open roles across APAC, the Middle East, Europe and the US, free training and student programmes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FDE Atlas">
+<meta property="og:title" content="FDE Atlas: the forward deployed engineer field guide">
+<meta property="og:description" content="What FDEs do, a 1-minute readiness check, a 90-day plan, and open FDE roles across APAC, the Middle East, Europe and the US posted in the last 14 days.">
+<meta property="og:url" content="https://arun-cloudsec.github.io/fde-atlas/">
+<meta property="og:image" content="https://arun-cloudsec.github.io/fde-atlas/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="FDE Atlas: the forward deployed engineer field guide. FDE job postings up 6.1 times in 2026.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arun-cloudsec.github.io/fde-atlas/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +34,7 @@ nav .in{display:flex;gap:22px;align-items:center;padding:12px max(5vw,16px);whit
 nav b{font-weight:700}nav b span{color:var(--acc)}nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
 @media(max-width:900px){nav{position:static}}
 </style>
-<nav><div class="in scroll"><a href="../" style="color:var(--ink)">← Hub</a><b>FDE<span>·</span>Atlas</b><a href="#role">The role</a><a href="#timeline">Timeline</a><a href="#playbook">Anthropic playbook</a><a href="#check">Self-check</a><a href="#jobs">Open roles</a><a href="#pay">Pay</a><a href="#path">Get in</a><a href="#training">Free training</a><a href="#students">Students</a><a href="#sources">Sources</a></div></nav>
+<nav><div class="in scroll"><a href="../" style="color:var(--ink)">← Hub</a><b>FDE<span>·</span>Atlas</b><a href="#role">The role</a><a href="#timeline">Timeline</a><a href="#playbook">Anthropic playbook</a><a href="#check">Self-check</a><a href="#jobs">Open roles</a><a href="#pay">Pay</a><a href="#path">Get in</a><a href="#training">Free training</a><a href="#github">Official GitHub</a><a href="#students">Students</a><a href="#sources">Sources</a></div></nav>
 
 <style>
 .hero h1{font-size:clamp(36px,5vw,52px);max-width:15ch}
@@ -431,6 +442,24 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </div></section>
 
 <style>
+#github{background:var(--card);border-block:2px solid var(--ink)}
+#github .tr div{background:var(--bg)}
+.gh-why{font-size:14px;border-left:3px solid var(--acc);padding-left:10px;color:var(--mute)}
+.gh-meta{font-size:13px;color:var(--mute)}
+#github h3{margin:28px 0 0;font-size:17px}
+</style>
+<section class="band" id="github"><div class="in">
+<h2>Official GitHub repositories from the vendors</h2>
+<p class="mute" style="margin-top:10px;max-width:72ch">Only repositories published by the vendors themselves (Microsoft, AWS, Anthropic and Google) on their own GitHub accounts. No community or third-party repositories are listed. Each card says why it is useful for FDE work.</p>
+<h3>Built for forward deployed engineering</h3>
+<div class="tr" id="ghf"></div>
+<h3>Vendor building blocks FDEs use every day</h3>
+<p class="small mute" style="margin-top:6px">These don't mention the FDE role, but they are the official starting points for the customer builds FDEs deliver on each platform.</p>
+<div class="tr" id="ghb"></div>
+<p class="small mute" style="margin-top:12px">Checked 15 Dec 2026: every repository is active and owned by the vendor's official GitHub organisation. Licences are as each vendor publishes them. Linked for learning; FDE Atlas is not affiliated with these vendors.</p>
+</div></section>
+
+<style>
 .sc .st{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.02em}
 .st.o{background:#dff5e3;color:#13612a}.st.r{background:#e4ecfb;color:#1a4fa0}.st.c{background:#eee;color:#555}
 .sc h3{margin:28px 0 0;font-size:17px}
@@ -457,6 +486,7 @@ footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
  <li><a href="https://www.paraform.com/insights/how-to-hire-a-forward-deployed-engineer">Paraform, How to hire a forward deployed engineer</a> (Sep 2026)</li>
  <li><a href="https://leaddev.com/hiring/the-rise-of-the-forward-deployed-engineer">LeadDev, The rise of the forward-deployed engineer</a> (Jul 2026)</li>
  <li><a href="https://claude.com/resources/collections/notes-from-the-field">Anthropic, Notes from the Field</a> and <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">How Anthropic's engineers turn ideas into AI agents</a> (Abby Sticha)</li>
+ <li>Official GitHub repositories: <a href="https://github.com/microsoft/d365cc-fde">Microsoft</a>, <a href="https://github.com/aws-samples/sample-fdep-mcp-server">AWS</a>, <a href="https://github.com/anthropics">Anthropic</a> and <a href="https://github.com/GoogleCloudPlatform">Google Cloud</a> official GitHub organisations, checked 15 Dec 2026</li>
  <li>Job roles: checked against each company's Greenhouse or Ashby job board (open status and original posting date), last verified <span class="updt"></span></li>
 </ol>
 </div></section>
@@ -584,6 +614,24 @@ const tr=[
  ["Dell Technologies","Dell Learning: AI and ML","A free on-demand Generative AI course on LLMs, alongside paid AI infrastructure training with NVIDIA. Useful for FDE roles on GPU and on-premises AI.","https://learning.dell.com/content/dell/en-us/home/training/aiml.html"]
 ];
 document.getElementById('trl').innerHTML=tr.map(([v,n,d,u])=>`<div><i>${v}</i><b>${n}</b><span>${d}</span><a href="${u}">Start free →</a></div>`).join('');
+const ghf=[
+ ["Microsoft","microsoft/d365cc-fde","Dynamics 365 Contact Center: Forward Deployed Engineering Toolkit, shared by Microsoft's FDE team from real customer projects.","See how an FDE team packages field lessons into reusable tools and agent templates.","MIT"],
+ ["AWS","aws-samples/sample-fdep-mcp-server","AWS's FDE programme kit: human playbooks for the FDE (executive workshop facilitation, working backwards, customer intake) plus matching AI agent skills.","The closest thing to an official FDE engagement method: what to run with the customer, in what order.","MIT-0"]
+];
+const ghb=[
+ ["Anthropic","anthropics/claude-cookbooks","Notebooks and recipes for building with Claude: tool use, RAG, agents and evals.","Copy-ready patterns for the prototype phase of a customer build.","MIT"],
+ ["Anthropic","anthropics/claude-quickstarts","Starter projects you can deploy, including agent and customer-support apps.","A fast path to a working demo on day one with a customer.","MIT"],
+ ["Anthropic","anthropics/skills","Anthropic's public Agent Skills: packaged instructions and scripts that agents load on demand.","Shows how to package domain know-how so an agent can reuse it across customers.","See repository"],
+ ["Google","GoogleCloudPlatform/generative-ai","Google Cloud's official samples and notebooks for Gemini and generative AI on Google Cloud.","Reference builds for customers who run on Google Cloud.","Apache-2.0"],
+ ["Google","google/adk-python","Agent Development Kit: Google's open-source toolkit for building, evaluating and deploying agents.","The official way to build agents for Google Cloud customers.","Apache-2.0"],
+ ["Microsoft","microsoft/ai-agents-for-beginners","18 lessons on building AI agents, with code samples.","Structured groundwork before your first customer agent.","MIT"],
+ ["Microsoft","Azure-Samples/azure-search-openai-demo","Reference app for retrieval-augmented generation (RAG) on Azure, ready to deploy.","The pattern most enterprise customers ask for first: chat over their own documents.","MIT"],
+ ["AWS","aws-samples/amazon-bedrock-samples","Examples for getting started with Amazon Bedrock, including agents and knowledge bases.","Reference builds for customers who run on AWS.","MIT-0"],
+ ["AWS","awslabs/mcp","Official open-source MCP servers for AWS services.","Connect an agent to a customer's AWS environment without writing every integration yourself.","Apache-2.0"]
+];
+const ghcard=([v,r,d,w,l])=>`<div><i>${esc(v)}</i><b>${esc(r.split('/')[1])}</b><span class="gh-meta">github.com/${esc(r)} · ${esc(l)}</span><span>${esc(d)}</span><span class="gh-why"><b style="font-size:14px">Why it helps:</b> ${esc(w)}</span><a href="https://github.com/${esc(r)}">Open on GitHub →</a></div>`;
+document.getElementById('ghf').innerHTML=ghf.map(ghcard).join('');
+document.getElementById('ghb').innerHTML=ghb.map(ghcard).join('');
 const sc=[
  ["o","Open · deadline 28 Feb 2027","Anthropic + CodePath","Claude Corps fellowship","A 12-month, full-time paid fellowship ($85,000) putting AI to work inside US nonprofits. No degree needed; students can apply if it won't pause their studies. Must be 18+ and authorised to work in the US.","https://www.codepath.org/claude-corps"],
  ["o","Open · 2027 round","Microsoft","Imagine Cup 2027","Microsoft's global startup competition, now with a student startup prize. Teams can unlock up to $5,000 in Azure credits to build their product. Check the site for round deadlines.","https://imaginecup.microsoft.com/"],
