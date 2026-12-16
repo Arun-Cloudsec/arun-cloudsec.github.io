@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARTEX vs Microsoft Perception</title>
-<meta name="description" content="How the ARTEX AI attack framework works, how Microsoft Perception defends against it, and what to do now. Animated walkthrough with videos, official guidance and GitHub resources.">
+<title>Defending against ARTEX: a layered approach</title>
+<meta name="description" content="How the ARTEX AI attack framework works, which layers of defence help stop it, and where AI defence such as Microsoft Perception fits. Animated guide with videos, official guidance and GitHub resources.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arun's AI Hub">
-<meta property="og:title" content="ARTEX vs Microsoft Perception: AI attacks, AI defends">
-<meta property="og:description" content="An animated guide to the AI attack framework, Microsoft's AI security agents, and the defences that break the chain. With Ignite videos and GitHub resources.">
+<meta property="og:title" content="Defending against ARTEX: a layered approach">
+<meta property="og:description" content="No single tool stops an AI-driven attack. See how ARTEX works, which layers of defence help stop it, and where AI defence fits.">
 <meta property="og:url" content="https://arun-cloudsec.github.io/artex-perception/">
-<meta property="og:image" content="https://arun-cloudsec.github.io/artex-perception/og.png">
+<meta property="og:image" content="https://arun-cloudsec.github.io/artex-perception/og-layers.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="AI attacks, AI defends: ARTEX vs Microsoft Perception">
+<meta property="og:image:alt" content="Defending against ARTEX: a layered approach">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://arun-cloudsec.github.io/artex-perception/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +51,7 @@ nav .in{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-block:1
 /* team */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}.team div{border-radius:14px;padding:22px}.team .r{background:var(--redb)}.team .b{background:var(--blueb)}.team .g{background:var(--greenb)}.team .r h3{color:var(--red)}.team .b h3{color:var(--blue)}.team .g h3{color:var(--green)}.team p{margin-top:8px}
 /* todo */
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:28px}.fit div{background:var(--card);border-radius:14px;padding:22px 24px}.fit div+div{background:var(--ink);color:#fff}.fit ul{margin-top:10px;padding-left:20px}.fit li{margin:6px 0}
 .todo{list-style:none;padding:0;margin-top:26px;border-top:2px solid var(--ink)}.todo label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer}.todo input{width:22px;height:22px;margin-top:2px;accent-color:var(--green)}.todo b{font-size:19px}.todo span span{display:block;color:var(--mute)}.todo label:has(:checked) b{color:var(--green)}
 .tl{list-style:none;padding:0;margin-top:26px}.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:18px;padding:12px 0;border-top:1px solid var(--line)}.tl b{font-variant-numeric:tabular-nums}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin-top:28px}
@@ -61,11 +62,11 @@ nav .in{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-block:1
 @media(max-width:820px){.flow{flex-direction:column;align-items:stretch;gap:36px;padding-bottom:0;padding-right:44px}.n{min-height:0}.grp{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grp .n{padding:10px}.grp .n b{font-size:16px}.sim{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:2px}nav{position:static}.say{min-height:170px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
-<nav><div class="in"><a href="../">← Hub</a><a href="#artex">ARTEX</a><a href="#chain">Break the chain</a><a href="#perception">Perception</a><a href="#do">What to do</a><a href="#videos">Videos</a><a href="#github">GitHub</a><a href="#reading">Reading</a></div></nav>
+<nav><div class="in"><a href="../">← Hub</a><a href="#artex">ARTEX</a><a href="#chain">Layers of defence</a><a href="#do">What to do</a><a href="#perception">Where AI defence fits</a><a href="#videos">Videos</a><a href="#github">GitHub</a><a href="#reading">Reading</a></div></nav>
 <main>
-<section><div class="in"><h1>AI attacks, AI defends: ARTEX vs Microsoft Perception</h1>
-<p class="lead">ARTEX lets attackers hand the work of a break-in to AI agents. Microsoft Perception gives defenders AI agents of their own. This guide shows how both work, and which defences stop the attack.</p>
-<div class="facts"><div><b>Under 3 hours</b>From first targeting to highly privileged cloud access, in one campaign Microsoft described.</div><div><b>Little human input</b>ARTEX agents plan, adapt and act. Both state-backed groups and criminals have used it.</div><div><b>Known techniques</b>It mostly chains familiar methods faster, so the security basics still work against it.</div></div>
+<section><div class="in"><h1>Defending against ARTEX: a layered approach</h1>
+<p class="lead">ARTEX lets attackers hand much of the work of a break-in to AI agents. No single tool stops that. This guide shows how the attack works, which layers of defence help stop it, and where AI defence such as Microsoft Perception fits.</p>
+<div class="facts"><div><b>Under 3 hours</b>From first targeting to highly privileged cloud access, in one campaign Microsoft described.</div><div><b>Little human input</b>ARTEX agents plan, adapt and act. Both state-backed groups and criminals have used it.</div><div><b>Known techniques</b>Microsoft says ARTEX mostly automates known methods by chaining them together, so the security basics still matter.</div></div>
 </div></section>
 
 <section class="darkb" id="artex"><div class="in"><h2>How ARTEX runs an attack</h2>
@@ -73,20 +74,21 @@ nav .in{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-block:1
 <div class="flow" id="af"></div><div class="ctl"><button id="ap" type="button">Pause</button></div><div class="say" id="asay" aria-live="off"></div>
 <p class="note">High-level view for defenders, based on Microsoft's 25 November analysis. This page does not link to ARTEX or its copies.</p></div></section>
 
-<section id="chain"><div class="in"><h2>Break the chain: which defence stops it?</h2>
-<p class="lead">Turn defences on, then run the attack. The earlier it stops, the less there is to clean up.</p>
+<section id="chain"><div class="in"><h2>Layers of defence: where could it stop?</h2>
+<p class="lead">Each layer gives you another chance to stop the attack. Turn layers on, then run the attack. The earlier it stops, the less there is to clean up.</p>
 <div class="sim"><div class="sw" id="sw"></div><div><ol class="ch" id="ch"></ol><p id="res" aria-live="polite"></p><div class="ctl" style="margin-top:0"><button id="run" type="button" style="background:var(--ink);color:#fff;border-color:var(--ink)">Run the attack</button><button id="rst" type="button">Reset</button></div></div></div>
-<p class="note">A simplified teaching model, not a prediction. Real attackers retry and change route, which is why you need several layers.</p></div></section>
+<p class="note">A simplified teaching model, not a prediction. No control works every time, and real attackers retry and change route. That is why you need several layers, plus monitoring and a tested response plan.</p></div></section>
 
-<section id="perception" class="white"><div class="in"><h2>How Microsoft Perception defends</h2>
-<p class="lead">Perception is a system of AI security agents in the Microsoft Defender portal. It became generally available on 17 November 2026, though some features are still in preview.</p>
-<div class="team"><div class="r"><h3>Red agents</h3><p>Simulate attacks before a breach to find the weak points first.</p></div><div class="b"><h3>Blue agents</h3><p>Detect, triage and investigate threats.</p></div><div class="g"><h3>Green agents</h3><p>Fix weaknesses and reduce exposure.</p></div></div>
-<h3 style="margin-top:44px;font-size:26px">See it work on an ARTEX report</h3><p class="note" style="font-size:17px">Microsoft gave the "Protect against a threat" playbook a report on ARTEX attacks. Select a step to see what came out.</p>
-<div class="flow" id="pf" style="padding-bottom:0"></div><div class="ctl"><button id="pp" type="button">Pause</button></div><div class="say" id="psay" style="background:var(--bg)" aria-live="off"></div>
-<p class="note">Results come from Microsoft's simulated company, not a real customer. Microsoft also ran a second test using a Wiz report, with different numbers.</p></div></section>
-
-<section id="do"><div class="in"><h2>What to do now</h2><p class="lead">These steps help with or without Perception. Tick them off as you go; your ticks stay in this browser.</p><ul class="todo" id="todo"></ul>
+<section id="do" class="white"><div class="in"><h2>What to do now</h2><p class="lead">These steps help whichever security products you use. Tick them off as you go; your ticks stay in this browser.</p><ul class="todo" id="todo"></ul>
 <h3 style="margin-top:44px;font-size:26px">Signs to look for</h3><ul style="margin-top:12px;padding-left:22px;max-width:80ch"><li>Bursts of varied requests from one source in a short time</li><li>Web server processes starting a command shell</li><li>Several short-lived web shells with numbered names</li><li>New script files in web or upload folders</li><li>Rapid reads of .env, key and password files</li></ul></div></section>
+
+<section id="perception"><div class="in"><h2>Where AI defence fits: Microsoft Perception</h2>
+<p class="lead">AI defence helps a security team work faster across the layers above. Microsoft Perception is one example: a system of AI security agents in the Microsoft Defender portal. It became generally available on 17 November 2026, though some features are still in preview.</p>
+<div class="fit"><div><h3>What it helps with</h3><ul><li>Turning a threat report into a plan</li><li>Finding systems that may be exposed</li><li>Suggesting detections and triaging alerts</li><li>Ranking what to fix first</li></ul></div><div><h3>What you still need</h3><ul><li>Patching, MFA, least privilege, endpoint protection and network controls in place</li><li>Good logs, because agents can only work with the data they have</li><li>People to check findings, tune detections and approve high-impact actions</li><li>Backups and a tested incident response plan</li></ul></div></div>
+<h3 style="margin-top:44px;font-size:26px">Three types of agent</h3><div class="team" style="margin-top:16px"><div class="r"><h3>Red agents</h3><p>Simulate attacks before a breach to find the weak points first.</p></div><div class="b"><h3>Blue agents</h3><p>Detect, triage and investigate threats.</p></div><div class="g"><h3>Green agents</h3><p>Fix weaknesses and reduce exposure.</p></div></div>
+<h3 style="margin-top:44px;font-size:26px">See it work on an ARTEX report</h3><p class="note" style="font-size:17px">Microsoft gave the "Protect against a threat" playbook a report on ARTEX attacks. Select a step to see what came out.</p>
+<div class="flow" id="pf" style="padding-bottom:0"></div><div class="ctl"><button id="pp" type="button">Pause</button></div><div class="say" id="psay" aria-live="off"></div>
+<p class="note">Results come from Microsoft's simulated company, not a real customer, and show analysis and recommendations rather than a live attack being stopped. Using configuration data alone, the agents could not confirm some suspected flaws. Microsoft also ran a second test using a Wiz report, with different numbers.</p></div></section>
 
 <section class="white"><div class="in"><h2>How it unfolded</h2><ol class="tl" id="tl"></ol></div></section>
 
@@ -151,7 +153,7 @@ $('run').onclick=async()=>{clr();const me=job,on=i=>$('sw').querySelector(`[data
  for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,still?0:650));if(me!==job)return;
   if(on(i)){L[i].className='stop';L[i].querySelector('em').textContent='Stopped';$('res').textContent=i?`Stopped at step ${i+1}. Steps 1 to ${i} still need investigating.`.replace('Steps 1 to 1 still need','Step 1 still needs'):'Stopped at the first step. Little to clean up.';return}
   L[i].className='hit';L[i].querySelector('em').textContent='Through'}
- $('res').textContent='The attack reached your data. Turn on a defence and run it again.'};
+ $('res').textContent='The attack reached your data. Turn on a layer and run it again.'};
 $('rst').onclick=()=>{clr();$('sw').querySelectorAll('input').forEach(x=>x.checked=false)};$('sw').onchange=clr;
 
 const T=[['Patch ASP.NET and IIS servers','Start with internet-facing ones, restart them, and confirm the update worked.'],['Check whether someone is already in','Patching does not remove an attacker. If you suspect a break-in, isolate the server, keep the logs, then replace machine keys and secrets.'],['Require phishing-resistant MFA','Administrators first, then everyone. Block older sign-in methods.'],['Remove public access you don\'t need','Find every internet-facing system and put a web application firewall in front of what must stay.'],['Set endpoint protection to block','Turn on tamper protection and cloud-delivered protection, on Linux servers too.'],['Clean up apps and secrets','Remove unused apps, limit who can approve new ones, and move off stored passwords.'],['Plant decoys','Fake secrets that nobody should touch give you an early warning.']];
