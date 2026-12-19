@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft Purview Data Security Blueprint · Arun Vivek Ponniah</title>
+<meta name="description" content="A delivery blueprint for Microsoft Purview: architecture, design decisions, prerequisites, sensitive data classification, and DLP enforcement across endpoints, network, applications, storage, databases, on-premises and other clouds, plus how Purview feeds Microsoft Perception.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Microsoft Purview Data Security Blueprint">
+<meta property="og:description" content="Architecture, design decisions, prerequisites and DLP enforcement across endpoint, network, apps, storage, databases, on-premises and multicloud. Checked 19 Dec 2026.">
+<meta property="og:url" content="https://arun-cloudsec.github.io/purview/">
+<meta property="og:image" content="https://arun-cloudsec.github.io/purview/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arun-cloudsec.github.io/purview/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#121416);--card:light-dark(#fff,#1b1e21);--ink:light-dark(#0d0e10,#eceef1);--mute:light-dark(#53575e,#a1a6ad);--line:light-dark(#c8ccd2,#33373c);--acc:#0f6cbd;--acc2:#7a3cff;--accs:light-dark(#e8f1fb,#13263a);--ok:#1a7f37;--warn:#b35900;--bad:#c42b1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4vw,62px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.band.alt{background:var(--card);border-block:1px solid var(--line)}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px}
+p{margin:0}a{color:inherit}.mute{color:var(--mute)}.small{font-size:13px}.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.kick{font:600 12px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:12px;display:block}
+.sub{max-width:72ch;margin-top:12px;font-size:17px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+nav b{font-weight:700}nav b span{color:var(--acc)}nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+/* hero */
+.hero h1{font-size:clamp(36px,5.2vw,58px);max-width:18ch}
+.hero .lede{font-size:18px;max-width:64ch;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;font-size:14px}
+.who{display:flex;gap:16px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.who .badge{border-left:4px solid var(--acc);padding:4px 0 4px 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:600;min-height:44px}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;margin-top:34px;background:var(--line);border:2px solid var(--ink)}
+.news div{background:var(--card);padding:16px 18px}.news b{display:block;font-size:13px;font-family:"Geist Mono",monospace;color:var(--acc);margin-bottom:6px}
+.news div.w b{color:var(--warn)}
+/* architecture */
+.arch{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.1fr) 40px minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch}
+.col{display:flex;flex-direction:column;gap:8px}
+.col>h4{margin:0 0 4px;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.node{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.3;transition:border-color .2s,background .2s,opacity .2s}
+.node small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+button.node{font:inherit;text-align:left;color:inherit;cursor:pointer;min-height:44px}
+button.node[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.node.lit{border-color:var(--acc);background:var(--accs)}
+.arch.f .node:not(.lit):not([aria-pressed=true]){opacity:.45}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:22px}
+.plane{grid-column:1/-1;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.plane .node{border-style:dashed}
+@media(max-width:980px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:34px}}
+.pdet{margin-top:18px;background:var(--card);border:2px solid var(--ink);padding:20px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.pdet h3{grid-column:1/-1}.pdet b{display:block;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.pdet p{font-size:15px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.band.alt .card{background:var(--bg)}
+.card h3{margin-bottom:8px}.card p{font-size:15px}.card ul{margin:10px 0 0;padding-left:18px;font-size:15px}.card li{margin:4px 0}
+.card .tag{display:inline-block;font:600 11px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.dec{border-left:4px solid var(--acc)}
+.dec .q{font-weight:600}.dec .a{margin-top:8px}.dec .w{margin-top:8px;color:var(--mute);font-size:14px}
+/* checklist */
+.ck{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.ck fieldset{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 18px 10px;margin:0}
+.band.alt .ck fieldset{background:var(--bg)}
+.ck legend{font-weight:600;padding:0 6px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;cursor:pointer;min-height:44px}
+.ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.ck small{display:block;color:var(--mute);font-size:13px}
+.meter{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter .t{flex:1 1 260px;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+/* classify */
+.cls{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2px;background:var(--line);border:2px solid var(--ink)}
+.cls div{background:var(--card);padding:18px}.cls b{display:block;font-size:17px;margin-bottom:6px}.cls span{font-size:14px}.cls em{display:block;font-style:normal;font-size:12px;color:var(--acc);font-family:"Geist Mono",monospace;margin-top:8px}
+.labels{margin-top:22px;display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.labels div{flex:1 1 170px;padding:14px 16px;background:var(--card);border-right:1px solid var(--line)}
+.labels div:last-child{border-right:0}.labels b{display:block}.labels span{font-size:13px;color:var(--mute)}
+.labels div:nth-child(1){box-shadow:inset 0 5px 0 #6b7280}.labels div:nth-child(2){box-shadow:inset 0 5px 0 #2563eb}.labels div:nth-child(3){box-shadow:inset 0 5px 0 #d97706}.labels div:nth-child(4){box-shadow:inset 0 5px 0 #dc2626}.labels div:nth-child(5){box-shadow:inset 0 5px 0 #7c2d12}
+/* enforcement tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.tabs button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 16px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.enf{margin-top:16px;background:var(--card);border:2px solid var(--ink);padding:22px}
+.enf h3{font-size:24px}.enf .one{margin-top:6px;color:var(--mute);max-width:80ch}
+.enf .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:18px}
+.enf .g b{display:block;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.enf ul{margin:0;padding-left:18px;font-size:15px}.enf li{margin:4px 0}
+.enf .lim b{color:var(--warn)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-size:14px}
+.flow span{background:var(--accs);border:1px solid var(--line);padding:6px 10px;border-radius:6px}.flow i{font-style:normal;color:var(--mute)}
+.st{display:inline-block;font:600 11px/1 "Geist Mono",monospace;padding:4px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;border:1px solid currentColor}
+.st.ga{color:var(--ok)}.st.pv{color:var(--warn)}.st.rt{color:var(--bad)}
+/* roadmap */
+.road{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border:2px solid var(--ink)}
+.road div{padding:18px;background:var(--card);border-right:1px solid var(--line);position:relative}
+.road div:last-child{border-right:0}
+.road .n{font:600 13px/1 "Geist Mono",monospace;color:var(--acc)}.road h3{margin:8px 0 4px;font-size:18px}.road .d{font-size:13px;color:var(--mute)}
+.road ul{margin:10px 0 0;padding-left:16px;font-size:14px}.road li{margin:3px 0}
+.road .out{margin-top:10px;font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
+.kpi{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}.band.alt .kpi div{background:var(--bg)}
+.kpi b{display:block;font-size:15px}.kpi span{font-size:13px;color:var(--mute)}
+/* use cases */
+.uc .sc{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;margin-top:10px;font-size:14px}
+.uc .sc b{font:600 11px/1.6 "Geist Mono",monospace;text-transform:uppercase;color:var(--acc)}
+/* perception */
+.pflow{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:s}
+.pflow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:relative}
+.band.alt .pflow div{background:var(--bg)}
+.pflow div::before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:14px;background:var(--acc2);color:#fff;font:600 12px/20px "Geist Mono",monospace;width:20px;text-align:center;border-radius:10px}
+.pflow b{display:block;margin-bottom:4px}.pflow span{font-size:14px}
+.lim li{margin:6px 0}
+.src li{margin:5px 0;font-size:15px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.note{margin-top:14px;font-size:13px;color:var(--mute);max-width:90ch}
+</style></head><body>
+
+<nav><div class="in"><a href="../" style="color:var(--ink)">← Hub</a><b>Purview<span>·</span>Blueprint</b><a href="#arch">Architecture</a><a href="#design">Design decisions</a><a href="#prereq">Prerequisites</a><a href="#classify">Find sensitive data</a><a href="#enforce">Enforce DLP</a><a href="#roadmap">Implementation</a><a href="#usecases">Use cases</a><a href="#perception">Purview + Perception</a><a href="#limits">Limits</a><a href="#sources">Sources</a></div></nav>
+
+<section class="band hero"><div class="in">
+ <span class="kick">Data security delivery blueprint · checked 19 Dec 2026</span>
+ <h1>Microsoft Purview, designed and enforced end to end</h1>
+ <p class="lede">How I design and roll out Microsoft Purview so sensitive data is found, labelled and protected wherever it lives: on laptops, on the network, in Microsoft 365 and SaaS apps, in cloud storage and databases, on-premises, and in AWS and Google Cloud. It also covers how Purview feeds Microsoft Perception, the new AI security agents in Defender.</p>
+ <div class="chips"><span>Information Protection</span><span>Data Loss Prevention</span><span>DSPM</span><span>Insider Risk</span><span>Defender for Cloud</span><span>Fabric</span><span>Microsoft Perception</span></div>
+ <div class="who">
+  <div class="badge"><b>Arun Vivek Ponniah</b><br><span class="mute small">Cloud and AI Security Architect · CCSP · SC-100 · ISO/IEC 42001 Lead Implementer · TOGAF</span></div>
+  <a class="btn" href="https://www.linkedin.com/in/arunvivek1/">Talk to me about Purview →</a>
+  <a class="btn o" href="#arch">See the architecture</a>
+ </div>
+ <div class="news">
+  <div><b>Ignite, Nov 2026</b>Enhanced data classification becomes generally available in January 2027. DLP for Copilot on unlabelled sensitive files and for local AI agents on Windows enters public preview in January 2027.</div>
+  <div class="w"><b>Retiring 12 Nov 2027</b>Purview data governance (Data Map, Unified Catalog, classic Azure Purview) moves to the Microsoft Fabric OneLake catalog. Purview data security and compliance are not affected.</div>
+  <div class="w"><b>Retired 7 Dec 2026</b>DSPM preview partner feeds for Salesforce (Varonis), Databricks (BigID), Snowflake (Cyera) and Google Cloud (OneTrust).</div>
+  <div class="w"><b>By 31 Dec 2026</b>DSPM classic and DSPM for AI classic close. Everything moves to the new unified DSPM experience.</div>
+ </div>
+</div></section>
+
+<section class="band alt" id="arch"><div class="in">
+ <span class="kick">Reference architecture</span>
+ <h2>One classification, enforced at every layer</h2>
+ <p class="sub">Define sensitive data once, then reuse that definition at every enforcement point. Select a data location to trace how it is classified, enforced and monitored.</p>
+ <div class="arch" id="arch-d">
+  <div class="col" id="c-src"><h4>1 · Where data lives</h4></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="col" id="c-cls"><h4>2 · Classify once</h4></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="col" id="c-enf"><h4>3 · Enforce</h4></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="col" id="c-mon"><h4>4 · Detect and respond</h4></div>
+  <div class="plane" id="c-plane"></div>
+ </div>
+ <div class="pdet" id="pdet" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="design"><div class="in">
+ <span class="kick">Design considerations</span>
+ <h2>The decisions that make or break a Purview rollout</h2>
+ <p class="sub">Most failed Purview projects fail on these decisions, not on configuration. For each one: the question, the choice I recommend, and why.</p>
+ <div class="grid" id="dec"></div>
+</div></section>
+
+<section class="band alt" id="prereq"><div class="in">
+ <span class="kick">Prerequisites</span>
+ <h2>Readiness checklist</h2>
+ <p class="sub">Tick what is already in place. Your progress is kept only in this browser. Licensing comes first, because a design the licences can't support won't get built.</p>
+ <div class="meter"><b id="ckp">0%</b><div class="t"><i id="ckb"></i></div><span class="mute small" id="ckn"></span></div>
+ <div class="ck" id="ck"></div>
+</div></section>
+
+<section class="band" id="classify"><div class="in">
+ <span class="kick">Identify sensitive information</span>
+ <h2>How Purview finds sensitive data</h2>
+ <p class="sub">Use the right classifier for each kind of data. Patterns catch ID and card numbers, Exact Data Match catches your real customer records, fingerprints catch your forms, and trainable classifiers catch contracts and source code.</p>
+ <div class="cls" id="cls"></div>
+ <h3 style="margin-top:34px">A label taxonomy people can actually use</h3>
+ <p class="mute" style="margin-top:6px;max-width:80ch">Five top-level labels at most, with sub-labels only where protection differs. Encryption is applied only at the top two levels.</p>
+ <div class="labels">
+  <div><b>Public</b><span>No controls. Marking only.</span></div>
+  <div><b>General</b><span>Default label for new content. No encryption.</span></div>
+  <div><b>Confidential</b><span>Header marking. DLP warns on external sharing. Optional encryption for named groups.</span></div>
+  <div><b>Highly Confidential</b><span>Encryption, no forwarding, DLP blocks external sharing and USB copy.</span></div>
+  <div><b>Restricted</b><span>Named users only, Double Key Encryption only where a regulator requires it.</span></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="enforce"><div class="in">
+ <span class="kick">Enforcement</span>
+ <h2>DLP across endpoint, network, applications, storage and databases</h2>
+ <p class="sub">Each layer has its own enforcement point, prerequisites and blind spots. Choose a layer.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="enf" id="enf" role="tabpanel" aria-live="polite"></div>
+ <p class="note">Status tags: <span class="st ga">GA</span> generally available · <span class="st pv">Preview</span> public preview or announced · <span class="st rt">Retiring</span> on a retirement path. Checked against Microsoft Learn, Microsoft Message Center and Ignite 2026 coverage on 19 Dec 2026.</p>
+</div></section>
+
+<section class="band" id="roadmap"><div class="in">
+ <span class="kick">How I implement it</span>
+ <h2>From discovery to enforcement in six phases</h2>
+ <p class="sub">Every policy starts in simulation and moves to blocking only once false positives are low and users have seen policy tips. Durations are typical for a mid-size enterprise and depend on scope.</p>
+ <div class="road" id="road"></div>
+ <h3 style="margin-top:34px">What I measure</h3>
+ <div class="kpi" id="kpi"></div>
+</div></section>
+
+<section class="band alt" id="usecases"><div class="in">
+ <span class="kick">Use cases</span>
+ <h2>Scenarios this design handles</h2>
+ <p class="sub">Each scenario shows the risk, the controls that stop it, and how the SOC sees it.</p>
+ <div class="grid uc" id="uc"></div>
+</div></section>
+
+<section class="band" id="perception"><div class="in">
+ <span class="kick">Purview and Microsoft Perception</span>
+ <h2>Purview is the data layer under AI-driven security operations</h2>
+ <p class="sub">Microsoft Perception, generally available since Ignite in November 2026, runs red, blue and green security agents from the Defender portal. Its signals layer draws on Defender, Entra, Intune, Sentinel and Purview, so the quality of your Purview set-up shapes what the agents can see and do.</p>
+ <div class="pflow">
+  <div><b>Purview classifies</b><span>Sensitive information types, Exact Data Match and labels mark which files, messages and records matter.</span></div>
+  <div><b>DLP and Insider Risk raise alerts</b><span>Alerts flow into Defender XDR incidents and the Sentinel workspace with file, user and device context.</span></div>
+  <div><b>Blue agents investigate</b><span>Alert Triage and Attack Investigation agents work on those incidents, but only if their agent identity is granted access to the DLP alert data.</span></div>
+  <div><b>Green agents prioritise fixes</b><span>Posture Prioritization weighs exposures; sensitivity context helps rank a public bucket with customer data above one with logs.</span></div>
+  <div><b>Humans approve, Purview enforces</b><span>Analysts approve remediation. Purview labels, DLP and Data Security Triage Agent close the loop on the data side.</span></div>
+ </div>
+ <div class="grid">
+  <div class="card dec"><p class="q">Design rule 1: get sensitivity context right before adding agents</p><p class="a">Agents can only prioritise data they can see as sensitive. Unlabelled, unclassified data looks the same as logs to them.</p></div>
+  <div class="card dec"><p class="q">Design rule 2: scope agent permissions like a privileged user</p><p class="a">Each Perception agent runs under its own agent identity and gets access through Defender unified RBAC. Grant DLP alert access only to the agents that need it, and review it like any privileged role.</p></div>
+  <div class="card dec"><p class="q">Design rule 3: protect the agents' own data use</p><p class="a">Use DSPM agent observability and DLP for Copilot and agents, so AI tools used across the business don't become a new leakage path.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="limits"><div class="in">
+ <span class="kick">Limits and watch-outs</span>
+ <h2>What Purview does not do, and what I put in its place</h2>
+ <div class="grid" id="lim"></div>
+</div></section>
+
+<section class="band" id="sources"><div class="in">
+ <span class="kick">Sources</span>
+ <h2>Checked 19 Dec 2026</h2>
+ <ul class="src">
+  <li><a href="https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/">Microsoft Security blog: Security for the agentic era, powered by Microsoft Perception</a> (17 Nov 2026)</li>
+  <li><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-permissions">Microsoft Learn: Permissions and access in Microsoft Perception</a></li>
+  <li><a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/secure-the-data-that-fuels-ai-with-microsoft-purview/4573266">Microsoft Tech Community: Secure the data that fuels AI with Microsoft Purview</a> (Nov 2026)</li>
+  <li><a href="https://learn.microsoft.com/purview/dlp-network-data-security-learn">Microsoft Learn: Network data security</a> and <a href="https://learn.microsoft.com/purview/dlp-browser-dlp-learn">DLP in Edge for Business</a></li>
+  <li><a href="https://learn.microsoft.com/purview/dlp-on-premises-scanner-learn">Microsoft Learn: DLP on-premises repositories</a> and <a href="https://learn.microsoft.com/purview/deploy-scanner">Information protection scanner</a></li>
+  <li><a href="https://learn.microsoft.com/purview/dlp-powerbi-get-started">Microsoft Learn: DLP policies for Fabric and Power BI</a></li>
+  <li><a href="https://learn.microsoft.com/azure/defender-for-cloud/concept-data-security-posture-prepare">Microsoft Learn: Defender for Cloud data security posture, support and prerequisites</a></li>
+  <li><a href="https://learn.microsoft.com/purview/whats-new">Microsoft Learn: What's new in Microsoft Purview</a> (FTP/SFTP endpoint DLP, DLP for non-Microsoft connected apps)</li>
+  <li><a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/a-next-step-in-the-evolution-of-the-microsoft-data-governance-strategy/4572227">Microsoft: A next step in the evolution of the Microsoft data governance strategy</a> (12 Nov 2026)</li>
+  <li><a href="https://mc.merill.net/message/MC1545691">Message Center MC1545691: Retirement of select DSPM partner integrations</a> and <a href="https://mc.merill.net/message/MC1481315">MC1481315: DSPM classic retirement</a></li>
+  <li><a href="https://www.microsoft.com/licensing/guidance/Microsoft-Purview">Microsoft Licensing: Purview licensing guidance</a> and <a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description">Purview service description</a></li>
+ </ul>
+ <p class="note">This page is an independent architecture blueprint written by Arun Vivek Ponniah. It is not affiliated with or endorsed by Microsoft. Product names, availability and licensing change often; confirm against Microsoft's current documentation before you design.</p>
+</div></section>
+
+<footer>Microsoft Purview Data Security Blueprint · Arun Vivek Ponniah · <a href="https://www.linkedin.com/in/arunvivek1/">LinkedIn</a> · <a href="../">More on the hub</a> · last checked 19 Dec 2026</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- architecture ---------- */
+const CLS={sit:"Sensitive info types",edm:"Exact Data Match",tc:"Trainable classifiers",lab:"Sensitivity labels"};
+const ENF={lab:"Labels + encryption",edlp:"Endpoint DLP",ndlp:"Network DLP (SASE, Edge)",adlp:"App DLP (M365, Copilot, SaaS)",fdlp:"Fabric DLP restrict access",scan:"On-prem scanner + DLP",mdc:"Defender for Cloud posture"};
+const MON={act:"Activity explorer + alerts",dspm:"DSPM",xdr:"Defender XDR + Sentinel",per:"Microsoft Perception agents"};
+const SRC=[
+ {id:"ep",n:"Endpoints",s:"Windows and macOS devices",c:["sit","edm","tc","lab"],e:["edlp","lab"],m:["act","xdr","per"],
+  how:"Devices are onboarded to Purview through Defender for Endpoint or Intune. The Endpoint DLP agent classifies files when they are created or changed.",
+  enf:"Audit, block with override or block for copy to USB, network shares, clipboard, print, upload to unallowed cloud domains, unallowed apps, RDP and FTP or SFTP transfers.",
+  watch:"No Linux agent. Some controls work only on Windows. Roll out in pilot device groups."},
+ {id:"nw",n:"Network and browser",s:"Web traffic, gen-AI sites",c:["sit","edm","lab"],e:["ndlp"],m:["act","dspm","xdr"],
+  how:"Purview sends policy to an integrated SASE or secure browser. The network tool sends matching HTTP and HTTPS traffic back to Purview for classification.",
+  enf:"Block or warn when sensitive text or files go to unsanctioned AI apps and SaaS. Edge for Business applies inline DLP even on unmanaged devices via the work profile.",
+  watch:"Third-party SASE needs pay-as-you-go billing. TLS inspection must be in place at the SASE."},
+ {id:"m365",n:"Microsoft 365 and Copilot",s:"Exchange, SharePoint, OneDrive, Teams",c:["sit","edm","tc","lab"],e:["lab","adlp"],m:["act","dspm","xdr","per"],
+  how:"Classification runs natively in the service. Auto-labelling policies label content at rest and in use.",
+  enf:"Block external sharing, encrypt, restrict Copilot from processing labelled content, and from January 2027 (preview) stop Copilot grounding on unlabelled files that contain sensitive data.",
+  watch:"Teams chat DLP and auto-labelling need E5-tier licences. Encryption affects search and eDiscovery: plan it."},
+ {id:"saas",n:"SaaS apps",s:"Box, Google Workspace, Salesforce",c:["sit","lab"],e:["adlp","ndlp"],m:["act","xdr"],
+  how:"Defender for Cloud Apps connectors bring the app into scope, using the same classification engine as Microsoft 365.",
+  enf:"DLP policies for non-Microsoft connected apps (preview), file policies, session controls and auto-labelling at rest.",
+  watch:"Coverage depends on each app's API connector. Check per app."},
+ {id:"stor",n:"Cloud storage",s:"Azure Blob, AWS S3, Google Cloud Storage",c:["sit","lab"],e:["mdc"],m:["xdr","per"],
+  how:"Defender for Cloud sensitive data discovery (Defender CSPM or Defender for Storage) samples objects using Purview sensitive info types and labels.",
+  enf:"Posture enforcement: attack paths, block public access, private endpoints, least-privilege access, and malware scanning for uploads. Not inline DLP.",
+  watch:"Discovery samples content rather than scanning every object. Customer-managed-key encrypted S3 data is not discovered."},
+ {id:"db",n:"Databases and analytics",s:"Fabric, Azure SQL, AWS RDS, mirrored Snowflake",c:["sit","lab"],e:["fdlp","mdc"],m:["act","xdr"],
+  how:"Fabric DLP evaluates lakehouses, warehouses, SQL, KQL and mirrored databases when data changes. Defender CSPM discovers sensitive Azure SQL and AWS RDS.",
+  enf:"Restrict access to owners or internal users, policy tips and alerts in Fabric. Database-native controls (masking, row-level security, encryption) for the rows and columns.",
+  watch:"Purview DLP does not act on individual rows or columns. Some Fabric item types are still in preview."},
+ {id:"onp",n:"On-premises",s:"SMB/NFS file shares, SharePoint Server",c:["sit","edm","lab"],e:["scan","lab"],m:["act","dspm"],
+  how:"The information protection scanner runs on Windows Server, crawls UNC paths and SharePoint Server libraries, and labels by policy.",
+  enf:"DLP on-premises actions: block everyone except owner, or remove the Everyone and Domain Users groups from file permissions. Labels can apply encryption.",
+  watch:"DLP needs a full scanner deployment first. Size scanner nodes and SQL for file volume."},
+ {id:"ai",n:"AI apps and agents",s:"Copilot, agents, local AI tools",c:["sit","lab"],e:["adlp","edlp","ndlp"],m:["dspm","xdr","per"],
+  how:"DSPM inventories AI apps and agents and their sensitive data interactions, with prompt and response evidence.",
+  enf:"DLP for Copilot prompts and grounding, browser and network DLP for third-party AI, and (preview, January 2027) DLP for local agents on Windows.",
+  watch:"Several agent controls are previews. Start in audit mode."}
+];
+const PLANE=[["Microsoft Entra ID","Identity, Conditional Access, admin units"],["Intune and Defender for Endpoint","Device onboarding and health"],["Audit (Standard or Premium)","Evidence for every control"],["Unified RBAC and role groups","Least-privilege admins and reviewers"]];
+const node=(id,t,cls)=>`<div class="node" data-k="${id}">${esc(t)}</div>`;
+document.getElementById('c-src').insertAdjacentHTML('beforeend',SRC.map(s=>`<button class="node" type="button" data-s="${s.id}" aria-pressed="false">${esc(s.n)}<small>${esc(s.s)}</small></button>`).join(''));
+document.getElementById('c-cls').insertAdjacentHTML('beforeend',Object.entries(CLS).map(([k,v])=>node(k,v)).join(''));
+document.getElementById('c-enf').insertAdjacentHTML('beforeend',Object.entries(ENF).map(([k,v])=>node(k,v)).join(''));
+document.getElementById('c-mon').insertAdjacentHTML('beforeend',Object.entries(MON).map(([k,v])=>node(k,v)).join(''));
+document.getElementById('c-plane').innerHTML=PLANE.map(([a,b])=>`<div class="node">${esc(a)}<small>${esc(b)}</small></div>`).join('');
+const pick=id=>{
+ const s=SRC.find(x=>x.id===id);const d=document.getElementById('arch-d');d.classList.add('f');
+ d.querySelectorAll('button.node').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===id));
+ const on=new Set([...s.c,...s.e,...s.m]);d.querySelectorAll('.node[data-k]').forEach(n=>n.classList.toggle('lit',on.has(n.dataset.k)));
+ document.getElementById('pdet').innerHTML=`<h3>${esc(s.n)}</h3><div><b>How it is classified</b><p>${esc(s.how)}</p></div><div><b>How it is enforced</b><p>${esc(s.enf)}</p></div><div><b>Watch out</b><p>${esc(s.watch)}</p></div>`;
+};
+document.getElementById('c-src').addEventListener('click',e=>{const b=e.target.closest('button.node');if(b)pick(b.dataset.s)});
+pick('ep');
+
+/* ---------- design decisions ---------- */
+const DEC=[
+ ["Labels or DLP first?","Both, in that order of thinking: the label taxonomy defines what matters, DLP enforces it where labels can't reach.","Labels travel with the file and can encrypt; DLP inspects content in motion and catches unlabelled data. Designing DLP without a taxonomy produces rules nobody can explain."],
+ ["How many labels?","Five top-level labels at most, with default labelling for new content.","Users pick correctly from five options. Twelve options give you random labels and useless reporting."],
+ ["When to encrypt?","Only Highly Confidential and above, with group-based permissions. Double Key Encryption only where a regulator requires the customer to hold a key.","Encryption breaks search, co-authoring, eDiscovery and third-party tools if applied broadly. Every encryption decision needs a tested recovery path (super user)."],
+ ["Audit, warn or block?","Simulation for two to four weeks, then policy tips with override and business justification, then block for the highest-risk combinations only.","Override rates and justifications tell you whether a rule is wrong or the business process is. Blocking on day one creates shadow IT."],
+ ["How do I keep false positives down?","Exact Data Match for customer and employee records, confidence levels and instance counts on patterns, and exclusions for known partner domains.","Pattern-only rules fire on test data and invoice numbers. EDM matches your real records, so alerts are actionable."],
+ ["Who owns the policies?","Data owners in the business sign off the rules for their data. Security runs the platform and the SOC handles alerts.","Security cannot decide alone what is sensitive to finance or HR. Without owners, exceptions pile up and policies get switched off."],
+ ["How are admins scoped?","Administrative units and role groups per region or business unit, with Privileged Identity Management for Purview admin roles.","Regional regulators (for example in the UAE, Hong Kong or the EU) may require that only local staff review local incidents and content."],
+ ["Where do alerts go?","Defender XDR incidents and the Sentinel workspace, with severity mapped to the SOC's playbooks, and the Data Security Triage Agent to cut noise.","A DLP alert queue only the Purview admin watches is a compliance checkbox, not a control."],
+ ["What about data in other clouds?","Defender for Cloud for AWS and Google Cloud storage and databases, using the same Purview sensitive info types and labels; Fabric mirroring for analytics data.","One taxonomy across clouds keeps reporting consistent. Since 7 Dec 2026 the DSPM partner feeds are gone, so plan around Defender for Cloud and Sentinel."],
+ ["How do I plan for change?","Track the Microsoft 365 roadmap and Message Center monthly, and keep governance features off the critical path.","Data governance in Purview retires on 12 Nov 2027, DSPM classic is gone by 31 Dec 2026, and many AI controls are previews. Design so a retirement doesn't break enforcement."]
+];
+document.getElementById('dec').innerHTML=DEC.map(([q,a,w])=>`<div class="card dec"><p class="q">${esc(q)}</p><p class="a">${esc(a)}</p><p class="w">${esc(w)}</p></div>`).join('');
+
+/* ---------- prerequisites ---------- */
+const CK=[
+ ["Licensing",[
+  ["lic1","Microsoft 365 E5, E5 Compliance, E5 Information Protection and Governance, or Purview Suite","Needed for endpoint DLP, Teams chat DLP and auto-labelling. Office 365 E5 is not enough for endpoint DLP."],
+  ["lic2","Pay-as-you-go billing linked to the tenant","Needed for network data security with third-party SASE and some AI and Fabric features."],
+  ["lic3","Defender CSPM or Defender for Storage on target subscriptions","Turns on sensitive data discovery for Azure, AWS and Google Cloud storage and databases."],
+  ["lic4","Fabric capacity for analytics data","Fabric DLP and governance in the OneLake catalog run on Fabric capacity."]]],
+ ["Identity and access",[
+  ["id1","Purview role groups assigned with least privilege","Compliance Data Administrator, DLP Compliance Management, Information Protection Admin, reviewers."],
+  ["id2","Administrative units for regional scoping","Limits who sees which users' incidents and content."],
+  ["id3","Super user configured for encrypted content recovery","So encrypted data can always be recovered for eDiscovery and investigations."]]],
+ ["Platform",[
+  ["pl1","Unified audit log turned on and retention agreed","Every DLP and label event depends on audit."],
+  ["pl2","Windows 10/11 and macOS devices onboarded to Purview","Through Defender for Endpoint or Intune. Pilot device group first."],
+  ["pl3","Edge for Business work profile deployed","Inline browser DLP, including unmanaged devices."],
+  ["pl4","Co-authoring for encrypted files enabled","Keeps collaboration working once labels encrypt."]]],
+ ["Hybrid and multicloud",[
+  ["hy1","Scanner servers on Windows Server with SQL Server","Sized for file volume, with service account and network access to shares."],
+  ["hy2","AWS accounts connected to Defender for Cloud","CloudFormation template creates the scanning role."],
+  ["hy3","Google Cloud projects connected to Defender for Cloud","Script creates the scanning role; admin rights on the account."],
+  ["hy4","SASE vendor integrated in DLP settings, Integrations tab","With TLS inspection for the target traffic."]]],
+ ["Operations",[
+  ["op1","Data owners named for each label and policy","They approve rules and exceptions."],
+  ["op2","Alerts routed to Defender XDR and Sentinel with playbooks","Severity mapped to SOC response times."],
+  ["op3","User communication and training ready","Policy tips only work if users understand them."],
+  ["op4","Exception and break-glass process documented","Time-bound, approved, logged."]]]
+];
+let ckS={};try{ckS=JSON.parse(localStorage.getItem('pv-ck')||'{}')}catch(e){}
+document.getElementById('ck').innerHTML=CK.map(([g,items])=>`<fieldset><legend>${esc(g)}</legend>${items.map(([id,t,s])=>`<label><input type="checkbox" data-id="${id}"${ckS[id]?' checked':''}><span>${esc(t)}<small>${esc(s)}</small></span></label>`).join('')}</fieldset>`).join('');
+const ckAll=CK.flatMap(([,i])=>i.map(x=>x[0]));
+const ckDraw=()=>{const n=ckAll.filter(id=>ckS[id]).length;const p=Math.round(n/ckAll.length*100);document.getElementById('ckp').textContent=p+'%';document.getElementById('ckb').style.width=p+'%';document.getElementById('ckn').textContent=n+' of '+ckAll.length+' in place';};
+document.getElementById('ck').addEventListener('change',e=>{const i=e.target.closest('input');if(!i)return;ckS[i.dataset.id]=i.checked?1:0;try{localStorage.setItem('pv-ck',JSON.stringify(ckS))}catch(err){}ckDraw()});ckDraw();
+
+/* ---------- classification ---------- */
+const CL=[
+ ["Sensitive information types","Built-in patterns with checksums and keywords for card numbers, national IDs, passports, bank accounts and credentials, plus custom regex types.","Best for: standard identifiers"],
+ ["Exact Data Match (EDM)","Hashes of your real customer or employee records uploaded from a source table. Matches only actual records, not look-alikes.","Best for: customer and patient data, fewer false positives"],
+ ["Document fingerprinting","Builds a type from a standard form or template, so filled-in copies are detected.","Best for: application forms, KYC templates"],
+ ["Trainable classifiers","Machine-learning classifiers, built-in or trained on your samples, for documents that have no fixed pattern.","Best for: contracts, source code, board papers, CVs"],
+ ["Sensitivity labels","The persistent tag that travels with the file and can apply marking and encryption. Manual, default, recommended or automatic.","Best for: making classification visible and enforceable everywhere"],
+ ["Enhanced classification (Jan 2027)","Microsoft's improved classification, announced at Ignite 2026, with recurring classification of historical data and higher auto-labelling capacity.","Plan for: re-tuning existing rules when it reaches GA"]
+];
+document.getElementById('cls').innerHTML=CL.map(([b,s,e])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span><em>${esc(e)}</em></div>`).join('');
+
+/* ---------- enforcement ---------- */
+const EN=[
+ {id:"ep",t:"Endpoint",one:"Policy is enforced on the device itself, so it works offline and covers what users do with files locally.",
+  flow:["File created or changed","Endpoint DLP classifies","Policy matches","Block, warn or audit","Event in Activity explorer and Defender XDR"],
+  det:["Sensitive info types, EDM, trainable classifiers and labels on files","Activities: copy to USB, network share, clipboard, print, cloud upload, unallowed apps, Bluetooth, RDP, FTP/SFTP <span class='st ga'>GA</span>"],
+  how:["Onboard Windows and macOS through Defender for Endpoint or Intune","Define sensitive service domains, unallowed apps and removable media groups","Start in audit, then block with override, then block","Local AI agents on Windows: block prompts and tool calls containing sensitive data <span class='st pv'>Preview Jan 2027</span>"],
+  pre:["E5-tier licence (not Office 365 E5)","Device onboarding and Defender health","Endpoint DLP settings: domains, apps, printer and USB groups"],
+  lim:["No Linux agent","macOS does not have full parity with Windows","Evidence collection needs a storage location configured"]},
+ {id:"nw",t:"Network",one:"Inspect web traffic inline, including traffic to generative AI sites, without an agent on every device.",
+  flow:["User sends data to a website","SASE or Edge inspects","Purview classifies and evaluates","Block or allow","Alert and incident"],
+  det:["Text and files in HTTP and HTTPS traffic through integrated SASE <span class='st ga'>GA</span>","Inline protection in Edge for Business, also for unmanaged Windows and macOS via the work profile"],
+  how:["Connect the SASE in DLP settings, Integrations tab","Use the Inline web traffic scenario to build rules","Use collection policies first to discover what is sent where","Use Entra Internet Access or a third-party SASE"],
+  pre:["Purview E5 per-seat licence plus pay-as-you-go billing for third-party SASE","TLS inspection at the SASE","Edge for Business deployed with work profiles"],
+  lim:["Monitoring-only collection is asynchronous","Coverage depends on the SASE partner list","Traffic that bypasses the SASE is not seen"]},
+ {id:"app",t:"Applications",one:"Native enforcement inside Microsoft 365, Copilot, Power BI and connected SaaS apps.",
+  flow:["Content shared or processed","Service classifies","Policy matches","Policy tip, block, encrypt or restrict Copilot","Alert"],
+  det:["Exchange, SharePoint, OneDrive, Teams chat and channel messages","Copilot prompts, attachments and grounding data","Non-Microsoft apps through Defender for Cloud Apps connectors <span class='st pv'>Preview</span>"],
+  how:["Auto-label at rest, recommend labels in Office apps","Block external sharing of Highly Confidential","Restrict Copilot from processing labelled content; SIT-based grounding protection for unlabelled files <span class='st pv'>Preview Jan 2027</span>","Session controls in Defender for Cloud Apps for SaaS"],
+  pre:["E5-tier for Teams chat DLP and auto-labelling","Defender for Cloud Apps connectors per SaaS app","Co-authoring for encrypted files"],
+  lim:["Each SaaS app depends on its connector API","Encryption limits some third-party integrations"]},
+ {id:"st",t:"Storage",one:"Find sensitive data in Azure, AWS and Google Cloud object storage, then fix the posture around it.",
+  flow:["Storage onboarded","Defender for Cloud samples objects","Purview SITs and labels applied","Attack paths and recommendations","Fix exposure"],
+  det:["Azure Blob and ADLS, AWS S3, Google Cloud Storage buckets","Uses Purview built-in and imported custom sensitive info types and labels"],
+  how:["Turn on Defender CSPM or Defender for Storage with sensitive data discovery","Import Purview custom types and labels into Defender for Cloud","Prioritise attack paths such as a public bucket with sensitive data","Enforce with public access blocks, private endpoints, least privilege and malware scanning"],
+  pre:["AWS connector via CloudFormation; Google Cloud connector via script","Defender plans enabled per subscription or account","Purview labels with priority set"],
+  lim:["Smart sampling, not full scans","S3 data encrypted with customer-managed keys is not discovered","This is posture control, not inline DLP"]},
+ {id:"db",t:"Databases",one:"Protect structured data where analytics happen, and discover sensitive databases across clouds.",
+  flow:["Data lands or changes","Fabric DLP evaluates","Sensitive data found","Restrict access, policy tip, alert","Owner remediates"],
+  det:["Fabric lakehouses, warehouses, SQL, KQL and mirrored databases, semantic models","Mirrored sources such as Azure SQL, Snowflake and Databricks","Azure SQL and AWS RDS discovery in Defender CSPM"],
+  how:["Fabric DLP with restrict access to owners or internal users <span class='st pv'>Preview for some items</span>","Label semantic models and inherit labels downstream","Pair with database controls: dynamic data masking, row-level security, Always Encrypted","Defender CSPM to find sensitive databases outside Fabric"],
+  pre:["Fabric capacity and tenant settings","Defender CSPM for database discovery","Database-native classification where available"],
+  lim:["No DLP at row or column level","Service-principal-owned semantic models are not evaluated","Database governance features in Purview Data Map retire in Nov 2027 <span class='st rt'>Retiring</span>"]},
+ {id:"onp",t:"On-premises",one:"Classify and lock down file shares and SharePoint Server before migrating them, or keep them protected if they stay.",
+  flow:["Scanner crawls shares","Classifies with SITs and labels","DLP on-premises rule matches","Remove broad access or block","Report and Activity explorer"],
+  det:["SMB shares, NFS shares (preview), SharePoint Server libraries in extended support","Sensitive info types, labels, file extension and custom properties"],
+  how:["Run the scanner in discovery mode first, then label","Turn on DLP rules in the content scan job","Use actions: block everyone except owner, or remove Everyone and Domain Users from the ACL","Use findings to plan migration and archiving"],
+  pre:["Windows Server nodes and SQL Server for the scanner","Service account with rights on shares","Full scanner deployment before DLP"],
+  lim:["Matched values are not shown in alerts for on-premises files","Large estates need several scanner nodes"]},
+ {id:"mc",t:"Other clouds and SaaS",one:"Extend one classification model to AWS, Google Cloud and third-party SaaS, with clear gaps.",
+  flow:["Connect cloud or app","Discover with Purview definitions","Prioritise by sensitivity","Enforce with posture, session or app controls","SOC response"],
+  det:["AWS S3 and RDS, Google Cloud Storage through Defender for Cloud","Box, Google Workspace and others through Defender for Cloud Apps"],
+  how:["Use Defender for Cloud connectors for AWS and Google Cloud","Use Defender for Cloud Apps for SaaS file and session policies","Bring partner DSPM signals into Sentinel where needed","Use Fabric mirroring to bring Snowflake and Databricks data under Fabric DLP"],
+  pre:["Connectors with least-privilege roles","Sentinel workspace for partner signals"],
+  lim:["DSPM partner feeds for Snowflake, Databricks, Salesforce and Google Cloud retired on 7 Dec 2026 <span class='st rt'>Retired</span>","Google BigQuery and Amazon Redshift are not classified natively"]}
+];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=EN.map((x,i)=>`<button role="tab" id="t-${x.id}" aria-selected="${i===0}" aria-controls="enf" data-i="${i}">${esc(x.t)}</button>`).join('');
+const li=a=>`<ul>${a.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+const showE=i=>{const x=EN[i];tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ document.getElementById('enf').innerHTML=`<h3>${esc(x.t)}</h3><p class="one">${esc(x.one)}</p><div class="flow">${x.flow.map(esc).map(s=>`<span>${s}</span>`).join('<i>→</i>')}</div><div class="g"><div><b>What is detected</b>${li(x.det)}</div><div><b>How I enforce it</b>${li(x.how)}</div><div><b>Prerequisites</b>${li(x.pre)}</div><div class="lim"><b>Limits</b>${li(x.lim)}</div></div>`;};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showE(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{const bs=[...tabs.querySelectorAll('button')];let i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'){i=(i+1)%bs.length}else if(e.key==='ArrowLeft'){i=(i-1+bs.length)%bs.length}else return;bs[i].focus();showE(i)});
+showE(0);
+
+/* ---------- roadmap ---------- */
+const RD=[
+ ["0","Discover and assess","2–4 weeks",["Stakeholder and regulation mapping","Licence and tenant readiness review","DSPM and content explorer baseline","Scanner in discovery mode on key shares"],"Data risk report and target design"],
+ ["1","Design","2–3 weeks",["Label taxonomy and encryption rules","Classifier strategy: SIT, EDM, fingerprints","DLP rule matrix per location","RBAC, admin units, SOC integration"],"Signed-off design and rule matrix"],
+ ["2","Foundations","2–4 weeks",["Audit, roles, super user","Publish labels to pilot, default label","Device onboarding pilot","EDM schemas and uploads"],"Labels live for pilot users"],
+ ["3","Detect","4–6 weeks",["All DLP policies in simulation","Auto-labelling in simulation","Tune using Activity explorer","Policy tips on for pilot"],"Tuned rules with low false positives"],
+ ["4","Protect","4–8 weeks",["Block with override, then block","Auto-labelling enforced","Endpoint, network and Copilot controls","On-prem DLP actions"],"Enforcement across priority locations"],
+ ["5","Extend and operate","Ongoing",["AWS, Google Cloud and Fabric coverage","AI apps and agents controls","XDR, Sentinel and Perception playbooks","Monthly roadmap and tuning review"],"Run book, KPIs and handover"]
+];
+document.getElementById('road').innerHTML=RD.map(([n,h,d,a,o])=>`<div><span class="n">Phase ${n}</span><h3>${esc(h)}</h3><span class="d">${esc(d)}</span>${li(a.map(esc))}<p class="out"><b>Output:</b> ${esc(o)}</p></div>`).join('');
+const KP=[["Labelled content coverage","Share of priority sites and mailboxes with labels applied"],["Policy match precision","Share of DLP matches confirmed as true positives"],["Override rate","High override rates flag a wrong rule or a broken process"],["Time to triage","Median time from DLP alert to SOC decision"],["Exposure reduction","Sensitive items shared externally or publicly, month on month"],["Device coverage","Share of devices onboarded and healthy for Endpoint DLP"]];
+document.getElementById('kpi').innerHTML=KP.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+/* ---------- use cases ---------- */
+const UC=[
+ ["Financial services","Customer data to personal email","An employee forwards a spreadsheet of customer accounts to a personal mailbox.","EDM on the customer table, Exchange DLP blocks external send, policy tip explains why.","Incident in Defender XDR with the matched records count."],
+ ["Any sector","Pasting secrets into a public AI tool","A developer pastes source code with API keys into an unsanctioned chatbot.","Credential SITs and a source code classifier; Edge for Business and SASE block the paste or upload.","Alert with the destination app and user, triaged by the Data Security Triage Agent."],
+ ["Cloud","Sensitive data in a public bucket","A test S3 bucket with real customer files is made public.","Defender for Cloud discovers the sensitive data using Purview definitions and raises an attack path.","Prioritised recommendation; Perception's green agents rank it above non-sensitive exposures."],
+ ["Copilot","Oversharing through Copilot","Copilot surfaces a board paper from a site that is too widely shared.","Highly Confidential label restricts Copilot; DSPM flags overshared sites; SIT-based grounding protection for unlabelled files.","DSPM risk report and DLP events for Copilot."],
+ ["Insider risk","Departing employee data theft","A user who resigned copies design files to USB and personal cloud storage.","Insider Risk Management data theft policy, Endpoint DLP block on USB and personal cloud domains.","Risk score raised; case opened for HR and legal."],
+ ["Hybrid","Legacy share open to everyone","An old file share with HR records is readable by all domain users.","Scanner labels the files; DLP on-premises action removes Everyone and Domain Users access.","Scanner report and Activity explorer entries."],
+ ["Analytics","Guest access to a lakehouse","A guest user is added to a Fabric workspace holding identity numbers.","Fabric DLP finds the data and restricts access to internal users.","Policy tip to the owner and an alert to the data team."],
+ ["Regulated M&A","Deal documents leaving the deal team","Deal papers must stay with a named group, even if a file is forwarded.","Restricted label with encryption to named users; no forwarding or printing.","Access attempts by others denied and logged in audit."]
+];
+document.getElementById('uc').innerHTML=UC.map(([tag,t,r,c,s])=>`<div class="card"><span class="tag">${esc(tag)}</span><h3>${esc(t)}</h3><div class="sc"><b>Risk</b><span>${esc(r)}</span><b>Control</b><span>${esc(c)}</span><b>SOC view</b><span>${esc(s)}</span></div></div>`).join('');
+
+/* ---------- limits ---------- */
+const LM=[
+ ["Linux endpoints","Purview has no Linux agent for classification or Endpoint DLP.","Use network DLP through SASE, server hardening, and Defender for Endpoint controls on Linux."],
+ ["Row and column level","Purview DLP does not enforce on individual rows or columns in databases.","Use dynamic data masking, row-level security, Always Encrypted and database auditing; use Fabric DLP to restrict access at item level."],
+ ["Data governance retirement","Data Map, Unified Catalog and classic Azure Purview reach end of support on 12 Nov 2027.","Keep enforcement off Data Map. Move catalogue work to the Fabric OneLake catalog or a partner catalogue."],
+ ["Third-party data sources","DSPM partner feeds for Salesforce, Databricks, Snowflake and Google Cloud retired on 7 Dec 2026.","Use Defender for Cloud, Defender for Cloud Apps, Fabric mirroring and partner signals in Sentinel."],
+ ["Previews","Several AI and agent controls are previews until 2027.","Run them in audit mode, document the risk, and plan tuning when they reach GA."],
+ ["Licensing traps","Office 365 E5 is not Microsoft 365 E5 for Endpoint DLP; network DLP with third-party SASE needs pay-as-you-go.","Map every control to a licence during design, not after."]
+];
+document.getElementById('lim').innerHTML=LM.map(([h,p,f])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p><p style="margin-top:8px"><b>What I do instead:</b> ${esc(f)}</p></div>`).join('');
+}
+</script>
+</body></html>
