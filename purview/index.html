@@ -27,7 +27,7 @@ p{margin:0}a{color:inherit}.mute{color:var(--mute)}.small{font-size:13px}.mono{f
 html{scroll-padding-top:70px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .in{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+nav .in{scrollbar-width:none;display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);white-space:nowrap;overflow-x:auto}
 nav .in>*{flex:none}nav b{font-weight:700}nav b span{color:var(--acc)}nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
 @media(max-width:900px){nav{position:static}}
 /* hero */
@@ -38,7 +38,7 @@ nav .in>*{flex:none}nav b{font-weight:700}nav b span{color:var(--acc)}nav a{text
 .who .badge{border-left:4px solid var(--acc);padding:4px 0 4px 12px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:600;min-height:44px}
 .btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;margin-top:34px;background:var(--line);border:2px solid var(--ink)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:34px;background:var(--line);border:2px solid var(--ink)}
 .news div{background:var(--card);padding:16px 18px}.news b{display:block;font-size:13px;font-family:"Geist Mono",monospace;color:var(--acc);margin-bottom:6px}
 .news div.w b{color:var(--warn)}
 /* architecture */
@@ -265,10 +265,10 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- architecture ---------- */
 const CLS={sit:"Sensitive info types",edm:"Exact Data Match",tc:"Trainable classifiers",lab:"Sensitivity labels"};
-const ENF={lab:"Labels + encryption",edlp:"Endpoint DLP",ndlp:"Network DLP (SASE, Edge)",adlp:"App DLP (M365, Copilot, SaaS)",fdlp:"Fabric DLP restrict access",scan:"On-prem scanner + DLP",mdc:"Defender for Cloud posture"};
+const ENF={enc:"Labels + encryption",edlp:"Endpoint DLP",ndlp:"Network DLP (SASE, Edge)",adlp:"App DLP (M365, Copilot, SaaS)",fdlp:"Fabric DLP restrict access",scan:"On-prem scanner + DLP",mdc:"Defender for Cloud posture"};
 const MON={act:"Activity explorer + alerts",dspm:"DSPM",xdr:"Defender XDR + Sentinel",per:"Microsoft Perception agents"};
 const SRC=[
- {id:"ep",n:"Endpoints",s:"Windows and macOS devices",c:["sit","edm","tc","lab"],e:["edlp","lab"],m:["act","xdr","per"],
+ {id:"ep",n:"Endpoints",s:"Windows and macOS devices",c:["sit","edm","tc","lab"],e:["edlp","enc"],m:["act","xdr","per"],
   how:"Devices are onboarded to Purview through Defender for Endpoint or Intune. The Endpoint DLP agent classifies files when they are created or changed.",
   enf:"Audit, block with override or block for copy to USB, network shares, clipboard, print, upload to unallowed cloud domains, unallowed apps, RDP and FTP or SFTP transfers.",
   watch:"No Linux agent. Some controls work only on Windows. Roll out in pilot device groups."},
@@ -276,7 +276,7 @@ const SRC=[
   how:"Purview sends policy to an integrated SASE or secure browser. The network tool sends matching HTTP and HTTPS traffic back to Purview for classification.",
   enf:"Block or warn when sensitive text or files go to unsanctioned AI apps and SaaS. Edge for Business applies inline DLP even on unmanaged devices via the work profile.",
   watch:"Third-party SASE needs pay-as-you-go billing. TLS inspection must be in place at the SASE."},
- {id:"m365",n:"Microsoft 365 and Copilot",s:"Exchange, SharePoint, OneDrive, Teams",c:["sit","edm","tc","lab"],e:["lab","adlp"],m:["act","dspm","xdr","per"],
+ {id:"m365",n:"Microsoft 365 and Copilot",s:"Exchange, SharePoint, OneDrive, Teams",c:["sit","edm","tc","lab"],e:["enc","adlp"],m:["act","dspm","xdr","per"],
   how:"Classification runs natively in the service. Auto-labelling policies label content at rest and in use.",
   enf:"Block external sharing, encrypt, restrict Copilot from processing labelled content, and from January 2027 (preview) stop Copilot grounding on unlabelled files that contain sensitive data.",
   watch:"Teams chat DLP and auto-labelling need E5-tier licences. Encryption affects search and eDiscovery: plan it."},
@@ -292,7 +292,7 @@ const SRC=[
   how:"Fabric DLP evaluates lakehouses, warehouses, SQL, KQL and mirrored databases when data changes. Defender CSPM discovers sensitive Azure SQL and AWS RDS.",
   enf:"Restrict access to owners or internal users, policy tips and alerts in Fabric. Database-native controls (masking, row-level security, encryption) for the rows and columns.",
   watch:"Purview DLP does not act on individual rows or columns. Some Fabric item types are still in preview."},
- {id:"onp",n:"On-premises",s:"SMB/NFS file shares, SharePoint Server",c:["sit","edm","lab"],e:["scan","lab"],m:["act","dspm"],
+ {id:"onp",n:"On-premises",s:"SMB/NFS file shares, SharePoint Server",c:["sit","edm","lab"],e:["scan","enc"],m:["act","dspm"],
   how:"The information protection scanner runs on Windows Server, crawls UNC paths and SharePoint Server libraries, and labels by policy.",
   enf:"DLP on-premises actions: block everyone except owner, or remove the Everyone and Domain Users groups from file permissions. Labels can apply encryption.",
   watch:"DLP needs a full scanner deployment first. Size scanner nodes and SQL for file volume."},
