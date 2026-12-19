@@ -6,7 +6,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FDE Atlas">
 <meta property="og:title" content="FDE Atlas: the forward deployed engineer field guide">
-<meta property="og:description" content="What FDEs do, a 1-minute readiness check, a 90-day plan, and open FDE roles across APAC, the Middle East, Europe and the US posted in the last 14 days.">
+<meta property="og:description" content="What FDEs do, a 1-minute readiness check, a 90-day plan, and open FDE roles across APAC, the Middle East, Europe and the US posted in the last 7 days.">
 <meta property="og:url" content="https://arun-cloudsec.github.io/fde-atlas/">
 <meta property="og:image" content="https://arun-cloudsec.github.io/fde-atlas/og.png">
 <meta property="og:image:width" content="1200">
@@ -297,16 +297,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .watch{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}.watch a{border:1px solid var(--line);padding:8px 14px;border-radius:18px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 </style>
 <section class="band" id="jobs"><div class="in">
-<h2>Open FDE roles posted in the last 14 days</h2>
-<p class="upd"><b>Verified <span id="upd"></span></b> · only open roles posted in the last 14 days</p>
-<p class="mute" id="srcnote" style="margin-top:10px;max-width:70ch">Every role below was checked against the company's own job board (Greenhouse or Ashby): still open, with its original posting date. Roles drop off automatically once they are more than 14 days old.</p>
+<h2>Open FDE roles posted in the last 7 days</h2>
+<p class="upd"><b>Verified <span id="upd"></span></b> · only open roles posted in the last 7 days</p>
+<p class="mute" id="srcnote" style="margin-top:10px;max-width:70ch">Every role below was checked against the company's own job board (Greenhouse, Ashby, Lever or the G42 careers site): still open, with its original posting date. Roles drop off automatically once they are more than 7 days old.</p>
 <div class="tools" role="group" aria-label="Filter by region">
  <button id="r-all" data-r="all" aria-pressed="true">All</button><button id="r-apac" data-r="APAC" aria-pressed="false">APAC</button><button id="r-eu" data-r="Europe" aria-pressed="false">Europe</button><button id="r-me" data-r="Middle East" aria-pressed="false">Middle East</button><button id="r-us" data-r="US" aria-pressed="false">US</button>
  <input id="q" type="search" placeholder="Search company or city" aria-label="Search company or city">
 </div>
 <p style="margin-top:14px"><span class="count" id="cnt"></span> <span class="mute">roles shown</span></p>
 <div class="jl" id="jl"></div>
-<p style="margin-top:28px"><b>Live search on LinkedIn, past 14 days</b></p>
+<p style="margin-top:28px"><b>Live search on LinkedIn, past 7 days</b></p>
 <div class="watch" id="lnk"></div>
 <p style="margin-top:22px"><b>Career pages to watch</b> <span class="mute">· Databricks, Palantir and OpenAI held 188 of 358 open FDE roles at AI-era companies on 8 Dec 2026 (FourWeekMBA)</span></p>
 <div class="watch" id="watch"></div>
@@ -494,7 +494,7 @@ footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 
 <script>
 {
-const UPDATED='13 Dec 2026, 14:20 HKT';
+const UPDATED='19 Dec 2026, 22:15 HKT';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mix=[["Agents",68],["LLMs",68],["Python",63],["Customer-facing work",56],["Travel",45]];
 document.getElementById('upd').textContent=UPDATED;document.querySelectorAll('.updt').forEach(e=>e.textContent=UPDATED);
@@ -539,40 +539,33 @@ const score=()=>{
 document.getElementById('sk').addEventListener('change',score);score();
 
 const jobs=[
- ["APAC", "Anthropic", "Forward Deployed Engineer", "Tokyo", "2026-12-04", "https://job-boards.greenhouse.io/anthropic/jobs/5497409008"],
- ["APAC", "Snowflake", "Forward Deployed Engineer", "Sydney", "2026-11-30", "https://jobs.ashbyhq.com/snowflake/d5717e58-41aa-4e77-9385-721de688df9e"],
- ["APAC", "Snowflake", "Forward Deployed Engineer, Frontier Engineering", "Bengaluru", "2026-12-03", "https://jobs.ashbyhq.com/snowflake/a276eb40-644b-4384-9d9a-bae1c263baa6"],
- ["APAC", "Wonderful", "Forward Deployed Engineer", "Mumbai", "2026-12-01", "https://jobs.ashbyhq.com/wonderful/486126ff-8df1-485c-b136-f221968b4559"],
- ["Middle East", "Harmattan AI", "Forward Deployed Software Engineer – KSA", "Jeddah", "2026-12-11", "https://jobs.ashbyhq.com/harmattan-ai/b646f49c-1608-408d-b02e-8ae93e76f0e7"],
- ["Europe", "Honeycomb", "Forward Deployed Engineer", "Remote, United Kingdom", "2026-12-11", "https://job-boards.greenhouse.io/honeycomb/jobs/5494206008"],
- ["Europe", "UiPath", "Senior Forward Deployed Engineer", "Paris", "2026-12-11", "https://jobs.ashbyhq.com/uipath/5e7cf364-8056-491c-ba08-e3d6411712ab"],
- ["Europe", "RobCo", "Forward Deployed Engineer – Physical AI", "Munich", "2026-12-11", "https://jobs.ashbyhq.com/robco/c714b3cd-f947-49cf-8f52-c36b32dde2ca"],
- ["Europe", "Datafold", "Forward Deployed Engineer – Europe", "Remote, Europe", "2026-12-11", "https://jobs.ashbyhq.com/datafold/32bf7832-3c77-436a-96df-fe75bee2369f"],
- ["Europe", "Cosine", "Forward Deployed Engineer, Defence", "London", "2026-12-10", "https://jobs.ashbyhq.com/cosine/dccd3697-1ffd-47ab-8658-105665481546"],
- ["Europe", "Appnovation", "Staff Data Engineer, Forward Deployed", "London", "2026-12-10", "https://job-boards.greenhouse.io/appnovation/jobs/8975543002"],
- ["Europe", "Honeycomb", "Forward Deployed Engineer – EMEA", "Remote, Ireland", "2026-12-01", "https://job-boards.greenhouse.io/honeycomb/jobs/5497620008"],
- ["Europe", "AssemblyAI", "Forward Deployed Engineer, Onboarding", "London", "2026-12-01", "https://job-boards.greenhouse.io/assemblyai/jobs/4757907005"],
- ["Europe", "Modal", "Forward Deployed Engineer – ML", "Stockholm", "2026-11-30", "https://jobs.ashbyhq.com/modal/0d9c249b-f305-4b0e-b325-3242ac7274e7"],
- ["US", "Dyna Robotics", "Forward Deployed Engineer, Robotics Software", "Redwood City, CA", "2026-12-12", "https://jobs.ashbyhq.com/dyna-robotics/1c66aa32-f782-45fa-b0d6-7d246959b4d2"],
- ["US", "Cohere", "Forward Deployed Engineer, Agentic Platform", "San Francisco", "2026-12-11", "https://jobs.ashbyhq.com/cohere/1fa01a03-9253-4f62-8f10-0fe368b38cb9"],
- ["US", "Handshake", "Forward Deployed Engineer, LLM Safety", "San Francisco", "2026-12-11", "https://jobs.ashbyhq.com/handshake/900c3f02-ea0e-493c-b2c9-51d444003bc1"],
- ["US", "Commure", "Senior Forward Deployed Engineer", "Mountain View, CA", "2026-12-11", "https://jobs.ashbyhq.com/Commure/61965fb1-439b-4d66-9d75-ab7b0197b705"],
- ["US", "Tennr", "Associate Forward Deployed Engineer", "New York", "2026-12-11", "https://jobs.ashbyhq.com/tennr/4b19b1ec-a7ee-43ba-9882-f75bed884b62"],
- ["US", "Datafold", "Forward Deployed Engineer – US & Canada", "Remote, US", "2026-12-11", "https://jobs.ashbyhq.com/datafold/8abdbcd8-8602-4154-96ad-6f525aa2e05e"],
- ["US", "n8n", "Forward Deployed Engineer – US East Coast", "Massachusetts", "2026-12-09", "https://jobs.ashbyhq.com/n8n/98dc8c86-b135-4803-8044-1d6f6a631aa8"],
- ["US", "Databricks", "AI Engineer – FDE, US Public Sector", "Maryland, Virginia, Washington DC", "2026-12-08", "https://job-boards.greenhouse.io/databricks/jobs/8931449002"],
- ["US", "Snowflake", "Senior Forward Deployed Engineer – AI/ML", "Menlo Park, CA", "2026-12-08", "https://jobs.ashbyhq.com/snowflake/2cdae7d2-7886-4739-b9fe-3b3565ba65d1"],
- ["US", "Databricks", "Senior Forward Deployed Engineer (Retail)", "Atlanta, Austin, Boston and more", "2026-12-07", "https://job-boards.greenhouse.io/databricks/jobs/8971681002"],
- ["US", "OpenAI", "Forward Deployed Engineer, Legal", "San Francisco", "2026-12-04", "https://jobs.ashbyhq.com/openai/832094fd-4d89-4fe4-bc18-9ba88d347a18"],
- ["US", "Snowflake", "Staff FDE, Frontier Engineering – Applied AI", "Menlo Park, CA", "2026-12-04", "https://jobs.ashbyhq.com/snowflake/33082967-4ade-4094-a267-9bb670c70ec7"],
- ["US", "OpenAI", "Forward Deployed Engineer – AI Infra", "San Francisco", "2026-12-02", "https://jobs.ashbyhq.com/openai/7472e486-0aa6-4f9d-86da-2105a42b2dce"],
- ["US", "Anthropic", "Staff Forward Deployed Engineer, Life Sciences", "San Francisco or New York", "2026-12-01", "https://job-boards.greenhouse.io/anthropic/jobs/5495262008"],
- ["US", "AssemblyAI", "Forward Deployed Engineer, Onboarding", "San Francisco", "2026-12-01", "https://job-boards.greenhouse.io/assemblyai/jobs/4759840005"],
- ["US", "Honeycomb", "Forward Deployed Engineer", "Remote, US", "2026-11-30", "https://job-boards.greenhouse.io/honeycomb/jobs/5492289008"]
+ ["APAC", "Snowflake", "Senior Forward Deployed Engineer, Frontier Engineering – Applied AI", "Sydney", "2026-12-17", "https://jobs.ashbyhq.com/snowflake/3413667b-29e0-40d5-846e-d35f8503222d"],
+ ["APAC", "Snowflake", "Staff Forward Deployed Engineer, Frontier Engineering – Applied AI", "Sydney", "2026-12-17", "https://jobs.ashbyhq.com/snowflake/314b4b3a-6a24-4b78-a9bb-2f8d8ced45fb"],
+ ["APAC", "Snowflake", "Lead Forward Deployed Engineer", "Bengaluru or Pune", "2026-12-16", "https://jobs.ashbyhq.com/snowflake/ed2af114-3dd7-4f9d-8c26-24dd4b26a754"],
+ ["APAC", "Twilio", "Forward Deployed Engineer", "Remote, Japan or Singapore", "2026-12-16", "https://job-boards.greenhouse.io/twilio/jobs/8494645"],
+ ["APAC", "Wonderful", "Forward Deployed Engineer", "Australia", "2026-12-15", "https://jobs.ashbyhq.com/wonderful/664a1451-9613-4fcc-bba2-e4561744a1d4"],
+ ["Middle East", "OpenAI", "Manager, Forward Deployed Engineering – UAE", "Abu Dhabi", "2026-12-16", "https://jobs.ashbyhq.com/openai/a5d7531f-2440-49c4-90dd-6dd4039910de"],
+ ["Middle East", "Inception (G42)", "Principal Forward Deployed Engineer", "Abu Dhabi", "2026-12-16", "https://jobs.g42.ai/Inception42/job/Abu-Dhabi-Principal-Forward-Deployed-Engineer-%28Inception%29-Abu/733726922/"],
+ ["Europe", "Palantir", "Forward Deployed Software Engineer, New Grad – Commercial", "Warsaw", "2026-12-18", "https://jobs.lever.co/palantir/f10a06c2-0589-4b4b-8a4d-04deac23c82d"],
+ ["Europe", "Celonis", "Forward Deployed Engineer – CPG & Retail", "Copenhagen", "2026-12-17", "https://job-boards.greenhouse.io/celonis/jobs/8237605003"],
+ ["Europe", "Databricks", "Sr. Forward Deployed Engineer", "Stockholm", "2026-12-16", "https://job-boards.greenhouse.io/databricks/jobs/8987076002"],
+ ["Europe", "Palantir", "Forward Deployed Software Engineer – Commercial", "Warsaw", "2026-12-16", "https://jobs.lever.co/palantir/a20e5085-3a36-497e-bf09-11de7f3cb87e"],
+ ["Europe", "UiPath", "Principal Forward Deployed Engineer", "Paris", "2026-12-15", "https://jobs.ashbyhq.com/uipath/1da52524-3db1-4e0a-a8f1-7bba5440805f"],
+ ["Europe", "Databricks", "Forward Deployed Engineer", "London", "2026-12-14", "https://job-boards.greenhouse.io/databricks/jobs/8969769002"],
+ ["US", "UiPath", "Engineering Manager, Forward Deployed Engineering", "Bellevue, WA", "2026-12-18", "https://jobs.ashbyhq.com/uipath/a6357dff-ac0e-4150-a939-050ec6bb5b81"],
+ ["US", "Cohere", "Forward Deployed Engineer, Agentic Platform", "San Francisco", "2026-12-15", "https://jobs.ashbyhq.com/cohere/1fa01a03-9253-4f62-8f10-0fe368b38cb9"],
+ ["US", "Databricks", "Forward Deployed Engineer", "Atlanta, Austin, Boston, San Francisco and more", "2026-12-15", "https://job-boards.greenhouse.io/databricks/jobs/8984921002"],
+ ["US", "Databricks", "Sr. Forward Deployed Engineer (Industries)", "United States", "2026-12-15", "https://job-boards.greenhouse.io/databricks/jobs/8979814002"],
+ ["US", "Databricks", "AI Engineer – Forward Deployed Engineering (AI FDE)", "United States", "2026-12-14", "https://job-boards.greenhouse.io/databricks/jobs/8410762002"],
+ ["US", "OpenAI", "Forward Deployed Engineer, Physical Engineering", "New York City", "2026-12-14", "https://jobs.ashbyhq.com/openai/d2389bb3-5c37-46cb-b171-855193b7f149"],
+ ["US", "OpenAI", "Forward Deployed Engineer, Physical Engineering", "San Francisco", "2026-12-14", "https://jobs.ashbyhq.com/openai/e0064896-6918-4b6c-8e85-13f13fecbde8"],
+ ["US", "Commure", "Forward Deployed Engineer", "Mountain View, New York, Boston and more", "2026-12-14", "https://jobs.ashbyhq.com/Commure/faeeff7f-b1f9-4db2-93ff-99da570f85b0"],
+ ["US", "Tennr", "Associate Forward Deployed Engineer", "New York", "2026-12-14", "https://jobs.ashbyhq.com/tennr/4b19b1ec-a7ee-43ba-9882-f75bed884b62"],
+ ["US", "Dyna Robotics", "Forward Deployed Engineer, Robotics Software", "Redwood City, CA", "2026-12-12", "https://jobs.ashbyhq.com/dyna-robotics/1c66aa32-f782-45fa-b0d6-7d246959b4d2"]
 ];
 let region='all';try{region=localStorage.getItem('fde-r')||'all'}catch(e){}
 let live=jobs,src='verified';
-const MAXD=14,DAY=864e5;
+const MAXD=7,DAY=864e5;
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const ago=iso=>{const [y,m,d]=iso.split('-').map(Number);return Math.round((today()-new Date(y,m-1,d))/DAY)};
 const fmt=iso=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
@@ -580,7 +573,7 @@ const draw=()=>{
  const q=document.getElementById('q').value.trim().toLowerCase();
  const list=live.filter(j=>ago(j[4])<=MAXD).filter(j=>(region==='all'||j[0]===region)&&(!q||(j[1]+' '+j[3]+' '+j[2]).toLowerCase().includes(q))).sort((a,b)=>b[4].localeCompare(a[4]));
  document.getElementById('cnt').textContent=list.length;
- document.getElementById('jl').innerHTML=list.map(([r,c,t,l,d,u])=>{const n=ago(d);return `<div class="job"><span class="tag">${esc(r)}</span><span class="co">${esc(c)}</span><span>${esc(t)}</span><span class="loc">${esc(l)}</span><span class="loc">Posted ${esc(fmt(d))} · ${n<=0?'today':n===1?'1 day ago':n+' days ago'}</span><a class="go" href="${esc(u)}">View and apply →</a></div>`}).join('')||'<p class="mute">No roles in this region were posted in the last 14 days. Try the live LinkedIn search below.</p>';
+ document.getElementById('jl').innerHTML=list.map(([r,c,t,l,d,u])=>{const n=ago(d);return `<div class="job"><span class="tag">${esc(r)}</span><span class="co">${esc(c)}</span><span>${esc(t)}</span><span class="loc">${esc(l)}</span><span class="loc">Posted ${esc(fmt(d))} · ${n<=0?'today':n===1?'1 day ago':n+' days ago'}</span><a class="go" href="${esc(u)}">View and apply →</a></div>`}).join('')||'<p class="mute">No roles in this region were posted in the last 7 days. Try the live LinkedIn search below.</p>';
  document.querySelectorAll('.tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===region));
  try{localStorage.setItem('fde-r',region)}catch(e){}
 };
@@ -590,18 +583,19 @@ const regionOf=l=>{const s=' '+l+' ';
  if(/singapore|tokyo|japan|sydney|melbourne|australia|seoul|korea|india|bengaluru|bangalore|mumbai|hyderabad|pune|delhi|hong kong|taipei|taiwan|jakarta|manila|bangkok|vietnam|kuala lumpur|\b(IN|AU|SG|JP|KR)-/i.test(s))return 'APAC';
  if(/dubai|abu dhabi|uae|riyadh|jeddah|ksa|saudi|doha|qatar|middle east|tel aviv|israel/i.test(s))return 'Middle East';
  if(/london|united kingdom|\bUK\b|ireland|dublin|paris|france|berlin|munich|germany|amsterdam|netherlands|stockholm|sweden|madrid|barcelona|spain|lisbon|portugal|zurich|switzerland|warsaw|poland|europe|emea|brussels|belgium|milan|italy|copenhagen|oslo|helsinki|vienna|prague/i.test(s))return 'Europe';
- if(/united states|\bUSA\b|\bUS\b|US-|san francisco|new york|seattle|boston|austin|washington|atlanta|chicago|denver|mountain view|menlo park|redwood city|palo alto|massachusetts|maryland|virginia|texas|california|, CA\b|, NY\b/i.test(s))return 'US';
+ if(/united states|\bUSA\b|\bUS\b|US-|san francisco|new york|seattle|boston|austin|washington|atlanta|chicago|denver|mountain view|bellevue|phoenix|los angeles|dallas|menlo park|redwood city|palo alto|massachusetts|maryland|virginia|texas|california|, CA\b|, NY\b/i.test(s))return 'US';
  return '';};
-const GH=["anthropic","databricks","honeycomb","assemblyai","appnovation","stacklok","dialpad","workato","vercel","scaleai","mongodb","datadog","airtable","figma","brex","samsara","twilio","cloudflare","elastic","gitlab"];
+const GH=["anthropic","databricks","honeycomb","assemblyai","appnovation","stacklok","dialpad","workato","vercel","scaleai","mongodb","datadog","airtable","figma","brex","samsara","twilio","cloudflare","elastic","gitlab","celonis"];
 const AS=["openai","cohere","snowflake","wonderful","cosine","uipath","robco","datafold","modal","harmattan-ai","n8n","handshake","Commure","tennr","dyna-robotics","cognition","elevenlabs","harvey","decagon","sierra","glean","notion","ramp","perplexity","langchain","telnyx","replit","clay"];
 const isFDE=t=>/forward[- ]deploy/i.test(t)&&/engineer/i.test(t);
 (async()=>{
  const found=[];let ok=0;
  await Promise.all([
   ...GH.map(async b=>{try{const r=await fetch(`https://boards-api.greenhouse.io/v1/boards/${b}/jobs`);if(!r.ok)return;const j=await r.json();ok++;for(const x of j.jobs||[]){const d=(x.first_published||x.updated_at||'').slice(0,10);const rg=regionOf((x.location&&x.location.name)||'');if(isFDE(x.title)&&d&&rg)found.push([rg,j.meta&&j.meta.name||b,x.title.replace(/\s+/g,' ').trim(),(x.location&&x.location.name)||'',d,`https://job-boards.greenhouse.io/${b}/jobs/${x.id}`])}}catch(e){}}),
+  ...["palantir"].map(async b=>{try{const r=await fetch(`https://api.lever.co/v0/postings/${b}?mode=json`);if(!r.ok)return;const j=await r.json();ok++;for(const x of j||[]){const d=new Date(x.createdAt).toISOString().slice(0,10);const l=(x.categories&&x.categories.location)||'';const rg=regionOf(l);if(isFDE(x.text)&&rg)found.push([rg,b.replace(/\b\w/g,c=>c.toUpperCase()),x.text.replace(/\s+/g,' ').trim(),l,d,x.hostedUrl])}}catch(e){}}),
   ...AS.map(async b=>{try{const r=await fetch(`https://api.ashbyhq.com/posting-api/job-board/${b}`);if(!r.ok)return;const j=await r.json();ok++;for(const x of j.jobs||[]){const d=(x.publishedAt||'').slice(0,10);const rg=regionOf(x.location||'');if(x.isListed!==false&&isFDE(x.title)&&d&&rg)found.push([rg,b.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),x.title.replace(/\s+/g,' ').trim(),x.location||'',d,(x.jobUrl||'').split('?')[0]])}}catch(e){}})
  ]);
- if(ok>5&&found.length){live=found;src='live';document.getElementById('srcnote').textContent='Live: pulled just now from company job boards (Greenhouse and Ashby). Only open roles posted in the last 14 days are shown.';draw();}
+ if(ok>5&&found.length){live=found.concat(jobs.filter(j=>!/greenhouse|ashbyhq|lever\.co/.test(j[5])));src='live';document.getElementById('srcnote').textContent='Live: pulled just now from company job boards (Greenhouse, Ashby and Lever). Roles from other career sites are added from the last check. Only open roles posted in the last 7 days are shown.';draw();}
 })();
 
 const tr=[
@@ -646,7 +640,7 @@ const scard=([k,t,v,n,d,u])=>`<div><span class="st ${k}">${t}</span><i>${v}</i><
 document.getElementById('sco').innerHTML=sc.filter(x=>x[0]!='c').map(scard).join('');
 document.getElementById('scc').innerHTML=sc.filter(x=>x[0]=='c').map(scard).join('');
 const lk=[["Singapore","Singapore"],["Hong Kong","Hong Kong SAR"],["Tokyo","Tokyo, Japan"],["Sydney","Sydney, Australia"],["India","India"],["UAE","United Arab Emirates"],["London","London, United Kingdom"],["Europe","European Union"],["United States","United States"]];
-document.getElementById('lnk').innerHTML=lk.map(([n,l])=>`<a href="https://www.linkedin.com/jobs/search/?keywords=%22forward%20deployed%20engineer%22&location=${encodeURIComponent(l)}&f_TPR=r1209600">${n}</a>`).join('');
+document.getElementById('lnk').innerHTML=lk.map(([n,l])=>`<a href="https://www.linkedin.com/jobs/search/?keywords=%22forward%20deployed%20engineer%22&location=${encodeURIComponent(l)}&f_TPR=r604800">${n}</a>`).join('');
 const watch=[["Databricks","https://www.databricks.com/company/careers"],["Palantir","https://www.palantir.com/careers/"],["OpenAI","https://openai.com/careers/"],["Anthropic","https://www.anthropic.com/careers"],["Scale AI","https://scale.com/careers"],["Cohere","https://cohere.com/careers"],["Google Cloud","https://www.google.com/about/careers/applications/jobs/results/?q=forward%20deployed"]];
 document.getElementById('watch').innerHTML=watch.map(([n,u])=>`<a href="${u}">${n}</a>`).join('');
 
