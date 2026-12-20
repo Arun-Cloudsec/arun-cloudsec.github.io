@@ -181,7 +181,7 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
 .tl{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .tl div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:16px}
 .tl .y{font:600 13px/1 "Geist Mono",monospace;color:var(--acc)}.tl b{display:block;margin:8px 0 6px;font-size:17px}.tl p{font-size:15px;color:var(--mute)}
-</style></head><body>
+.figx{margin:22px 0 18px;padding:18px 20px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:900px}.figx svg{width:100%;height:auto;display:block}.figx figcaption{font-size:13px;color:var(--mute);margin-top:8px}</style></head><body>
 
 <nav><div class="in"><a href="../" style="color:var(--ink)">← Hub</a><b>Agentic<span>·</span>SDLC</b><a href="#article">Anthropic's guidance</a><a href="#mine">My experience</a><a href="#goal">The goal</a><a href="#flow">Lifecycle</a><a href="#triggers">Triggers</a><a href="#testing">Testing</a><a href="#pipeline">Pipeline</a><a href="#design">Design</a><a href="#stride">STRIDE</a><a href="#did">Defence in depth</a><a href="#hunters">AI bug hunters</a><a href="#sast">Still need SAST?</a><a href="#future">Future</a><a href="#sources">Sources</a></div></nav>
 
@@ -209,6 +209,42 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
  <h2>Anthropic's view of the AI-native SDLC</h2>
  <p class="sub">Anthropic argues that coding agents have made writing code fast, so the slow parts of software delivery are now review, testing, release evidence and governance. Its advice is to rebuild the whole lifecycle, not just the coding step: start with the stage where work waits longest, fix it with one team, and keep people in control of approvals and releases.</p>
  <p class="sub">This page takes that idea as its starting point and asks what it means for security: what triggers agent work, what is tested where, what the pipeline looks like, how to threat-model agents, and how AI vulnerability-hunting models from Anthropic, OpenAI, Microsoft and Google change the picture.</p>
+ <figure class="figx" aria-labelledby="figcap">
+<svg viewBox="0 0 900 230" role="img" aria-label="Before coding agents, most delivery time is spent writing code. With coding agents, code is fast and the wait moves to review, testing, release and governance.">
+<style>.fl{font:600 14px system-ui,sans-serif;fill:var(--ink)}.fb{fill:var(--line)}.fh{fill:var(--acc)}.ft{font:600 12px system-ui,sans-serif;fill:var(--ink)}.fth{font:600 12px system-ui,sans-serif;fill:#fff}.fm{font:500 12px system-ui,sans-serif;fill:var(--mute)}</style>
+<text x="0" y="39" class="fl">Before agents</text>
+<rect x="170" y="20" width="97" height="30" rx="4" class="fb"/>
+<text x="218" y="40" text-anchor="middle" class="ft">Plan</text>
+<rect x="271" y="20" width="327" height="30" rx="4" class="fh"/>
+<text x="434" y="40" text-anchor="middle" class="fth">Code</text>
+<rect x="602" y="20" width="82" height="30" rx="4" class="fb"/>
+<text x="643" y="40" text-anchor="middle" class="ft">Review</text>
+<rect x="688" y="20" width="97" height="30" rx="4" class="fb"/>
+<text x="737" y="40" text-anchor="middle" class="ft">Test</text>
+<rect x="789" y="20" width="54" height="30" rx="4" class="fb"/>
+<text x="816" y="40" text-anchor="middle" class="ft">Release</text>
+<rect x="847" y="20" width="39" height="30" rx="4" class="fb"/>
+<text x="866" y="40" text-anchor="middle" class="ft">Govern</text>
+<text x="170" y="72" class="fm">Most of the time goes into writing code</text>
+<text x="0" y="129" class="fl">With agents</text>
+<rect x="170" y="110" width="97" height="30" rx="4" class="fb"/>
+<text x="218" y="130" text-anchor="middle" class="ft">Plan</text>
+<rect x="271" y="110" width="39" height="30" rx="4" class="fb"/>
+<text x="290" y="130" text-anchor="middle" class="ft">Code</text>
+<rect x="314" y="110" width="183" height="30" rx="4" class="fh"/>
+<text x="406" y="130" text-anchor="middle" class="fth">Review</text>
+<rect x="501" y="110" width="169" height="30" rx="4" class="fh"/>
+<text x="586" y="130" text-anchor="middle" class="fth">Test</text>
+<rect x="674" y="110" width="126" height="30" rx="4" class="fh"/>
+<text x="737" y="130" text-anchor="middle" class="fth">Release</text>
+<rect x="804" y="110" width="82" height="30" rx="4" class="fh"/>
+<text x="845" y="130" text-anchor="middle" class="fth">Govern</text>
+<text x="170" y="162" class="fm">Code is fast; work now waits in review, testing, release and governance</text>
+<path d="M170 196h560" stroke="var(--acc)" stroke-width="2"/><path d="M730 190l10 6-10 6z" fill="var(--acc)"/>
+<text x="170" y="222" class="fl">Rebuild the whole lifecycle, starting where work waits longest</text>
+</svg>
+<figcaption id="figcap">Illustrative diagram (my own) of the shift Anthropic describes. Bar lengths show where time goes, not measured data.</figcaption>
+</figure>
  <div class="hero-links" style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
   <a class="btn" href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">Read Claude's article: The path to an AI-native SDLC →</a>
   <a class="btn o" href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">The AI-native SDLC playbook</a>
