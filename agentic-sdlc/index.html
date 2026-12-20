@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic SDLC Blueprint · Arun Vivek Ponniah</title>
+<meta name="description" content="From SDLC to an agentic lifecycle: what Anthropic's AI-native SDLC guidance says, an animated end-to-end flow, triggers, SAST/SCA/DAST and AI review, a sample pipeline, STRIDE threat model, defence in depth, and how Claude Security, OpenAI Daybreak, Microsoft MDASH and Google Gemini Titanium change software delivery.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agentic SDLC: from SDLC to an agent-run lifecycle, secured end to end">
+<meta property="og:description" content="Animated lifecycle, a sample pipeline you can run, STRIDE for agents, and what Claude Security, Daybreak, MDASH and Titanium mean for SAST.">
+<meta property="og:url" content="https://arun-cloudsec.github.io/agentic-sdlc/">
+<meta property="og:image" content="https://arun-cloudsec.github.io/agentic-sdlc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arun-cloudsec.github.io/agentic-sdlc/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#121416);--card:light-dark(#fff,#1b1e21);--ink:light-dark(#0d0e10,#eceef1);--mute:light-dark(#53575e,#a1a6ad);--line:light-dark(#c8ccd2,#33373c);--acc:#0f766e;--acc2:#7a3cff;--accs:light-dark(#e6f4f1,#10302c);--ok:#1a7f37;--warn:#b35900;--bad:#c42b1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4vw,62px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.band.alt{background:var(--card);border-block:1px solid var(--line)}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px}
+p{margin:0}a{color:inherit}.mute{color:var(--mute)}.small{font-size:13px}.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.kick{font:600 12px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:12px;display:block}
+.sub{max-width:72ch;margin-top:12px;font-size:17px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{scrollbar-width:none;display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+nav .in>*{flex:none}nav b{font-weight:700}nav b span{color:var(--acc)}nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+/* hero */
+.hero h1{font-size:clamp(36px,5.2vw,58px);max-width:18ch}
+.hero .lede{font-size:18px;max-width:64ch;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;font-size:14px}
+.who{display:flex;gap:16px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.who .badge{border-left:4px solid var(--acc);padding:4px 0 4px 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:600;min-height:44px}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:34px;background:var(--line);border:2px solid var(--ink)}
+.news div{background:var(--card);padding:16px 18px}.news b{display:block;font-size:13px;font-family:"Geist Mono",monospace;color:var(--acc);margin-bottom:6px}
+.news div.w b{color:var(--warn)}
+/* architecture */
+.arch{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.1fr) 40px minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch}
+.col{display:flex;flex-direction:column;gap:8px}
+.col>h4{margin:0 0 4px;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.node{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.3;transition:border-color .2s,background .2s,opacity .2s}
+.node small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+button.node{font:inherit;text-align:left;color:inherit;cursor:pointer;min-height:44px}
+button.node[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.node.lit{border-color:var(--acc);background:var(--accs)}
+.arch.f .node:not(.lit):not([aria-pressed=true]){opacity:.45}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:22px}
+.plane{grid-column:1/-1;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.plane .node{border-style:dashed}
+@media(max-width:980px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:34px}}
+.pdet{margin-top:18px;background:var(--card);border:2px solid var(--ink);padding:20px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.pdet h3{grid-column:1/-1}.pdet b{display:block;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.pdet p{font-size:15px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.band.alt .card{background:var(--bg)}
+.card h3{margin-bottom:8px}.card p{font-size:15px}.card ul{margin:10px 0 0;padding-left:18px;font-size:15px}.card li{margin:4px 0}
+.card .tag{display:inline-block;font:600 11px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.dec{border-left:4px solid var(--acc)}
+.dec .q{font-weight:600}.dec .a{margin-top:8px}.dec .w{margin-top:8px;color:var(--mute);font-size:14px}
+/* checklist */
+.ck{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.ck fieldset{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 18px 10px;margin:0}
+.band.alt .ck fieldset{background:var(--bg)}
+.ck legend{font-weight:600;padding:0 6px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;cursor:pointer;min-height:44px}
+.ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.ck small{display:block;color:var(--mute);font-size:13px}
+.meter{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter .t{flex:1 1 260px;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+/* classify */
+.cls{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2px;background:var(--line);border:2px solid var(--ink)}
+.cls div{background:var(--card);padding:18px}.cls b{display:block;font-size:17px;margin-bottom:6px}.cls span{font-size:14px}.cls em{display:block;font-style:normal;font-size:12px;color:var(--acc);font-family:"Geist Mono",monospace;margin-top:8px}
+.labels{margin-top:22px;display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.labels div{flex:1 1 170px;padding:14px 16px;background:var(--card);border-right:1px solid var(--line)}
+.labels div:last-child{border-right:0}.labels b{display:block}.labels span{font-size:13px;color:var(--mute)}
+.labels div:nth-child(1){box-shadow:inset 0 5px 0 #6b7280}.labels div:nth-child(2){box-shadow:inset 0 5px 0 #2563eb}.labels div:nth-child(3){box-shadow:inset 0 5px 0 #d97706}.labels div:nth-child(4){box-shadow:inset 0 5px 0 #dc2626}.labels div:nth-child(5){box-shadow:inset 0 5px 0 #7c2d12}
+/* enforcement tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.tabs button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 16px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.enf{margin-top:16px;background:var(--card);border:2px solid var(--ink);padding:22px}
+.enf h3{font-size:24px}.enf .one{margin-top:6px;color:var(--mute);max-width:80ch}
+.enf .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:18px}
+.enf .g b{display:block;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.enf ul{margin:0;padding-left:18px;font-size:15px}.enf li{margin:4px 0}
+.enf .lim b{color:var(--warn)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-size:14px}
+.flow span{background:var(--accs);border:1px solid var(--line);padding:6px 10px;border-radius:6px}.flow i{font-style:normal;color:var(--mute)}
+.st{display:inline-block;font:600 11px/1 "Geist Mono",monospace;padding:4px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;border:1px solid currentColor}
+.st.ga{color:var(--ok)}.st.pv{color:var(--warn)}.st.rt{color:var(--bad)}
+/* roadmap */
+.road{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border:2px solid var(--ink)}
+.road div{padding:18px;background:var(--card);border-right:1px solid var(--line);position:relative}
+.road div:last-child{border-right:0}
+.road .n{font:600 13px/1 "Geist Mono",monospace;color:var(--acc)}.road h3{margin:8px 0 4px;font-size:18px}.road .d{font-size:13px;color:var(--mute)}
+.road ul{margin:10px 0 0;padding-left:16px;font-size:14px}.road li{margin:3px 0}
+.road .out{margin-top:10px;font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
+.kpi{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}.band.alt .kpi div{background:var(--bg)}
+.kpi b{display:block;font-size:15px}.kpi span{font-size:13px;color:var(--mute)}
+/* use cases */
+.uc .sc{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;margin-top:10px;font-size:14px}
+.uc .sc b{font:600 11px/1.6 "Geist Mono",monospace;text-transform:uppercase;color:var(--acc)}
+/* perception */
+.pflow{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:s}
+.pflow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:relative}
+.band.alt .pflow div{background:var(--bg)}
+.pflow div::before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:14px;background:var(--acc2);color:#fff;font:600 12px/20px "Geist Mono",monospace;width:20px;text-align:center;border-radius:10px}
+.pflow b{display:block;margin-bottom:4px}.pflow span{font-size:14px}
+.lim li{margin:6px 0}
+.src li{margin:5px 0;font-size:15px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.note{margin-top:14px;font-size:13px;color:var(--mute);max-width:90ch}
+
+nav .in>*{flex:none}nav .in{scrollbar-width:none}
+.tbl{margin-top:20px;overflow-x:auto;border:2px solid var(--ink);background:var(--card)}
+.band.alt .tbl{background:var(--bg)}
+.tbl table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.tbl th{text-align:left;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:12px 14px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.goals{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;background:var(--line);border:2px solid var(--ink)}
+.goals div{background:var(--card);padding:18px;display:flex;flex-direction:column;gap:6px}
+.goals .n{font:600 13px/1 "Geist Mono",monospace;color:var(--acc)}.goals b{font-size:18px}.goals span{font-size:15px;color:var(--mute)}
+.life{margin-top:26px;background:var(--card);border:2px solid var(--ink);padding:26px 20px 18px}
+.track{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding-bottom:62px}
+.track::before{content:"";position:absolute;left:6%;right:6%;bottom:38px;height:3px;background:var(--line);z-index:0}
+.ph{position:relative;z-index:1;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-height:88px;transition:border-color .3s,background .3s}
+.ph .ic{font-size:26px;line-height:1}.ph .nm{font-weight:600;font-size:14px}
+.ph.done{border-color:var(--acc);opacity:.8}
+.ph[aria-pressed=true]{border-color:var(--acc);background:var(--accs);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.token{position:absolute;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 30%,transparent);transition:left .9s cubic-bezier(.6,.05,.3,1),top .9s;pointer-events:none;top:44px;left:0}
+.loop{position:absolute;bottom:4px;left:0;right:0;text-align:center;font:500 13px/1 "Geist Mono",monospace;color:var(--acc)}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.ctrl .btn{padding:8px 14px}
+@media(max-width:820px){.track{grid-template-columns:repeat(4,minmax(0,1fr))}.track::before{display:none}.token{display:none}}
+@media(max-width:480px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pdet b{display:block}
+.mono{font-family:"Geist Mono",monospace}
+.md{display:inline-block;font:600 11px/1.3 "Geist Mono",monospace;padding:4px 7px;border-radius:4px;border:1px solid currentColor}
+.md.b{color:var(--bad)}.md.a{color:var(--ok)}
+.pctl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.tog{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer;min-height:44px}.tog input{width:20px;height:20px;accent-color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pipe{margin-top:18px;display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:16px;background:var(--card);border:2px solid var(--ink)}
+.pcol{display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:118px;flex:1 1 118px}
+.parr{display:flex;align-items:center;color:var(--mute);flex:none}
+.job{border:1.5px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:8px 9px;background:var(--bg);font-size:12.5px;display:flex;flex-direction:column;gap:2px;transition:border-color .3s,background .3s}
+.job b{font-size:13.5px}.job span{color:var(--mute)}
+.job .jst{font:600 11px/1 "Geist Mono",monospace;font-style:normal;text-transform:uppercase;margin-top:4px;color:var(--mute)}
+.job[data-s=run]{border-left-color:#2f6fdb}.job[data-s=run] .jst{color:#2f6fdb}
+.job[data-s=run] .jst::after{content:" ●";animation:blink 1s infinite}
+.job[data-s=ok]{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--bg))}.job[data-s=ok] .jst{color:var(--ok)}
+.job[data-s=fail]{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}.job[data-s=fail] .jst{color:var(--bad)}
+.job[data-s=fix],.job[data-s=hold]{border-left-color:var(--warn)}.job[data-s=fix] .jst,.job[data-s=hold] .jst{color:var(--warn)}
+@keyframes blink{50%{opacity:.2}}
+.plog{margin-top:12px;background:#0d1117;color:#c9d1d9;font:13px/1.6 "Geist Mono",monospace;padding:12px 16px;border-radius:8px;max-height:220px;overflow:auto;min-height:60px}
+.plog p{margin:0}
+.yaml{margin-top:16px}.yaml summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.yaml pre{background:#0d1117;color:#c9d1d9;padding:16px;border-radius:8px;overflow:auto;max-height:560px;font:12.5px/1.55 "Geist Mono",monospace}
+.sl{display:inline-block;width:22px;height:22px;border-radius:5px;background:var(--acc);color:#fff;text-align:center;font:600 12px/22px "Geist Mono",monospace;margin-right:6px}
+.layers{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.layers div{width:var(--w);background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--acc);border-radius:8px;padding:10px 16px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.band.alt .layers div{background:var(--bg)}
+.layers b{min-width:190px}.layers span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.layers div{width:100%}}
+.broker{margin-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.broker .bk{flex:1 1 170px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:3px}
+.broker .bk.hl{border:2px solid var(--acc);background:var(--accs)}
+.broker .bk span{font-size:13px;color:var(--mute)}.broker i{font-style:normal;color:var(--mute)}
+.tl{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tl div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:16px}
+.tl .y{font:600 13px/1 "Geist Mono",monospace;color:var(--acc)}.tl b{display:block;margin:8px 0 6px;font-size:17px}.tl p{font-size:15px;color:var(--mute)}
+</style></head><body>
+
+<nav><div class="in"><a href="../" style="color:var(--ink)">← Hub</a><b>Agentic<span>·</span>SDLC</b><a href="#article">What Claude says</a><a href="#goal">The goal</a><a href="#flow">Lifecycle</a><a href="#triggers">Triggers</a><a href="#testing">Testing</a><a href="#pipeline">Pipeline</a><a href="#design">Design</a><a href="#stride">STRIDE</a><a href="#did">Defence in depth</a><a href="#hunters">AI bug hunters</a><a href="#sast">Still need SAST?</a><a href="#future">Future</a><a href="#sources">Sources</a></div></nav>
+
+<section class="band hero"><div class="in">
+ <span class="kick">Agentic software development lifecycle</span>
+ <h1>From SDLC to an agent-run lifecycle, secured end to end</h1>
+ <p class="lede">Agents now write, test, review and even fix code. This page explains what Anthropic's AI-native SDLC guidance says, then lays out a complete agentic lifecycle: how work is triggered, what happens in each phase, where SAST, SCA, DAST and AI review fit, a sample pipeline you can watch run, a STRIDE threat model, defence in depth, and what frontier bug-hunting models from Anthropic, OpenAI, Microsoft and Google mean for the way organisations build software.</p>
+ <div class="chips"><span>intent.md → spec.md → plan.md</span><span>Agentic review</span><span>SAST · SCA · DAST</span><span>STRIDE</span><span>Claude Security</span><span>OpenAI Daybreak</span><span>Microsoft MDASH</span><span>Gemini Titanium</span></div>
+ <div class="who">
+  <div class="badge"><b>Arun Vivek Ponniah</b><br><span class="mute small">Cloud and AI Security Architect · CCSP · SC-100 · ISO/IEC 42001 Lead Implementer · TOGAF</span></div>
+  <a class="btn" href="#flow">Watch the lifecycle →</a>
+  <a class="btn o" href="#pipeline">Run the sample pipeline</a>
+ </div>
+ <div class="news">
+  <div><b>17 Dec 2026 · Claude</b>"The path to an AI-native SDLC": find the stage where work waits longest, fix it with one team, then move to the next bottleneck.</div>
+  <div><b>16 Dec 2026 · Google</b>Gemini Titanium: a cyber-defence model that finds, validates and patches vulnerabilities. Access limited to vetted organisations.</div>
+  <div><b>Preview · Microsoft</b>Codename MDASH: multi-model agentic code scanning in Microsoft Defender, through the Defender CLI and connected repositories.</div>
+  <div class="w"><b>The question customers ask</b>"If an AI can find and fix vulnerabilities, why do I still need a SAST tool?" Short answer below: you still need layers, but their jobs change.</div>
+ </div>
+</div></section>
+
+<section class="band alt" id="article"><div class="in">
+ <span class="kick">What Claude's articles say</span>
+ <h2>The lifecycle has to change, not just the coding step</h2>
+ <p class="sub">Anthropic's AI-native SDLC playbook, its December "where and how to start" companion, and its write-up on how Anthropic secures its own AI-native SDLC make the same point: agents sped up writing code, so the bottleneck moved to review, testing, release evidence and governance. The rest of the lifecycle has to be rebuilt to match.</p>
+ <div class="tbl" role="region" aria-label="Traditional versus AI-native SDLC" tabindex="0"><table><thead><tr><th>Stage</th><th>Traditional SDLC</th><th>AI-native SDLC (per Anthropic)</th><th>Key artefact</th></tr></thead><tbody id="cmp"></tbody></table></div>
+ <div class="grid">
+  <div class="card dec"><p class="q">Start with the bottleneck</p><p class="a">Map idea-to-production over one to three months, find the stage where work waits longest, and fix it with one team before moving on. Expect a new bottleneck after each fix; test and CI is often next.</p></div>
+  <div class="card dec"><p class="q">Crawl, walk, run</p><p class="a">Crawl: people prompt. Walk: people approve. Run: people set limits and policies. Each stage moves at its own pace.</p></div>
+  <div class="card dec"><p class="q">Risk tiers before fewer approvals</p><p class="a">Sort changes into exploration, routine and critical. Strengthen safeguards and AI review first, then lighten human review for low-risk work, backed by data.</p></div>
+  <div class="card dec"><p class="q">Shadow mode, then automate</p><p class="a">Grade a new agent on an eval set of past incidents and reverts, let it assess live changes without acting, and compare with team decisions before giving it authority.</p></div>
+  <div class="card dec"><p class="q">Humans at the highest-leverage points</p><p class="a">The agent that wrote the code can't approve it; code owners still approve merges; hooks block production deploys until a release manager approves.</p></div>
+  <div class="card dec"><p class="q">Measure one speed and one quality metric</p><p class="a">For example, median ticket-to-deploy days and regression rate (reverted PRs ÷ merged PRs). Faster with flat reverts means scale; faster with more reverts means add tests.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="goal"><div class="in">
+ <span class="kick">The goal</span>
+ <h2>What an agentic SDLC is trying to achieve</h2>
+ <div class="goals" id="goals"></div>
+</div></section>
+
+<section class="band alt" id="flow"><div class="in">
+ <span class="kick">End-to-end lifecycle</span>
+ <h2>Watch a change move from intent to production and back</h2>
+ <p class="sub">Each phase shows what triggers it, what the agents do, where a person decides, the security checks, and what it leaves behind. Use Play to animate the flow, or select a phase.</p>
+ <div class="life" id="life" aria-label="Agentic SDLC phases">
+  <div class="track" id="track"></div>
+  <div class="ctrl"><button type="button" class="btn" id="lplay" aria-pressed="false">▶ Play</button><button type="button" class="btn o" id="lprev" aria-label="Previous phase">←</button><button type="button" class="btn o" id="lnext" aria-label="Next phase">→</button><span class="mute small" id="lstep"></span></div>
+ </div>
+ <div class="pdet" id="phase" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="triggers"><div class="in">
+ <span class="kick">How work is triggered</span>
+ <h2>Events, not just people, start agent work</h2>
+ <p class="sub">In an agentic SDLC most runs start from an event. Each trigger has a scope, an agent identity with only the access it needs, and a named human owner for the result.</p>
+ <div class="tbl" role="region" aria-label="Triggers" tabindex="0"><table><thead><tr><th>Trigger</th><th>Starts</th><th>Agent scope</th><th>Human owner</th></tr></thead><tbody id="trg"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="testing"><div class="in">
+ <span class="kick">Testing and security scanning</span>
+ <h2>Every check, where it runs, and whether it blocks</h2>
+ <p class="sub">Deterministic tools give repeatable, explainable evidence. AI reviewers find the logic and multi-file flaws rules miss. Use both. Select a layer to filter.</p>
+ <div class="tabs" id="tlf" role="group" aria-label="Filter checks"></div>
+ <div class="tbl" role="region" aria-label="Security testing matrix" tabindex="0"><table><thead><tr><th>Check</th><th>What it finds</th><th>When</th><th>Mode</th><th>Example tools</th></tr></thead><tbody id="tst"></tbody></table></div>
+</div></section>
+
+<section class="band" id="pipeline"><div class="in">
+ <span class="kick">Sample pipeline</span>
+ <h2>A dummy pipeline, end to end</h2>
+ <p class="sub">An illustrative GitHub Actions pipeline for an agentic SDLC. Press Run to watch it execute. Switch on "vulnerable dependency" to see the pipeline block, an agent open a fix PR, and the run go green after human approval. The YAML below is a teaching example; adapt and pin actions to commit SHAs before real use.</p>
+ <div class="pctl"><button type="button" class="btn" id="prun">▶ Run pipeline</button><label class="tog"><input type="checkbox" id="pvuln"> Inject a vulnerable dependency</label><span class="mute small" id="pstat" aria-live="polite">Ready</span></div>
+ <div class="pipe" id="pipe"></div>
+ <div class="plog" id="plog" aria-live="polite" aria-label="Run log"></div>
+ <details class="yaml"><summary>Show the sample pipeline YAML</summary><pre><code id="yamlout"></code></pre></details>
+</div></section>
+
+<section class="band alt" id="design"><div class="in">
+ <span class="kick">Design phase</span>
+ <h2>What to decide before agents touch your code</h2>
+ <div class="grid" id="dsg"></div>
+</div></section>
+
+<section class="band" id="stride"><div class="in">
+ <span class="kick">Threat model</span>
+ <h2>STRIDE for the agentic SDLC</h2>
+ <p class="sub">An agentic SDLC adds new components: the agent runtime, its context, its tools, and agent-to-agent hand-offs. Select a component to see its threats under each STRIDE category and the mitigations.</p>
+ <div class="tabs" id="stc" role="tablist" aria-label="Components"></div>
+ <div class="tbl" role="region" aria-label="STRIDE threats" tabindex="0"><table><thead><tr><th>STRIDE</th><th>Threat</th><th>Mitigation</th></tr></thead><tbody id="str"></tbody></table></div>
+ <p class="note">Method: draw the data-flow diagram with the agent runtime, context sources, MCP tools, CI runner, artefact registry and deploy path as separate trust zones; mark every place untrusted text can reach a model; then walk STRIDE per element. Re-run the model whenever an agent gains a new tool or permission.</p>
+</div></section>
+
+<section class="band alt" id="did"><div class="in">
+ <span class="kick">Defence in depth</span>
+ <h2>Nine layers, so no single failure ships a vulnerability</h2>
+ <div class="layers" id="layers"></div>
+</div></section>
+
+<section class="band" id="hunters"><div class="in">
+ <span class="kick">The AI vulnerability hunters</span>
+ <h2>Claude Security, Daybreak, MDASH and Titanium</h2>
+ <p class="sub">Four frontier labs now offer AI that finds, validates and proposes fixes for vulnerabilities. Access, deployment model and maturity differ a lot, and that shapes how organisations can use them.</p>
+ <div class="tbl" role="region" aria-label="AI vulnerability hunting tools" tabindex="0"><table><thead><tr><th>Vendor</th><th>Offering</th><th>What it does</th><th>Access and status</th><th>How it plugs in</th></tr></thead><tbody id="hnt"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="sast"><div class="in">
+ <span class="kick">My point of view</span>
+ <h2>"If AI finds the bugs, do I still need SAST?"</h2>
+ <p class="sub">Yes, but its job changes. Here is how I would explain it to a customer, and how I would choose where these tools run.</p>
+ <div class="grid" id="pov"></div>
+ <h3 style="margin-top:34px">Where should the scanning run?</h3>
+ <div class="tbl" role="region" aria-label="Deployment options" tabindex="0"><table><thead><tr><th>Option</th><th>Best for</th><th>Watch out for</th></tr></thead><tbody id="dep"></tbody></table></div>
+ <h3 style="margin-top:34px">Reference pattern: a security agent broker</h3>
+ <p class="mute" style="margin-top:6px;max-width:80ch">Instead of wiring every vendor into every pipeline, put a broker in front of them. It routes each change by risk tier and data classification to the right mix of deterministic tools and AI scanners, de-duplicates findings, and sends one validated result to the PR and the SOC.</p>
+ <div class="broker" id="broker"></div>
+</div></section>
+
+<section class="band" id="future"><div class="in">
+ <span class="kick">The long view</span>
+ <h2>How Mythos, Daybreak, MDASH and Titanium will change the lifecycle</h2>
+ <p class="sub">My outlook, not vendor roadmaps. These are the shifts I expect as frontier cyber models move from restricted access into everyday engineering.</p>
+ <div class="tl" id="fut"></div>
+ <h3 style="margin-top:34px">Ideas worth building now</h3>
+ <div class="grid" id="ideas"></div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="in">
+ <span class="kick">Sources</span>
+ <h2>Last checked 20 Dec 2026</h2>
+ <ul class="src">
+  <li><a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">Claude: The path to an AI-native SDLC: where and how to start</a> (17 Dec 2026)</li>
+  <li><a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">Claude: The AI-native SDLC playbook</a></li>
+  <li><a href="https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle">Claude blog: How Anthropic secures its AI-native software development lifecycle</a></li>
+  <li><a href="https://www.anthropic.com/product/security">Anthropic: Claude Security</a> and <a href="https://www.anthropic.com/glasswing">Project Glasswing</a></li>
+  <li><a href="https://openai.com/index/daybreak-securing-the-world/">OpenAI: Daybreak, tools for securing every organization</a> and <a href="https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/">Expanding Daybreak</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/security-exposure-management/ai-code-security-overview">Microsoft Learn: Codename MDASH agentic code scanner</a> and <a href="https://learn.microsoft.com/security-exposure-management/codename-mdash-faq">MDASH FAQ</a></li>
+  <li><a href="https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html">CNBC: Google unveils Gemini Titanium</a> (16 Dec 2026) and <a href="https://www.heise.de/en/news/Gemini-Titanium-Google-s-new-cyber-AI-finds-140-unknown-Chromium-flaws-11564313.html">heise: Titanium finds 140 Chromium flaws</a></li>
+ </ul>
+ <p class="note">An independent architecture page by Arun Vivek Ponniah, not affiliated with or endorsed by Anthropic, OpenAI, Microsoft or Google. The lifecycle design, pipeline, threat model, deployment guidance and outlook are my own; product facts are from the sources above and change quickly.</p>
+</div></section>
+
+<footer>Agentic SDLC Blueprint · Arun Vivek Ponniah · <a href="https://www.linkedin.com/in/arunvivek1/">LinkedIn</a> · <a href="../">More on the hub</a> · last checked 20 Dec 2026</footer>
+
+<script type="text/plain" id="pipeline-yaml">
+# .github/workflows/agentic-sdlc.yml
+# ILLUSTRATIVE ONLY - a teaching example for an agentic SDLC.
+# Pin every action to a full commit SHA before real use.
+name: agentic-sdlc
+
+on:
+  pull_request:                 # agent or human opens a PR
+  push:
+    branches: [main]            # merge to main starts release
+  schedule:
+    - cron: "17 2 * * *"        # nightly deep AI scan + evals
+  workflow_dispatch:            # manual run
+
+permissions:
+  contents: read                # least privilege by default
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 1. Trace the change back to accepted intent and spec
+  intent-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      tier: ${{ steps.tier.outputs.tier }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require intent.md and spec.md links in the PR
+        run: ./scripts/check-intent-links.sh
+      - id: tier
+        name: Classify risk tier (exploration | routine | critical)
+        run: echo "tier=$(./scripts/risk-tier.sh)" >> "$GITHUB_OUTPUT"
+
+  # 2. Fast deterministic checks the agent must pass before "done"
+  build-test:
+    needs: intent-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make lint test        # one command, same as the agent runs locally
+
+  secrets:
+    needs: intent-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+
+  sast:
+    needs: intent-gate
+    runs-on: ubuntu-latest
+    permissions: { security-events: write, contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with: { languages: javascript-typescript, queries: security-extended }
+      - uses: github/codeql-action/analyze@v3
+
+  sca:
+    needs: intent-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          deny-licenses: GPL-3.0, AGPL-3.0
+
+  iac:
+    needs: intent-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bridgecrewio/checkov-action@v12
+        with: { directory: infra/, soft_fail: false }
+
+  # 3. Agentic security review - reasons across files, must prove findings
+  ai-review:
+    needs: [intent-gate, build-test]
+    runs-on: ubuntu-latest
+    permissions: { pull-requests: write, contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Claude security review (open-source action)
+        uses: anthropics/claude-code-security-review@main
+        with:
+          claude-api-key: ${{ secrets.CLAUDE_API_KEY }}
+      - name: Microsoft Defender agentic scan (MDASH preview) - critical tier only
+        if: needs.intent-gate.outputs.tier == 'critical'
+        run: defender scan ai-scan .   # via Defender CLI, OIDC login
+
+  # 4. Build once, describe it, sign it
+  build-sign:
+    needs: [build-test, secrets, sast, sca, iac, ai-review]
+    runs-on: ubuntu-latest
+    permissions: { id-token: write, contents: read, packages: write, attestations: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - id: build
+        uses: docker/build-push-action@v6
+        with: { push: true, tags: "ghcr.io/acme/app:${{ github.sha }}" }
+      - uses: aquasecurity/trivy-action@0.28.0
+        with: { image-ref: "ghcr.io/acme/app:${{ github.sha }}", severity: "CRITICAL,HIGH", exit-code: "1" }
+      - uses: anchore/sbom-action@v0
+        with: { image: "ghcr.io/acme/app:${{ github.sha }}", format: spdx-json }
+      - uses: sigstore/cosign-installer@v3
+      - run: cosign sign --yes ghcr.io/acme/app:${{ github.sha }}
+      - uses: actions/attest-build-provenance@v2
+        with: { subject-name: ghcr.io/acme/app, subject-digest: "${{ steps.build.outputs.digest }}", push-to-registry: true }
+
+  # 5. Dynamic testing in staging
+  staging-dast:
+    needs: build-sign
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: ./scripts/deploy.sh staging ${{ github.sha }}
+      - uses: zaproxy/action-baseline@v0.14.0
+        with: { target: "https://staging.acme.example" }
+      - name: Agent evals + LLM red-team (if the app uses AI)
+        run: ./scripts/run-evals.sh && ./scripts/llm-redteam.sh
+
+  # 6. Human gate - environment protection rules require a release manager
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: staging-dast
+    runs-on: ubuntu-latest
+    environment: production        # required reviewers set in repo settings
+    steps:
+      - run: cosign verify ghcr.io/acme/app:${{ github.sha }} --certificate-identity-regexp '.*' --certificate-oidc-issuer https://token.actions.githubusercontent.com
+      - run: ./scripts/deploy.sh production ${{ github.sha }} --canary 10%
+
+  # 7. Watch the canary; roll back on control-band breach
+  post-deploy:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - run: ./scripts/watch-canary.sh --minutes 30 --rollback-on-breach
+</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=a=>`<ul>${a.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+const $=id=>document.getElementById(id);
+const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Claude article comparison ---------- */
+const CMP=[
+ ["Plan","Requirements by committee, workshops and hand-written documents","The originator brainstorms with Claude and commits an intent proto-spec that a product owner reviews","intent.md"],
+ ["Design","Requirements and design in separate, slow hand-offs","One agent session produces the spec, constrained by organisational skills, with concerns flagged for review","spec.md"],
+ ["Build","Code and tests hand-written; documentation afterwards","Claude plans first and the plan is approved before code; knowledge lives in CLAUDE.md and skills; hooks are guardrails","plan.md, CLAUDE.md, skills"],
+ ["Test","QA gated at stage boundaries","Claude gets a feedback loop to verify its own work; continuous evals run in CI when agent configuration changes","Eval suite"],
+ ["Deploy","Humans review every line","Layered agentic PR review on all changes; humans reserved for regulated or critical code; the agent can't pass the production gate","REVIEW.md, hooks"],
+ ["Maintain","Humans watch production","Monitoring agents detect breaches, diagnose them and write findings back as new intent, restarting the loop","New intent.md"]
+];
+$('cmp').innerHTML=CMP.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="mono">${esc(r[3])}</td></tr>`).join('');
+
+/* ---------- goals ---------- */
+const GO=[["Faster flow","Cut idea-to-production time where work actually waits, not just coding time."],["Same or lower risk","Speed counts only if regression and change-failure rates stay flat or fall."],["Evidence by default","Every stage leaves a committed, reviewable record: intent, spec, plan, scans, approvals."],["Security as code","Policies live in the repo as skills, hooks and pipeline rules, owned by named people."],["Humans where it matters","People set limits, approve high-risk changes and releases, and decide what to fix."],["Closed loop","Production signals and incidents become new intent and new eval cases automatically."]];
+$('goals').innerHTML=GO.map(([b,s],i)=>`<div><span class="n">0${i+1}</span><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+/* ---------- lifecycle ---------- */
+const PH=[
+ {n:"Intent",i:"💡",trg:"Ticket, customer request, incident finding or monitoring breach",ag:["Pull context from tickets, docs and production data","Draft intent.md with goals, constraints and acceptance cases","Flag data classification and regulatory scope"],hu:"Product owner accepts the intent",sec:["Data classification tag set on the intent","Risk tier proposed: exploration, routine or critical"],art:"intent.md (committed)",tst:"At least 10 acceptance cases written as examples"},
+ {n:"Design",i:"📐",trg:"intent.md accepted (merged)",ag:["Write spec.md applying architecture and security skills","Run an automated threat model (STRIDE, MITRE ATT&CK) on the design","List new dependencies, data flows and trust boundaries"],hu:"Tech lead signs off the spec; security reviews critical tier",sec:["Threat model attached to the spec","Privacy and AI-use review for new data or models"],art:"spec.md, threat model",tst:"Abuse cases added next to acceptance cases"},
+ {n:"Build",i:"🛠️",trg:"spec.md accepted; plan.md approved",ag:["Write plan.md, then code in a sandboxed environment","Run build, tests and lint after every change","Run /security-review and fix findings in the same session"],hu:"Engineer approves the plan, not every line",sec:["Sandbox with egress allowlist; no production credentials","Hooks block secrets, unsafe commands and unapproved packages","Secure coding rules in CLAUDE.md and skills"],art:"plan.md, code, tests",tst:"Unit tests, lint, local secret scan"},
+ {n:"Verify",i:"🔬",trg:"Pull request opened by the agent",ag:["CI runs SAST, SCA, secrets, IaC and licence checks","Narrow AI review agents examine the PR and must prove findings","Builder agent fixes failures and re-pushes"],hu:"None for routine tier if all gates pass; reviewer for critical",sec:["Deterministic gates block on high severity","Agentic review for logic and multi-file flaws","Invariant tests trigger manual review"],art:"Scan results on the PR",tst:"SAST · SCA · secrets · IaC · AI review · invariant tests"},
+ {n:"Review",i:"👀",trg:"All automated gates green",ag:["Summarise the change, risk and evidence against REVIEW.md","Map the change back to intent and spec"],hu:"Code owner approves; the agent that wrote the code can't approve",sec:["Branch protection and CODEOWNERS","Separation of duties between builder and reviewer agents"],art:"Approved PR with evidence pack",tst:"Sampled human review of auto-approved low-risk PRs"},
+ {n:"Release",i:"🚀",trg:"Merge to main",ag:["Build once, generate SBOM, sign and attest provenance","Deploy to staging, run DAST, API fuzzing and evals","Prepare the release note and rollback plan"],hu:"Release manager approves production; a hook blocks agent deploys",sec:["Signed artefacts and SLSA provenance verified at deploy","Container scan; no critical or high findings","Canary with automatic rollback"],art:"SBOM, signature, attestation",tst:"DAST · container scan · evals · LLM red team for AI apps"},
+ {n:"Operate",i:"📡",trg:"Canary live; scheduled scans; new CVE or threat article",ag:["Watch control bands and diagnose anomalies read-only","Nightly deep AI scan of the whole codebase","Open a fix PR for serious issues within pre-approved runbooks"],hu:"On-call decides to fix, schedule or dismiss",sec:["Agent actions logged to the SIEM; agents monitored as insiders","Incident agent can read logs but can't deploy"],art:"Findings written back as new intent.md",tst:"Continuous DAST, dependency and posture scans, bug bounty"}
+];
+const track=$('track');
+track.innerHTML=PH.map((p,i)=>`<button type="button" class="ph" data-i="${i}" aria-pressed="false"><span class="ic" aria-hidden="true">${p.i}</span><span class="nm">${esc(p.n)}</span></button>`).join('')+'<div class="token" id="token" aria-hidden="true"></div><div class="loop" aria-hidden="true">↺ findings become new intent</div>';
+let cur=0,timer=null;
+const showPh=i=>{cur=(i+PH.length)%PH.length;const p=PH[cur];
+ track.querySelectorAll('.ph').forEach((b,j)=>{b.setAttribute('aria-pressed',j===cur);b.classList.toggle('done',j<cur)});
+ const b=track.querySelectorAll('.ph')[cur];const t=$('token');t.style.left=(b.offsetLeft+b.offsetWidth/2)+'px';t.style.top=(track.offsetHeight-37)+'px';
+ $('lstep').textContent=`Phase ${cur+1} of ${PH.length}`;
+ $('phase').innerHTML=`<h3>${p.i} ${esc(p.n)}</h3><div><b>Triggered by</b><p>${esc(p.trg)}</p><b style="margin-top:12px">Human decision</b><p>${esc(p.hu)}</p></div><div><b>Agents do</b>${li(p.ag)}</div><div><b>Security controls</b>${li(p.sec)}</div><div><b>Testing</b><p>${esc(p.tst)}</p><b style="margin-top:12px">Leaves behind</b><p class="mono">${esc(p.art)}</p></div>`;};
+const stop=()=>{clearInterval(timer);timer=null;$('lplay').textContent='▶ Play';$('lplay').setAttribute('aria-pressed','false')};
+$('lplay').onclick=()=>{if(timer){stop();return}$('lplay').textContent='❚❚ Pause';$('lplay').setAttribute('aria-pressed','true');timer=setInterval(()=>showPh(cur+1),RM?6000:3200)};
+$('lprev').onclick=()=>{stop();showPh(cur-1)};$('lnext').onclick=()=>{stop();showPh(cur+1)};
+track.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b){stop();showPh(+b.dataset.i)}});
+window.addEventListener('resize',()=>showPh(cur));
+showPh(0);
+
+/* ---------- triggers ---------- */
+const TR=[["Ticket or customer request","Intent drafting","Read tickets and docs","Product owner"],["intent.md merged","Spec and threat model","Read repo and standards","Tech lead"],["Pull request opened or updated","CI gates and AI review","Read PR; comment only","Code owner"],["Merge to main","Build, sign, staging, DAST","Write to registry and staging only","Release manager"],["Nightly schedule","Deep AI scan and agent evals","Read the whole repo","AppSec lead"],["New CVE or dependency advisory","SCA re-scan and fix PR","Read lockfiles; open PR","Service owner"],["Threat intelligence article","Detection and exposure check","Read code and config","Threat intel analyst"],["Production control-band breach","Read-only diagnosis","Read logs and metrics","On-call engineer"],["Agent configuration change","Eval suite in CI","No production access","Platform owner"]];
+$('trg').innerHTML=TR.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('');
+
+/* ---------- testing matrix ---------- */
+const TS=[
+ ["Code","Secret scanning","API keys, tokens and passwords in code and history","Pre-commit hook and every PR","Block","Gitleaks, GitHub push protection"],
+ ["Code","SAST","Known insecure patterns and data flows (injection, XSS, path traversal)","Every PR","Block on high","CodeQL, Semgrep, SonarQube"],
+ ["Code","Agentic code review","Logic, authorisation and multi-file flaws rules miss; must prove each finding","Every PR; deep scan nightly","Advisory, block on proven critical","Claude /security-review and Claude Security, Codex Security, Microsoft MDASH"],
+ ["Code","Invariant and abuse tests","Business rules that must never break (user A can't read user B's data)","Every PR","Block; manual review if changed","Your test suite"],
+ ["Supply chain","SCA","Known-vulnerable and malicious dependencies; licence risk","Every PR and on new advisories","Block on high or denied licence","Dependency Review, Dependabot, OSV-Scanner, Snyk"],
+ ["Supply chain","SBOM, signing, provenance","What shipped, who built it, and whether it was tampered with","Every build; verified at deploy","Block unsigned artefacts","Syft, Sigstore cosign, SLSA attestations"],
+ ["Infrastructure","IaC scanning","Misconfigured cloud resources before they exist","Every PR touching infra","Block on high","Checkov, tfsec, KICS"],
+ ["Infrastructure","Container scanning","Vulnerable OS packages and base images","Every build","Block on critical and high","Trivy, Grype, Defender for Containers"],
+ ["Runtime","DAST","Exploitable flaws in the running app: auth, headers, injection","Staging on every release; continuous AI DAST","Block on high","OWASP ZAP, Burp Suite, AI-driven DAST"],
+ ["Runtime","API fuzzing","Crashes and unexpected behaviour from malformed requests","Staging, nightly","Advisory","RESTler, Schemathesis"],
+ ["AI","Agent evals","Regressions in agent behaviour after prompt, skill or model changes","Whenever agent configuration changes","Block on eval drop","Eval suite built from past incidents and reverts"],
+ ["AI","LLM red teaming","Prompt injection, jailbreaks and data leakage in AI features","Staging, before release","Block on critical","PyRIT, garak, promptfoo"],
+ ["Runtime","Pentest and bug bounty","Chained and novel attacks","Major launches; continuous","Findings re-enter as intent","External testers, AI pentest agents, bug bounty"]
+];
+const TL=['All',...new Set(TS.map(t=>t[0]))];
+$('tlf').innerHTML=TL.map((a,i)=>`<button type="button" aria-pressed="${i===0}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+const drawT=a=>{$('tst').innerHTML=TS.filter(t=>a==='All'||t[0]===a).map(t=>`<tr><td><b>${esc(t[1])}</b><br><span class="mute small">${esc(t[0])}</span></td><td>${esc(t[2])}</td><td>${esc(t[3])}</td><td><span class="md ${/Block/.test(t[4])?'b':'a'}">${esc(t[4])}</span></td><td>${esc(t[5])}</td></tr>`).join('');$('tlf').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a))};
+$('tlf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawT(b.dataset.a)});drawT('All');
+
+/* ---------- pipeline simulation ---------- */
+const JOBS=[
+ ["intent","Intent gate","Trace to intent.md and spec.md; set risk tier",0],
+ ["test","Build and test","make lint test",1],["secrets","Secrets","Gitleaks",1],["sast","SAST","CodeQL",1],["sca","SCA","Dependency review",1],["iac","IaC","Checkov",1],
+ ["ai","AI security review","Claude review; MDASH for critical tier",2],
+ ["build","Build, SBOM, sign","Trivy · Syft · cosign · provenance",3],
+ ["dast","Staging + DAST","ZAP · evals · LLM red team",4],
+ ["gate","Human release gate","Release manager approves",5],
+ ["prod","Canary deploy","10% canary, auto-rollback",6],
+ ["watch","Post-deploy watch","Control bands for 30 minutes",7]
+];
+const cols=[...new Set(JOBS.map(j=>j[3]))];
+$('pipe').innerHTML=cols.map(c=>`<div class="pcol">${JOBS.filter(j=>j[3]===c).map(j=>`<div class="job" id="j-${j[0]}" data-s="idle"><b>${esc(j[1])}</b><span>${esc(j[2])}</span><i class="jst">queued</i></div>`).join('')}</div>`).join('<div class="parr" aria-hidden="true">→</div>');
+const log=m=>{const p=document.createElement('p');p.textContent=m;$('plog').prepend(p)};
+const setJ=(id,s,t)=>{const e=$('j-'+id);e.dataset.s=s;e.querySelector('.jst').textContent=t||s};
+const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,150):ms));
+let running=false;
+$('prun').onclick=async()=>{
+ if(running)return;running=true;$('prun').disabled=true;$('plog').textContent='';
+ const vuln=$('pvuln').checked;JOBS.forEach(j=>setJ(j[0],'idle','queued'));
+ const t0=new Date();const ts=()=>{const s=Math.round((Date.now()-t0)/1000);return `00:${String(s).padStart(2,'0')}`};
+ $('pstat').textContent='Running…';log(`${ts()}  Pipeline started by pull_request #482 (agent: builder-bot)`);
+ for(const c of cols){
+  const js=JOBS.filter(j=>j[3]===c);js.forEach(j=>setJ(j[0],'run','running'));await wait(1100);
+  for(const j of js){
+   if(vuln&&j[0]==='sca'){setJ('sca','fail','blocked');log(`${ts()}  ✖ SCA: lodash 4.17.20 has a high-severity advisory. Pipeline blocked.`);await wait(1300);
+    log(`${ts()}  🤖 Fixer agent opens PR #483: bump lodash to a patched version, re-run tests`);setJ('sca','fix','agent fixing');await wait(1600);
+    log(`${ts()}  👤 Code owner approves PR #483`);await wait(900);setJ('sca','ok','passed');log(`${ts()}  ✔ SCA re-run passed`);continue}
+   if(j[0]==='gate'){setJ('gate','hold','awaiting approval');log(`${ts()}  ⏸ Waiting for release manager (environment: production)`);await wait(1500);setJ('gate','ok','approved');log(`${ts()}  👤 Release manager approved`);continue}
+   setJ(j[0],'ok','passed');log(`${ts()}  ✔ ${j[1]} passed`);
+  }
+ }
+ $('pstat').textContent=vuln?'Completed after an agent fix and human approval':'Completed: all gates passed';log(`${ts()}  Release live as canary; monitoring`);
+ running=false;$('prun').disabled=false;
+};
+$('yamlout').textContent=$('pipeline-yaml').textContent.trim();
+
+/* ---------- design considerations ---------- */
+const DS=[
+ ["Risk tiers","Define exploration, routine and critical tiers with security and control owners. Tier decides which gates run and who must approve."],
+ ["Agent identity","Each agent gets its own identity, short-lived scoped tokens and no standing production credentials. Builder and reviewer are different identities."],
+ ["Sandbox and egress","Agents run in isolated VMs or containers with an egress allowlist, so a prompt-injected agent can't exfiltrate data."],
+ ["Hooks for must-haves, skills for guidance","Skills are advisory; anything that must always hold (no secrets, no deploy, no force-push) is a deterministic hook or pipeline rule."],
+ ["Context hygiene","CLAUDE.md, skills and plugins are code: reviewed, owned and versioned. Untrusted content (issues, web pages, dependencies) is treated as data, never instructions."],
+ ["Tool and MCP governance","Approved MCP servers and plugin marketplaces only; each tool scoped per agent; changes go through review."],
+ ["Separation of duties","The agent that wrote code can't approve it; agents can't trigger other agents to deploy; humans own merge to main and production."],
+ ["Model and data residency","Choose where code and prompts are processed (SaaS region, private endpoint, self-hosted) by data classification and local regulation."],
+ ["Evidence and audit","Log every agent action, hook decision and approval to the SIEM. Keep intent, spec, plan, scans and approvals with the release."],
+ ["Evals as a release gate","Build an eval set from past incidents and reverts; run it whenever prompts, skills, tools or models change."],
+ ["Cost and capacity","Budget for tokens, AI scans and reviewer time. Track cost per verified change, not just usage."],
+ ["Rollback and kill switch","Canary deploys with automatic rollback, and a single control to pause agent autonomy across repos."]
+];
+$('dsg').innerHTML=DS.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* ---------- STRIDE ---------- */
+const ST={
+ "Agent runtime":[["Spoofing","An attacker's process impersonates the builder agent to push code","Workload identity per agent, signed commits, OIDC to CI"],["Tampering","Agent edits files outside its task (CI config, CODEOWNERS)","Hooks block protected paths; CODEOWNERS on workflow files"],["Repudiation","No record of what the agent did or why","Session logs and tool calls to the SIEM; immutable audit"],["Information disclosure","Agent reads secrets or production data in its workspace","Sandbox without secrets; scoped tokens; DLP on egress"],["Denial of service","Runaway loops burn budget and CI capacity","Token and time budgets; concurrency limits"],["Elevation of privilege","Agent escapes the sandbox or runs privileged commands","No root; deny-list commands; isolated VM per session"]],
+ "Context and prompts":[["Spoofing","Text in an issue or web page pretends to be the user's instruction","Treat fetched content as data; provenance tags on context"],["Tampering","A poisoned CLAUDE.md, skill or dependency README steers the agent","Context files code-owned and reviewed; pinned plugins"],["Repudiation","Can't tell which context led to a bad change","Record context sources in the session log and PR"],["Information disclosure","Prompt injection makes the agent leak code or secrets","Egress allowlist; secret scanning on outputs"],["Denial of service","Huge or adversarial inputs exhaust context","Input size limits; summarise untrusted content"],["Elevation of privilege","Injected text tells the agent to approve or deploy","Approvals and deploys only through hooks and human gates"]],
+ "MCP tools and plugins":[["Spoofing","A look-alike MCP server or plugin","Approved registry and marketplace only; signed packages"],["Tampering","A tool returns manipulated results","Validate tool outputs; least-privilege tool scopes"],["Repudiation","Tool calls not traceable","Log every tool call with identity and arguments"],["Information disclosure","Over-broad tool reads data the task doesn't need","Per-agent tool allowlists; read-only by default"],["Denial of service","A failing tool stalls the pipeline","Timeouts and fallbacks"],["Elevation of privilege","A tool with write access is reachable by a read-only agent","Separate tools per role; no shared admin tokens"]],
+ "CI/CD pipeline":[["Spoofing","A fork PR runs with repository secrets","No secrets on untrusted PRs; OIDC with tight subject claims"],["Tampering","Workflow file changed to skip gates","Required checks; CODEOWNERS on .github/; pin actions to SHAs"],["Repudiation","Who approved the release is unclear","Environment protection with named reviewers"],["Information disclosure","Secrets printed in logs","Masking; short-lived credentials; secret scanning on logs"],["Denial of service","Flooded runners block urgent fixes","Concurrency groups; priority lanes for hotfixes"],["Elevation of privilege","A compromised action gains write tokens","Default read-only permissions; per-job permissions"]],
+ "Supply chain":[["Spoofing","Typosquatted or hallucinated package names suggested by an agent","Allowlisted registries; package existence and reputation checks"],["Tampering","Malicious update to a dependency or action","Lockfiles, SCA on every PR, pinned SHAs, provenance checks"],["Repudiation","Can't prove what shipped","SBOM, signatures and SLSA provenance per build"],["Information disclosure","Build leaks internal code to external services","Private registries; egress control on build runners"],["Denial of service","Dependency yanked or registry down","Mirrors and caches"],["Elevation of privilege","Post-install scripts run with build credentials","Disable install scripts where possible; isolated build"]],
+ "Agent-to-agent hand-offs":[["Spoofing","One agent impersonates another to request actions","Mutual identity between agents; signed hand-off messages"],["Tampering","Findings altered between reviewer and fixer","Store findings in the PR or tracker, not only in chat"],["Repudiation","Chain of agent decisions can't be reconstructed","Correlation IDs across sessions"],["Information disclosure","Agent shares more context than the next one needs","Pass minimal task context"],["Denial of service","Agents loop on each other's output","Hop limits and human checkpoint after N rounds"],["Elevation of privilege","An agent persuades another to push a fix to production","No agent may trigger deploys; human gate (a real incident Anthropic describes)"]]
+};
+const sk=Object.keys(ST);
+$('stc').innerHTML=sk.map((k,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+const drawS=k=>{$('str').innerHTML=ST[k].map(r=>`<tr><td><span class="sl">${esc(r[0][0])}</span> ${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');$('stc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))};
+$('stc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawS(b.dataset.k)});drawS(sk[0]);
+
+/* ---------- defence in depth ---------- */
+const LY=[["Governance","Risk tiers, owners, policies as code, metrics, shadow mode"],["Identity","Per-agent identities, PIM for humans, short-lived tokens"],["Developer environment","Remote sandboxed VMs, egress allowlist, managed settings"],["Agent harness","Hooks, permission rules, approved plugins and MCP servers"],["Repository","Branch protection, CODEOWNERS, signed commits, secret push protection"],["Pipeline","SAST, SCA, IaC, AI review, evals, pinned actions, least-privilege jobs"],["Supply chain","SBOM, signing, provenance, private registries"],["Runtime","DAST, WAF, canary and rollback, runtime protection"],["Detect and respond","Agent actions in the SIEM, insider-risk monitoring, bug bounty, incident agents without deploy rights"]];
+$('layers').innerHTML=LY.map(([h,p],i)=>`<div style="--w:${100-i*5}%"><b>${esc(h)}</b><span>${esc(p)}</span></div>`).join('');
+
+/* ---------- hunters ---------- */
+const HN=[
+ ["Anthropic","Claude Security (formerly Claude Code Security); Claude Mythos Preview via Project Glasswing","Reasons across a codebase like a security researcher, validates findings and proposes patches; continuous scanning and fix tracking","Claude Security for Enterprise customers; Mythos Preview limited to Glasswing partners and critical-software maintainers","Claude.ai and Claude Code on the web; /security-review and an open-source GitHub Action in PRs"],
+ ["OpenAI","Daybreak: Codex Security, Defense Factory, Daybreak Red with GPT-Cyber models","Find, validate and fix vulnerabilities; Red tier for authorised exploit validation and pentesting","Governed programme with verified access tiers","Codex plugin and Codex Security Cloud for continuous scanning; partner integrations"],
+ ["Microsoft","Codename MDASH agentic code scanner","Multi-model pipeline that discovers, validates and proves exploitable vulnerabilities; optional defender fix","Expanded preview; findings in Microsoft Defender and GitHub Code Security","Defender CLI locally or in CI; GitHub and Azure DevOps connectors"],
+ ["Google","Gemini Titanium (Google DeepMind), with CodeMender","Vulnerability discovery, exploit testing, patching, reverse engineering and AI red teaming","Announced 16 Dec 2026; access limited to vetted organisations","Through CodeMender and partners such as Wiz's Red Agent"]
+];
+$('hnt').innerHTML=HN.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* ---------- POV ---------- */
+const PV=[["Different jobs","Deterministic SAST is cheap, fast, repeatable and explainable: the same input gives the same answer, which auditors and regulators need. AI hunters find what rules can't: logic flaws, broken authorisation and multi-file chains."],["Cost and speed per PR","Running a frontier model on every commit is slow and expensive. Use SAST and SCA on every PR, AI review on the diff, and deep AI scans nightly or on critical-tier changes."],["Non-determinism","AI results vary between runs and model versions. Keep a deterministic baseline so a missed finding on one run doesn't become a missed control."],["Access is restricted","The strongest models (Mythos, Titanium, GPT-Cyber Red tiers) are gated. Most organisations will get them through vendor products or partners, not direct access."],["Fixes still need gates","An AI-written patch is still a code change. It goes through the same tests, scans and human approval as any other change."],["The SAST market will change","Expect SAST vendors to embed frontier models and AI vendors to add deterministic engines. Buy for the combined capability and evidence, not the label."]];
+$('pov').innerHTML=PV.map(([h,p])=>`<div class="card dec"><p class="q">${esc(h)}</p><p class="a">${esc(p)}</p></div>`).join('');
+const DP=[["SaaS from a frontier lab","Fastest access to the strongest models; low operating effort","Code leaves your boundary; data-residency and IP review; access tiers"],["SaaS from a security vendor","One console with SAST, SCA and AI; compliance evidence","Which model is inside, and where it runs"],["Cloud-hosted in your tenant","Private endpoints and regional processing (for example via Bedrock, Vertex AI or Foundry)","You run the harness, evals and cost controls"],["Self-hosted or on-premises","Air-gapped, sovereign or classified code","Smaller models, lower accuracy; you own patching and capacity"],["Hybrid via a broker","Route by risk tier and data classification","Broker becomes critical infrastructure; needs its own threat model"]];
+$('dep').innerHTML=DP.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$('broker').innerHTML=`<div class="bk"><b>Change arrives</b><span>PR, schedule or advisory</span></div><i>→</i><div class="bk hl"><b>Security agent broker</b><span>Reads risk tier and data class; picks tools; enforces residency</span></div><i>→</i><div class="bk"><b>Deterministic</b><span>SAST · SCA · IaC · secrets</span><b style="margin-top:8px">AI hunters</b><span>Claude Security · Codex Security · MDASH · Titanium</span></div><i>→</i><div class="bk"><b>De-duplicate and prove</b><span>One validated finding, with proof and fix</span></div><i>→</i><div class="bk"><b>PR and SOC</b><span>Inline on the PR; high severity to the SIEM</span></div>`;
+
+/* ---------- future ---------- */
+const FU=[["2027","Every PR gets an AI security reviewer by default","SAST, SCA and agentic review merge into one 'code security' gate. Restricted cyber models reach mainstream through vendor products."],["2027–28","Patch before you know","Continuous AI scanning finds and fixes flaws within days of introduction, before disclosure. Patch windows shrink from months to days."],["2028","Proof-carrying pull requests","PRs arrive with evidence: tests, exploit attempts that failed, provenance and a risk score. Reviewers approve evidence, not diffs."],["2028–29","Fewer dependencies","Teams use agents to replace small third-party libraries with owned, scanned code, shrinking the supply chain."],["2029+","Regulators expect AI-grade scanning","Frameworks and regulators start to expect AI-assisted discovery for critical software, with evidence of human oversight."],["2030","Security engineers write policy, agents write code","The AppSec role shifts to designing guardrails, evals and approval policies, and verifying what agents produce."]];
+$('fut').innerHTML=FU.map(([y,h,p])=>`<div><span class="y">${esc(y)}</span><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join('');
+const ID=[["Agent bill of materials","Alongside the SBOM, record which agents, models, skills and tools produced each release."],["AI-vs-AI in staging","A red agent attacks every release candidate in staging while a blue agent watches detections, before humans approve."],["Risk-tiered auto-approval","Routine-tier PRs with full evidence auto-merge; humans sample a percentage and own critical tier."],["Findings to intent","Every confirmed vulnerability becomes an eval case and a CLAUDE.md rule, so the same bug class doesn't return."],["Cross-vendor consensus","For critical code, run two AI hunters from different labs and treat agreement as higher confidence."],["Security scorecard per agent","Track each agent's introduced-vulnerability rate and revert rate, and adjust its autonomy accordingly."]];
+$('ideas').innerHTML=ID.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+}
+</script>
+</body></html>
