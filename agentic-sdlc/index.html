@@ -183,12 +183,13 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
 .tl .y{font:600 13px/1 "Geist Mono",monospace;color:var(--acc)}.tl b{display:block;margin:8px 0 6px;font-size:17px}.tl p{font-size:15px;color:var(--mute)}
 </style></head><body>
 
-<nav><div class="in"><a href="../" style="color:var(--ink)">← Hub</a><b>Agentic<span>·</span>SDLC</b><a href="#article">What Claude says</a><a href="#goal">The goal</a><a href="#flow">Lifecycle</a><a href="#triggers">Triggers</a><a href="#testing">Testing</a><a href="#pipeline">Pipeline</a><a href="#design">Design</a><a href="#stride">STRIDE</a><a href="#did">Defence in depth</a><a href="#hunters">AI bug hunters</a><a href="#sast">Still need SAST?</a><a href="#future">Future</a><a href="#sources">Sources</a></div></nav>
+<nav><div class="in"><a href="../" style="color:var(--ink)">← Hub</a><b>Agentic<span>·</span>SDLC</b><a href="#article">Anthropic's guidance</a><a href="#mine">My experience</a><a href="#goal">The goal</a><a href="#flow">Lifecycle</a><a href="#triggers">Triggers</a><a href="#testing">Testing</a><a href="#pipeline">Pipeline</a><a href="#design">Design</a><a href="#stride">STRIDE</a><a href="#did">Defence in depth</a><a href="#hunters">AI bug hunters</a><a href="#sast">Still need SAST?</a><a href="#future">Future</a><a href="#sources">Sources</a></div></nav>
 
 <section class="band hero"><div class="in">
  <span class="kick">Agentic software development lifecycle</span>
  <h1>From SDLC to an agent-run lifecycle, secured end to end</h1>
  <p class="lede">Agents now write, test, review and even fix code. This page explains what Anthropic's AI-native SDLC guidance says, then lays out a complete agentic lifecycle: how work is triggered, what happens in each phase, where SAST, SCA, DAST and AI review fit, a sample pipeline you can watch run, a STRIDE threat model, defence in depth, and what frontier bug-hunting models from Anthropic, OpenAI, Microsoft and Google mean for the way organisations build software.</p>
+ <p class="mute small" style="margin-top:12px;max-width:80ch"><b>Builds on Anthropic's published AI-native SDLC guidance</b> (summarised in the next section and linked under Sources). The lifecycle, triggers, testing matrix, pipeline, threat model, defence-in-depth layers and opinions below are mine.</p>
  <div class="chips"><span>intent.md → spec.md → plan.md</span><span>Agentic review</span><span>SAST · SCA · DAST</span><span>STRIDE</span><span>Claude Security</span><span>OpenAI Daybreak</span><span>Microsoft MDASH</span><span>Gemini Titanium</span></div>
  <div class="who">
   <div class="badge"><b>Arun Vivek Ponniah</b><br><span class="mute small">Cloud and AI Security Architect · CCSP · SC-100 · ISO/IEC 42001 Lead Implementer · TOGAF</span></div>
@@ -196,7 +197,7 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
   <a class="btn o" href="#pipeline">Run the sample pipeline</a>
  </div>
  <div class="news">
-  <div><b>17 Dec 2026 · Claude</b>"The path to an AI-native SDLC": find the stage where work waits longest, fix it with one team, then move to the next bottleneck.</div>
+  <div><b>17 Dec 2026 · Anthropic</b>"The path to an AI-native SDLC": find the stage where work waits longest, fix it with one team, then move to the next bottleneck.</div>
   <div><b>16 Dec 2026 · Google</b>Gemini Titanium: a cyber-defence model that finds, validates and patches vulnerabilities. Access limited to vetted organisations.</div>
   <div><b>Preview · Microsoft</b>Codename MDASH: multi-model agentic code scanning in Microsoft Defender, through the Defender CLI and connected repositories.</div>
   <div class="w"><b>The question customers ask</b>"If an AI can find and fix vulnerabilities, why do I still need a SAST tool?" Short answer below: you still need layers, but their jobs change.</div>
@@ -204,27 +205,37 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
 </div></section>
 
 <section class="band alt" id="article"><div class="in">
- <span class="kick">What Claude's articles say</span>
+ <span class="kick">What Anthropic's guidance says (summary)</span>
  <h2>The lifecycle has to change, not just the coding step</h2>
- <p class="sub">Anthropic's AI-native SDLC playbook, its December "where and how to start" companion, and its write-up on how Anthropic secures its own AI-native SDLC make the same point: agents sped up writing code, so the bottleneck moved to review, testing, release evidence and governance. The rest of the lifecycle has to be rebuilt to match.</p>
+ <p class="sub">My reading of Anthropic's playbook, its December follow-up and its post on securing its own pipeline, in short: coding agents removed the typing bottleneck, so the slow parts are now review, testing, release evidence and governance. Those stages need redesigning too. Read the originals under <a href="#sources">Sources</a>.</p>
  <div class="tbl" role="region" aria-label="Traditional versus AI-native SDLC" tabindex="0"><table><thead><tr><th>Stage</th><th>Traditional SDLC</th><th>AI-native SDLC (per Anthropic)</th><th>Key artefact</th></tr></thead><tbody id="cmp"></tbody></table></div>
  <div class="grid">
-  <div class="card dec"><p class="q">Start with the bottleneck</p><p class="a">Map idea-to-production over one to three months, find the stage where work waits longest, and fix it with one team before moving on. Expect a new bottleneck after each fix; test and CI is often next.</p></div>
-  <div class="card dec"><p class="q">Crawl, walk, run</p><p class="a">Crawl: people prompt. Walk: people approve. Run: people set limits and policies. Each stage moves at its own pace.</p></div>
-  <div class="card dec"><p class="q">Risk tiers before fewer approvals</p><p class="a">Sort changes into exploration, routine and critical. Strengthen safeguards and AI review first, then lighten human review for low-risk work, backed by data.</p></div>
-  <div class="card dec"><p class="q">Shadow mode, then automate</p><p class="a">Grade a new agent on an eval set of past incidents and reverts, let it assess live changes without acting, and compare with team decisions before giving it authority.</p></div>
-  <div class="card dec"><p class="q">Humans at the highest-leverage points</p><p class="a">The agent that wrote the code can't approve it; code owners still approve merges; hooks block production deploys until a release manager approves.</p></div>
-  <div class="card dec"><p class="q">Measure one speed and one quality metric</p><p class="a">For example, median ticket-to-deploy days and regression rate (reverted PRs ÷ merged PRs). Faster with flat reverts means scale; faster with more reverts means add tests.</p></div>
+  <div class="card dec"><p class="q">Fix one bottleneck at a time</p><p class="a">Find where work queues longest between idea and production, improve that with a single team, then look again.</p></div>
+  <div class="card dec"><p class="q">Hand over autonomy gradually</p><p class="a">People move from prompting agents, to approving their output, to setting the policies they run under.</p></div>
+  <div class="card dec"><p class="q">Prove an agent before trusting it</p><p class="a">Tier changes by risk, test new agents against past incidents, and let them observe before they act.</p></div>
+  <div class="card dec"><p class="q">Keep people where it matters most</p><p class="a">The authoring agent never approves its own change, and track a speed metric alongside a quality metric.</p></div>
  </div>
 </div></section>
 
-<section class="band" id="goal"><div class="in">
+<section class="band" id="mine"><div class="in">
+ <span class="kick">Where my view comes from</span>
+ <h2>What I have delivered, not just read about</h2>
+ <p class="sub">The design on this page draws on my recent work securing enterprise and agentic AI platforms for government and financial-services customers.</p>
+ <div class="grid">
+  <div class="card dec"><p class="q">Security in the pipeline</p><p class="a">Implemented end-to-end CI/CD security as part of the SDLC: SAST, SCA and DAST, with OWASP Top 10 as the baseline.</p></div>
+  <div class="card dec"><p class="q">Threat modelling, faster</p><p class="a">Ran STRIDE threat modelling with product teams, and built a threat-modelling agent so internal teams could produce first drafts in less time.</p></div>
+  <div class="card dec"><p class="q">Rules for AI coding assistants</p><p class="a">Defined the process for how engineering teams use AI coding assistants safely.</p></div>
+  <div class="card dec"><p class="q">Testing before go-live</p><p class="a">Managed third-party LLM adversarial testing and application security testing on agentic AI platform applications, and tracked VAPT findings through to remediation.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="goal"><div class="in">
  <span class="kick">The goal</span>
  <h2>What an agentic SDLC is trying to achieve</h2>
  <div class="goals" id="goals"></div>
 </div></section>
 
-<section class="band alt" id="flow"><div class="in">
+<section class="band" id="flow"><div class="in">
  <span class="kick">End-to-end lifecycle</span>
  <h2>Watch a change move from intent to production and back</h2>
  <p class="sub">Each phase shows what triggers it, what the agents do, where a person decides, the security checks, and what it leaves behind. Use Play to animate the flow, or select a phase.</p>
@@ -235,14 +246,14 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
  <div class="pdet" id="phase" aria-live="polite"></div>
 </div></section>
 
-<section class="band" id="triggers"><div class="in">
+<section class="band alt" id="triggers"><div class="in">
  <span class="kick">How work is triggered</span>
  <h2>Events, not just people, start agent work</h2>
  <p class="sub">In an agentic SDLC most runs start from an event. Each trigger has a scope, an agent identity with only the access it needs, and a named human owner for the result.</p>
  <div class="tbl" role="region" aria-label="Triggers" tabindex="0"><table><thead><tr><th>Trigger</th><th>Starts</th><th>Agent scope</th><th>Human owner</th></tr></thead><tbody id="trg"></tbody></table></div>
 </div></section>
 
-<section class="band alt" id="testing"><div class="in">
+<section class="band" id="testing"><div class="in">
  <span class="kick">Testing and security scanning</span>
  <h2>Every check, where it runs, and whether it blocks</h2>
  <p class="sub">Deterministic tools give repeatable, explainable evidence. AI reviewers find the logic and multi-file flaws rules miss. Use both. Select a layer to filter.</p>
@@ -250,7 +261,7 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
  <div class="tbl" role="region" aria-label="Security testing matrix" tabindex="0"><table><thead><tr><th>Check</th><th>What it finds</th><th>When</th><th>Mode</th><th>Example tools</th></tr></thead><tbody id="tst"></tbody></table></div>
 </div></section>
 
-<section class="band" id="pipeline"><div class="in">
+<section class="band alt" id="pipeline"><div class="in">
  <span class="kick">Sample pipeline</span>
  <h2>A dummy pipeline, end to end</h2>
  <p class="sub">An illustrative GitHub Actions pipeline for an agentic SDLC. Press Run to watch it execute. Switch on "vulnerable dependency" to see the pipeline block, an agent open a fix PR, and the run go green after human approval. The YAML below is a teaching example; adapt and pin actions to commit SHAs before real use.</p>
@@ -260,13 +271,13 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
  <details class="yaml"><summary>Show the sample pipeline YAML</summary><pre><code id="yamlout"></code></pre></details>
 </div></section>
 
-<section class="band alt" id="design"><div class="in">
+<section class="band" id="design"><div class="in">
  <span class="kick">Design phase</span>
  <h2>What to decide before agents touch your code</h2>
  <div class="grid" id="dsg"></div>
 </div></section>
 
-<section class="band" id="stride"><div class="in">
+<section class="band alt" id="stride"><div class="in">
  <span class="kick">Threat model</span>
  <h2>STRIDE for the agentic SDLC</h2>
  <p class="sub">An agentic SDLC adds new components: the agent runtime, its context, its tools, and agent-to-agent hand-offs. Select a component to see its threats under each STRIDE category and the mitigations.</p>
@@ -275,20 +286,20 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
  <p class="note">Method: draw the data-flow diagram with the agent runtime, context sources, MCP tools, CI runner, artefact registry and deploy path as separate trust zones; mark every place untrusted text can reach a model; then walk STRIDE per element. Re-run the model whenever an agent gains a new tool or permission.</p>
 </div></section>
 
-<section class="band alt" id="did"><div class="in">
+<section class="band" id="did"><div class="in">
  <span class="kick">Defence in depth</span>
  <h2>Nine layers, so no single failure ships a vulnerability</h2>
  <div class="layers" id="layers"></div>
 </div></section>
 
-<section class="band" id="hunters"><div class="in">
+<section class="band alt" id="hunters"><div class="in">
  <span class="kick">The AI vulnerability hunters</span>
  <h2>Claude Security, Daybreak, MDASH and Titanium</h2>
  <p class="sub">Four frontier labs now offer AI that finds, validates and proposes fixes for vulnerabilities. Access, deployment model and maturity differ a lot, and that shapes how organisations can use them.</p>
  <div class="tbl" role="region" aria-label="AI vulnerability hunting tools" tabindex="0"><table><thead><tr><th>Vendor</th><th>Offering</th><th>What it does</th><th>Access and status</th><th>How it plugs in</th></tr></thead><tbody id="hnt"></tbody></table></div>
 </div></section>
 
-<section class="band alt" id="sast"><div class="in">
+<section class="band" id="sast"><div class="in">
  <span class="kick">My point of view</span>
  <h2>"If AI finds the bugs, do I still need SAST?"</h2>
  <p class="sub">Yes, but its job changes. Here is how I would explain it to a customer, and how I would choose where these tools run.</p>
@@ -300,16 +311,16 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
  <div class="broker" id="broker"></div>
 </div></section>
 
-<section class="band" id="future"><div class="in">
+<section class="band alt" id="future"><div class="in">
  <span class="kick">The long view</span>
- <h2>How Mythos, Daybreak, MDASH and Titanium will change the lifecycle</h2>
- <p class="sub">My outlook, not vendor roadmaps. These are the shifts I expect as frontier cyber models move from restricted access into everyday engineering.</p>
+ <h2>How Claude Mythos, Daybreak, MDASH and Titanium will change the lifecycle</h2>
+ <p class="sub">Claude Mythos Preview is Anthropic's restricted frontier model, offered to selected organisations through Project Glasswing (see the table above). My outlook, not vendor roadmaps. These are the shifts I expect as frontier cyber models move from restricted access into everyday engineering.</p>
  <div class="tl" id="fut"></div>
  <h3 style="margin-top:34px">Ideas worth building now</h3>
  <div class="grid" id="ideas"></div>
 </div></section>
 
-<section class="band alt" id="sources"><div class="in">
+<section class="band" id="sources"><div class="in">
  <span class="kick">Sources</span>
  <h2>Last checked 20 Dec 2026</h2>
  <ul class="src">
