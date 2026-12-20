@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft Perception Deployment Blueprint · Arun Vivek Ponniah</title>
+<meta name="description" content="A deployment and operations blueprint for Microsoft Perception, based on Microsoft's Perception operations guide: prerequisites, assumptions, risks, limitations, phased rollout, test cases, measures, use cases and Ignite 2026 resources.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Microsoft Perception Deployment Blueprint">
+<meta property="og:description" content="Prerequisites, risks, limitations, a phased rollout, an 18-case test plan and use cases for Microsoft Perception, built on Microsoft's operations guide. Last checked 20 Dec 2026.">
+<meta property="og:url" content="https://arun-cloudsec.github.io/perception/">
+<meta property="og:image" content="https://arun-cloudsec.github.io/perception/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arun-cloudsec.github.io/perception/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#121416);--card:light-dark(#fff,#1b1e21);--ink:light-dark(#0d0e10,#eceef1);--mute:light-dark(#53575e,#a1a6ad);--line:light-dark(#c8ccd2,#33373c);--acc:#5b3fd6;--acc2:#0f6cbd;--accs:light-dark(#efebff,#1f1838);--ok:#1a7f37;--warn:#b35900;--bad:#c42b1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4vw,62px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.band.alt{background:var(--card);border-block:1px solid var(--line)}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px}
+p{margin:0}a{color:inherit}.mute{color:var(--mute)}.small{font-size:13px}.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.kick{font:600 12px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:12px;display:block}
+.sub{max-width:72ch;margin-top:12px;font-size:17px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{scrollbar-width:none;display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+nav .in>*{flex:none}nav b{font-weight:700}nav b span{color:var(--acc)}nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+/* hero */
+.hero h1{font-size:clamp(36px,5.2vw,58px);max-width:18ch}
+.hero .lede{font-size:18px;max-width:64ch;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;font-size:14px}
+.who{display:flex;gap:16px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.who .badge{border-left:4px solid var(--acc);padding:4px 0 4px 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:600;min-height:44px}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:34px;background:var(--line);border:2px solid var(--ink)}
+.news div{background:var(--card);padding:16px 18px}.news b{display:block;font-size:13px;font-family:"Geist Mono",monospace;color:var(--acc);margin-bottom:6px}
+.news div.w b{color:var(--warn)}
+/* architecture */
+.arch{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.1fr) 40px minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch}
+.col{display:flex;flex-direction:column;gap:8px}
+.col>h4{margin:0 0 4px;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.node{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.3;transition:border-color .2s,background .2s,opacity .2s}
+.node small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+button.node{font:inherit;text-align:left;color:inherit;cursor:pointer;min-height:44px}
+button.node[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.node.lit{border-color:var(--acc);background:var(--accs)}
+.arch.f .node:not(.lit):not([aria-pressed=true]){opacity:.45}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:22px}
+.plane{grid-column:1/-1;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.plane .node{border-style:dashed}
+@media(max-width:980px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:34px}}
+.pdet{margin-top:18px;background:var(--card);border:2px solid var(--ink);padding:20px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.pdet h3{grid-column:1/-1}.pdet b{display:block;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.pdet p{font-size:15px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.band.alt .card{background:var(--bg)}
+.card h3{margin-bottom:8px}.card p{font-size:15px}.card ul{margin:10px 0 0;padding-left:18px;font-size:15px}.card li{margin:4px 0}
+.card .tag{display:inline-block;font:600 11px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.dec{border-left:4px solid var(--acc)}
+.dec .q{font-weight:600}.dec .a{margin-top:8px}.dec .w{margin-top:8px;color:var(--mute);font-size:14px}
+/* checklist */
+.ck{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.ck fieldset{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 18px 10px;margin:0}
+.band.alt .ck fieldset{background:var(--bg)}
+.ck legend{font-weight:600;padding:0 6px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;cursor:pointer;min-height:44px}
+.ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.ck small{display:block;color:var(--mute);font-size:13px}
+.meter{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter .t{flex:1 1 260px;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+/* classify */
+.cls{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2px;background:var(--line);border:2px solid var(--ink)}
+.cls div{background:var(--card);padding:18px}.cls b{display:block;font-size:17px;margin-bottom:6px}.cls span{font-size:14px}.cls em{display:block;font-style:normal;font-size:12px;color:var(--acc);font-family:"Geist Mono",monospace;margin-top:8px}
+.labels{margin-top:22px;display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.labels div{flex:1 1 170px;padding:14px 16px;background:var(--card);border-right:1px solid var(--line)}
+.labels div:last-child{border-right:0}.labels b{display:block}.labels span{font-size:13px;color:var(--mute)}
+.labels div:nth-child(1){box-shadow:inset 0 5px 0 #6b7280}.labels div:nth-child(2){box-shadow:inset 0 5px 0 #2563eb}.labels div:nth-child(3){box-shadow:inset 0 5px 0 #d97706}.labels div:nth-child(4){box-shadow:inset 0 5px 0 #dc2626}.labels div:nth-child(5){box-shadow:inset 0 5px 0 #7c2d12}
+/* enforcement tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.tabs button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 16px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.enf{margin-top:16px;background:var(--card);border:2px solid var(--ink);padding:22px}
+.enf h3{font-size:24px}.enf .one{margin-top:6px;color:var(--mute);max-width:80ch}
+.enf .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:18px}
+.enf .g b{display:block;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.enf ul{margin:0;padding-left:18px;font-size:15px}.enf li{margin:4px 0}
+.enf .lim b{color:var(--warn)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-size:14px}
+.flow span{background:var(--accs);border:1px solid var(--line);padding:6px 10px;border-radius:6px}.flow i{font-style:normal;color:var(--mute)}
+.st{display:inline-block;font:600 11px/1 "Geist Mono",monospace;padding:4px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;border:1px solid currentColor}
+.st.ga{color:var(--ok)}.st.pv{color:var(--warn)}.st.rt{color:var(--bad)}
+/* roadmap */
+.road{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border:2px solid var(--ink)}
+.road div{padding:18px;background:var(--card);border-right:1px solid var(--line);position:relative}
+.road div:last-child{border-right:0}
+.road .n{font:600 13px/1 "Geist Mono",monospace;color:var(--acc)}.road h3{margin:8px 0 4px;font-size:18px}.road .d{font-size:13px;color:var(--mute)}
+.road ul{margin:10px 0 0;padding-left:16px;font-size:14px}.road li{margin:3px 0}
+.road .out{margin-top:10px;font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
+.kpi{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}.band.alt .kpi div{background:var(--bg)}
+.kpi b{display:block;font-size:15px}.kpi span{font-size:13px;color:var(--mute)}
+/* use cases */
+.uc .sc{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;margin-top:10px;font-size:14px}
+.uc .sc b{font:600 11px/1.6 "Geist Mono",monospace;text-transform:uppercase;color:var(--acc)}
+/* perception */
+.pflow{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:s}
+.pflow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:relative}
+.band.alt .pflow div{background:var(--bg)}
+.pflow div::before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:14px;background:var(--acc2);color:#fff;font:600 12px/20px "Geist Mono",monospace;width:20px;text-align:center;border-radius:10px}
+.pflow b{display:block;margin-bottom:4px}.pflow span{font-size:14px}
+.lim li{margin:6px 0}
+.src li{margin:5px 0;font-size:15px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.note{margin-top:14px;font-size:13px;color:var(--mute);max-width:90ch}
+
+.agents{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.ag{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--tc);border-radius:10px;padding:14px 16px;transition:opacity .2s,box-shadow .2s}
+.band.alt .ag{background:var(--bg)}
+.ag .tm{font:600 11px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--tc)}
+.ag .tm em{font-style:normal;color:var(--warn)}
+.ag b{display:block;margin:6px 0 4px;font-size:16px}.ag p{font-size:14px;color:var(--mute)}
+.agents.f .ag:not(.on){opacity:.4}.ag.on{box-shadow:0 0 0 2px var(--tc)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flows{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--ink)}
+.flows div{background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.band.alt .flows div{background:var(--bg)}
+.flows b{font-size:17px}.flows em{display:block;font-style:normal;font:600 11px/1.4 "Geist Mono",monospace;text-transform:uppercase;color:var(--acc)}
+.tbl{margin-top:20px;overflow-x:auto;border:2px solid var(--ink);background:var(--card)}
+.band.alt .tbl{background:var(--bg)}
+.tbl table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.tbl th{text-align:left;font:600 12px/1.2 "Geist Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:12px 14px;border-bottom:2px solid var(--line);position:sticky;top:0;background:inherit}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.mono{white-space:nowrap}
+.rt{display:inline-block;font:600 11px/1 "Geist Mono",monospace;padding:5px 8px;border-radius:4px;border:1px solid currentColor}
+.rt.high{color:var(--bad)}.rt.medium{color:var(--warn)}.rt.low{color:var(--ok)}
+.res{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.res .card ul{padding-left:18px}.res .card li{margin:7px 0}
+</style></head><body>
+
+<nav><div class="in"><a href="../" style="color:var(--ink)">← Hub</a><b>Perception<span>·</span>Blueprint</b><a href="#how">How it works</a><a href="#prereq">Prerequisites</a><a href="#assume">Assumptions</a><a href="#risks">Risks</a><a href="#limits">Limitations</a><a href="#deploy">Deployment</a><a href="#tests">Test cases</a><a href="#kpi">Measures</a><a href="#usecases">Use cases</a><a href="#resources">Resources</a></div></nav>
+
+<section class="band hero"><div class="in">
+ <span class="kick">Agentic SOC deployment blueprint</span>
+ <h1>Microsoft Perception, deployed and run with control</h1>
+ <p class="lede">A working blueprint for rolling out Microsoft Perception, the multi-agent security system in the Microsoft Defender portal. It follows Microsoft's Perception operations guide on Microsoft Learn and covers prerequisites, assumptions, risks, limitations, a phased deployment, a test plan, measures, use cases and the official material from Ignite 2026.</p>
+ <div class="chips"><span>Red, blue and green agents</span><span>Playbooks</span><span>Defender unified RBAC</span><span>Entra agent identities</span><span>Sentinel</span><span>Purview</span><span>Operations guide</span></div>
+ <div class="who">
+  <div class="badge"><b>Arun Vivek Ponniah</b><br><span class="mute small">Cloud and AI Security Architect · CCSP · SC-100 · ISO/IEC 42001 Lead Implementer · TOGAF</span></div>
+  <a class="btn" href="https://www.linkedin.com/in/arunvivek1/">Talk to me about Perception →</a>
+  <a class="btn o" href="#deploy">See the rollout plan</a>
+ </div>
+ <div class="news">
+  <div><b>17 Nov 2026 · Ignite</b>Project Perception becomes Microsoft Perception and is generally available in the Defender portal. Individual agents can still carry a preview label.</div>
+  <div><b>8 Dec 2026</b>Microsoft publishes the Perception operations guide: ownership, access, approvals, spend, entry flows, supervision and measures.</div>
+  <div class="w"><b>Mid-Dec 2026</b>Microsoft Learn broadened the licensing prerequisite to at least one Defender P2 workload. Check the current page before you size licences.</div>
+  <div class="w"><b>Watch</b>Playbooks are preset by Microsoft and read-only. Per-run cost at scale is not documented; confirm it with your Microsoft account team.</div>
+ </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="in">
+ <span class="kick">How it works</span>
+ <h2>Agents work in teams through Microsoft playbooks</h2>
+ <p class="sub">Red team agents scout like an attacker, blue team agents triage, investigate and write detections, and green team agents prioritise fixes. A playbook runs only when every agent it needs is set up. Select a playbook to see which agents it uses.</p>
+ <div class="agents" id="agents"></div>
+ <div class="tabs" id="pbtabs" role="tablist" aria-label="Playbooks"></div>
+ <div class="enf" id="pb" aria-live="polite"></div>
+ <h3 style="margin-top:34px">Five ways work enters Perception</h3>
+ <p class="mute" style="margin-top:6px;max-width:80ch">From the operations guide. Each flow has a named owner and a clear definition of done, so agent output always lands with a person who is accountable for it.</p>
+ <div class="flows" id="flows"></div>
+</div></section>
+
+<section class="band" id="prereq"><div class="in">
+ <span class="kick">Prerequisites</span>
+ <h2>Readiness checklist</h2>
+ <p class="sub">Taken from Microsoft Learn's Get started, operations quickstart and planning articles. Tick what is in place; progress is kept only in this browser.</p>
+ <div class="meter"><b id="ckp">0%</b><div class="t"><i id="ckb"></i></div><span class="mute small" id="ckn"></span></div>
+ <div class="ck" id="ck"></div>
+</div></section>
+
+<section class="band alt" id="assume"><div class="in">
+ <span class="kick">Assumptions</span>
+ <h2>What this blueprint assumes</h2>
+ <p class="sub">These are my planning assumptions for a typical enterprise rollout, not Microsoft requirements. Test each one in discovery; if one doesn't hold, the plan changes.</p>
+ <div class="grid" id="asm"></div>
+</div></section>
+
+<section class="band" id="risks"><div class="in">
+ <span class="kick">Risk register</span>
+ <h2>Risks to manage before and during rollout</h2>
+ <p class="sub">Risks Microsoft names in the operations guide and the Responsible AI documentation, with the mitigation and owner I put in place.</p>
+ <div class="tbl" role="region" aria-label="Risk register" tabindex="0"><table><thead><tr><th>Risk</th><th>What can go wrong</th><th>Mitigation</th><th>Owner</th><th>Rating</th></tr></thead><tbody id="rk"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="limits"><div class="in">
+ <span class="kick">Limitations</span>
+ <h2>What Perception does not do today</h2>
+ <div class="grid" id="lim"></div>
+</div></section>
+
+<section class="band" id="deploy"><div class="in">
+ <span class="kick">Approach to deployment</span>
+ <h2>Six phases, alert-led first</h2>
+ <p class="sub">Microsoft's recommended order is alert-led, then threat-led, then exposure-led, then the full Protect against a threat playbook. I add a readiness phase up front and a scale phase at the end. Each phase has exit criteria; don't move on until they are met.</p>
+ <div class="road" id="road"></div>
+ <h3 style="margin-top:34px">Operating rhythm after go-live</h3>
+ <div class="kpi" id="cad"></div>
+</div></section>
+
+<section class="band alt" id="tests"><div class="in">
+ <span class="kick">Test cases</span>
+ <h2>Test plan for go-live</h2>
+ <p class="sub">Microsoft Learn lists checks rather than test cases, so this plan turns those checks into testable cases. Run them in a test scope first; keep known-malicious test cases apart from production data. Filter by area.</p>
+ <div class="tabs" id="tcf" role="group" aria-label="Filter test cases"></div>
+ <div class="tbl" role="region" aria-label="Test cases" tabindex="0"><table><thead><tr><th>ID</th><th>Area</th><th>Test</th><th>Expected result</th><th>Evidence</th></tr></thead><tbody id="tc"></tbody></table></div>
+</div></section>
+
+<section class="band" id="kpi"><div class="in">
+ <span class="kick">Measures</span>
+ <h2>How to prove it works</h2>
+ <p class="sub">The measures Microsoft recommends in the operations guide. Record a baseline before turning agents on, and report coverage alongside the overturn rate.</p>
+ <div class="kpi" id="ms"></div>
+</div></section>
+
+<section class="band alt" id="usecases"><div class="in">
+ <span class="kick">Use cases</span>
+ <h2>Where Perception earns its keep</h2>
+ <div class="grid uc" id="uc"></div>
+</div></section>
+
+<section class="band" id="resources"><div class="in">
+ <span class="kick">Supporting material</span>
+ <h2>Microsoft documentation, Ignite sessions and videos</h2>
+ <div class="res" id="res"></div>
+ <p class="note">Related on this hub: <a href="../artex-perception/">ARTEX and Perception</a> · <a href="../purview/">Microsoft Purview blueprint</a>, the data layer Perception's agents draw on.</p>
+</div></section>
+
+<section class="band alt" id="sources"><div class="in">
+ <span class="kick">Sources</span>
+ <h2>Last checked 20 Dec 2026</h2>
+ <ul class="src">
+  <li><a href="https://learn.microsoft.com/en-us/security/agentic-security/operations/overview">Microsoft Learn: Microsoft Perception operations guide</a> and its articles on <a href="https://learn.microsoft.com/en-us/security/agentic-security/operations/plan-operating-model">planning</a>, the <a href="https://learn.microsoft.com/en-us/security/agentic-security/operations/agentic-operating-model">operating model</a> and <a href="https://learn.microsoft.com/en-us/security/agentic-security/operations/supervise-and-measure">supervision and measures</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-get-started">Microsoft Learn: Get started with Microsoft Perception</a> and <a href="https://learn.microsoft.com/en-us/security/agentic-security/perception-soc-quickstart">Operations quickstart</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-concepts">Microsoft Learn: Key concepts in Perception</a> (agents, playbooks, sessions)</li>
+  <li><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-application-card">Microsoft Learn: Responsible AI documentation for Microsoft Perception</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/security/agentic-security/triage-agent">Microsoft Learn: Triage Agent</a> (supported alert types)</li>
+  <li><a href="https://techcommunity.microsoft.com/blog/perception-blog/whats-new-with-microsoft-perception-at-ignite-2026/4571834">Microsoft Tech Community: What's new with Microsoft Perception at Ignite 2026</a> and <a href="https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424">How to operationalize Microsoft Perception</a> (Dec 2026)</li>
+  <li><a href="https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/">Microsoft Security blog: Security for the agentic era, powered by Microsoft Perception</a> (17 Nov 2026)</li>
+ </ul>
+ <p class="note">An independent deployment blueprint by Arun Vivek Ponniah, not affiliated with or endorsed by Microsoft. The assumptions, risk ratings and test cases are my own planning material built on Microsoft's guidance. Perception changes quickly: confirm licensing, preview status and supported alert types on Microsoft Learn before you plan.</p>
+</div></section>
+
+<footer>Microsoft Perception Deployment Blueprint · Arun Vivek Ponniah · <a href="https://www.linkedin.com/in/arunvivek1/">LinkedIn</a> · <a href="../">More on the hub</a> · last checked 20 Dec 2026</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=a=>`<ul>${a.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+
+/* ---------- agents & playbooks ---------- */
+const AG=[
+ ["recon","Recon Agent","red","Scouts like an attacker: attack paths, choke points, valuable assets, misconfigurations and excess permissions in Azure. Read-only."],
+ ["webpt","Web App Pen Test Agent","red","Tests authorised web apps for authentication, API, injection and business-logic weaknesses, with evidence and proofs of concept.","Preview"],
+ ["triage","Triage Agent","blue","Classifies alerts as true or false positives and explains why. Email and collaboration alerts are GA; identity and cloud alerts are in preview."],
+ ["ti","Threat Intelligence Agent","blue","Turns threat articles into structured intelligence: TTPs, indicators, CVEs and hunting queries."],
+ ["inv","Attack Investigation Agent","blue","Tier-2 investigation of a Defender incident: verdict, timeline, techniques, indicators, affected entities and response steps."],
+ ["det","Detection Authoring Agent","blue","Finds coverage gaps and proposes tenant-aware KQL detections, tested against history. A rule goes live only when an engineer saves it."],
+ ["pp","Posture Prioritization Agent","green","Ranks posture issues by real-world risk, exposure, exploitability and asset criticality, and says what to fix first. Read-only."],
+ ["irr","Identity Risk Reduction Agent","green","Finds gaps in identity protection and recommends Conditional Access changes for administrators to approve."],
+];
+const PB=[
+ ["Triage alert",["triage"],"Validates alerts for false positives. Runs automatically on the alert types selected at setup.","Alert-led"],
+ ["Investigate attack",["inv"],"Autonomous tier-2 investigation of a Defender incident, producing the attack story, verdict, timeline and remediation. Needs an incident ID; one automation rule per playbook.","Alert-led"],
+ ["Extract threat intelligence",["ti"],"Produces TTPs, IOCs, CVEs and KQL hunting queries from a threat article. Waits for approval before continuing.","Threat-led"],
+ ["Detect emerging threats",["ti","det"],"Analyses a threat article and recommends tenant-aware KQL detections.","Threat-led"],
+ ["Protect against a threat",["ti","recon","pp","det"],"From one threat source: attack path analysis, posture findings, prioritised remediation and detection recommendations. Run it once the owning teams are ready to act.","Threat-led"],
+ ["Identify attack paths",["recon"],"Maps how an attacker could reach valuable Azure assets, with choke points and remediation.","Exposure-led"],
+ ["Assess identity risks",["recon"],"Identity exposure and lateral-movement risk in Azure.","Exposure-led"],
+ ["Plan for posture remediation",["pp"],"A prioritised remediation plan across clouds, devices and AI.","Exposure-led"],
+ ["Reduce credential phishing risk",["irr"],"Checks readiness for phishing-resistant authentication and recommends a Conditional Access policy for ready users.","Exposure-led"],
+ ["Close identity attack paths used in your environment",["irr"],"Uses identity risk detections to find Conditional Access gaps for users hit by device-code phishing or AiTM.","Exposure-led"],
+];
+const TEAMC={red:'#d64541',blue:'#2f6fdb',green:'#1f9d55'};
+document.getElementById('agents').innerHTML=AG.map(([id,n,t,d,pv])=>`<div class="ag" data-a="${id}" style="--tc:${TEAMC[t]}"><span class="tm">${t} team${pv?` · <em>${esc(pv)}</em>`:''}</span><b>${esc(n)}</b><p>${esc(d)}</p></div>`).join('');
+const pbt=document.getElementById('pbtabs');
+pbt.innerHTML=PB.map((p,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${esc(p[0])}</button>`).join('');
+const showPB=i=>{const [n,a,d,f]=PB[i];pbt.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ document.querySelectorAll('.ag').forEach(x=>x.classList.toggle('on',a.includes(x.dataset.a)));
+ document.getElementById('agents').classList.add('f');
+ document.getElementById('pb').innerHTML=`<h3>${esc(n)}</h3><p class="one">${esc(d)}</p><div class="flow"><span>Entry flow: ${esc(f)}</span><i>·</i>${a.map(x=>`<span>${esc(AG.find(g=>g[0]===x)[1])}</span>`).join('<i>+</i>')}</div>`;};
+pbt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPB(+b.dataset.i)});
+pbt.addEventListener('keydown',e=>{const bs=[...pbt.querySelectorAll('button')];let i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight')i=(i+1)%bs.length;else if(e.key==='ArrowLeft')i=(i-1+bs.length)%bs.length;else return;bs[i].focus();showPB(i)});
+showPB(0);
+const FL=[
+ ["Alert-led","Triage and Attack Investigation agents","SOC shift lead, until the incident lead accepts","Verdict and scope reviewed; response and recovery verified, or closed as not an incident with evidence"],
+ ["Threat-led","Threat Intelligence Agent or Protect against a threat","Threat intelligence analyst","Applicability decided; each detection or fix done, declined with a reason, or covered by risk acceptance"],
+ ["Exposure-led","Recon and Posture Prioritization agents","Exposure lead","Each accepted fix verified, or risk accepted with an expiry date"],
+ ["Hunt-led","Threat Intelligence starter queries or your hunting process","Hunting lead","Conclusion and limits accepted; follow-up owners have taken their work"],
+ ["Validation-led","Verification questions, then a rerun of the playbook that found the risk","Outcome owner","Checks show the original goal was met; a failed check keeps the item open"]
+];
+document.getElementById('flows').innerHTML=FL.map(([n,s,o,d])=>`<div><b>${esc(n)}</b><span><em>Starts with</em> ${esc(s)}</span><span><em>Owner</em> ${esc(o)}</span><span><em>Done when</em> ${esc(d)}</span></div>`).join('');
+
+/* ---------- prerequisites ---------- */
+const CK=[
+ ["Licensing and billing",[
+  ["l1","At least one Microsoft Defender P2 workload","Defender for Endpoint P2, Office 365 P2 or Identity P2. Microsoft 365 E5, E7, A5, A7 and Defender Suite include these; E3 and Business Premium need the Defender Suite add-on."],
+  ["l2","Pay-as-you-go billing enabled for Perception","Without it, chat, sessions, the API and the MCP server are blocked. Billing permissions aren't needed to turn it on."],
+  ["l3","Workload licences behind each Triage alert type","Check the Triage Agent prerequisites per alert type before planning coverage."],
+  ["l4","Attack Investigation Agent requirements","Microsoft 365 E5, Defender XDR, and onboarding to the Defender data lake and unified security experience."]]],
+ ["Roles and access",[
+  ["r1","Security Administrator available for setup","Setting up agents needs Security Administrator; using agents needs at least Security Reader."],
+  ["r2","Broad admin roles eligible through PIM, not permanent","Security Administrator, Privileged Role Administrator and RBAC Administrator."],
+  ["r3","Run access decided per agent","Anyone with run access can approve, reject or stop; limit it to people authorised to make those decisions."],
+  ["r4","Reviewers hold at least the agent's permissions","Needed to review automatically triggered sessions. Compare on the Permissions page after setup."]]],
+ ["Platform",[
+  ["p1","Defender unified RBAC active on your workloads","At least one is required to finish setup; Microsoft recommends all."],
+  ["p2","No policy blocks Entra agent identities","Check Conditional Access policies that target all agent identities or users, and inactivity clean-up such as the Agent ID default inactivity policy."],
+  ["p3","Agent identity in an Entra group assigned to every needed device group","Agents don't inherit analyst access. Without it, sessions fail or return incomplete results."],
+  ["p4","Sentinel data access decided","Agents reach the primary Sentinel workspace only if 'Allow agents to access Sentinel data' is selected."],
+  ["p5","Access to extra data granted, such as Purview DLP alerts","Setup doesn't grant everything; give each agent identity access to the other resources you use."],
+  ["p6","Data residency reviewed","No region choice: Perception follows your Security Copilot workspace or nearest supported geography. EU-stored data stays in the EU."]]],
+ ["Operations",[
+  ["o1","Named owners agreed","Verdict quality and coverage, budget, pull-back, receiving owners for each result type, risk owner."],
+  ["o2","Baseline measures recorded","Alert and incident coverage, analyst time per alert, overturn rate and time to decision, before agents go on."],
+  ["o3","Where results land","Incident, case or ticket, and how links or summaries reach it."],
+  ["o4","MSSP and tool overlap resolved","Each alert type assigned to one party, so you don't pay twice."]]]
+];
+let ckS={};try{ckS=JSON.parse(localStorage.getItem('pc-ck')||'{}')}catch(e){}
+document.getElementById('ck').innerHTML=CK.map(([g,items])=>`<fieldset><legend>${esc(g)}</legend>${items.map(([id,t,s])=>`<label><input type="checkbox" data-id="${id}"${ckS[id]?' checked':''}><span>${esc(t)}<small>${esc(s)}</small></span></label>`).join('')}</fieldset>`).join('');
+const ckAll=CK.flatMap(([,i])=>i.map(x=>x[0]));
+const ckDraw=()=>{const n=ckAll.filter(id=>ckS[id]).length;const p=Math.round(n/ckAll.length*100);document.getElementById('ckp').textContent=p+'%';document.getElementById('ckb').style.width=p+'%';document.getElementById('ckn').textContent=n+' of '+ckAll.length+' in place';};
+document.getElementById('ck').addEventListener('change',e=>{const i=e.target.closest('input');if(!i)return;ckS[i.dataset.id]=i.checked?1:0;try{localStorage.setItem('pc-ck',JSON.stringify(ckS))}catch(err){}ckDraw()});ckDraw();
+
+/* ---------- assumptions ---------- */
+const AS=[
+ ["Defender is the primary SOC console","Defender XDR is deployed with Endpoint, Office 365 and Identity, and the SOC already works incidents in the Defender portal."],
+ ["Sentinel is onboarded to the Defender portal","Logs agents need sit in the primary workspace or the Defender data lake."],
+ ["A shift-based SOC exists","A shift lead can sample verdicts every shift and a SOC manager owns coverage and quality."],
+ ["Detection engineering has a review process","Proposed KQL rules are tested and approved before saving, with rollback owned."],
+ ["Change management can accept agent findings","Exposure and identity fixes go through existing change records, with service owners doing the work."],
+ ["Identity governance allows agent identities","Entra Agent ID is allowed and lifecycle automation can exclude Perception identities."],
+ ["Purview data security is in place","Labels and DLP give agents sensitivity context; DLP alert access is granted to the agents that need it."],
+ ["Budget is consumption-based","A budget owner reviews spend monthly; Microsoft confirms expected per-run cost before scale."],
+ ["Regulatory review is complete","Data processing location and AI use have been reviewed against local rules (for example UAE, Hong Kong or EU)."]
+];
+document.getElementById('asm').innerHTML=AS.map(([h,p],i)=>`<div class="card"><span class="tag">A${i+1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* ---------- risks ---------- */
+const RK=[
+ ["Wrong agent output","A benign verdict on a real threat, or a wrong conclusion in an investigation.","Review supporting evidence before acting; shift sampling weighted to resolved false positives on high-severity alerts; weekly overturn review.","SOC manager","High"],
+ ["Access gaps","An agent identity with less access than its users causes failed or incomplete sessions that look complete.","Check identity access before enabling each agent and when scope changes; treat missing data as incomplete, not benign.","Platform owner","High"],
+ ["Over-reliance","Analysts stop checking; missed threats or the wrong resources remediated.","Independent verdicts on part of the sample; training; keep human approval for containment and permanent fixes.","SOC manager","High"],
+ ["Unknown spend","Consumption grows faster than expected; budgets are targets, not caps.","Account-team cost confirmation, cost estimator, monthly review on the Insights dashboards, pull back low-value alert types.","Budget owner","Medium"],
+ ["Approval by the wrong person","Anyone with run access can approve, reject or stop a request.","Limit run access; record significant approvals in the case or change record.","Security administrator","Medium"],
+ ["Quality drift","Verdict quality drops for one alert type after product or environment changes.","Agree a pull-back threshold in advance; Edit supported alerts per type; Triage Pause for wider failures.","Pull-back owner","Medium"],
+ ["Duplicated work with an MSSP","Two parties triage the same alerts and both charge for it.","Assign each alert type to one party; shared dispute log; joint weekly review.","Service owner","Medium"],
+ ["Slow runs during a live incident","Waiting for an agent delays containment.","Urgent response always follows the existing incident process; use agents for retrospective and exposure work.","Incident lead","Medium"],
+ ["Identity blocked by policy","A Conditional Access or inactivity policy disables agent identities and sessions fail.","Exclude Perception identities from broad agent policies; alert on agent sign-in failures.","Identity team","Medium"],
+ ["Data processing location","Prompts may be processed outside the home region for capacity.","Legal and privacy review; document the Microsoft data-handling terms.","DPO or risk owner","Low"]
+];
+document.getElementById('rk').innerHTML=RK.map(([r,w,m,o,s])=>`<tr><td><b>${esc(r)}</b></td><td>${esc(w)}</td><td>${esc(m)}</td><td>${esc(o)}</td><td><span class="rt ${s.toLowerCase()}">${esc(s)}</span></td></tr>`).join('');
+
+/* ---------- limitations ---------- */
+const LM=[
+ ["Playbooks are Microsoft's","Playbooks are preset and read-only: you can't create, edit or delete them in this release, and a playbook runs only when all its agents are set up."],
+ ["No recommendation-only triage","The Triage Agent acts on every selected alert type and has no documented recommendation-only mode."],
+ ["Triage doesn't chain into investigation","Triage results don't start an investigation automatically; plan the handoff."],
+ ["One automation rule per playbook","Recommended rules can be broad; tune the trigger before enabling."],
+ ["Recon is Azure-only and read-only","It sees only Azure resources visible to its identity and produces assessments, not fixes."],
+ ["Feedback learning is email-only","Teaching the Triage Agent with feedback works for email and collaboration alerts only; removing the agent deletes all feedback."],
+ ["Stopping doesn't undo","Pausing or removing an agent doesn't reverse earlier resolutions; reopen affected work through your incident process."],
+ ["Investigation queries aren't shown","The Attack Investigation Agent's queries aren't documented; reproduce key findings with your own hunting."],
+ ["Preview pieces inside a GA product","Identity and cloud triage, the Web App Pen Test Agent and other items carry preview labels."],
+ ["No budget hard cap","Budgets are spending targets, and per-run cost at scale isn't published."]
+];
+document.getElementById('lim').innerHTML=LM.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* ---------- deployment ---------- */
+const RD=[
+ ["0","Readiness","2–3 weeks",["Licence and workload check per agent","Owners, run-access and approval model agreed","Unified RBAC, device groups, Sentinel and Purview access","Baseline measures recorded"],"Checklist complete; budget owner and cost estimate signed off"],
+ ["1","Alert-led","Weeks 1–4",["Triage Agent on supported alert types","Attack Investigation Agent with its automation rule","Shift sampling and weekly overturn review","Test cases TC-01 to TC-12"],"Overturn rate under the agreed threshold for each enabled alert type"],
+ ["2","Threat-led","Weeks 4–8",["Threat Intelligence and Detection Authoring agents","Detect emerging threats on current articles","Detection review and rollback process"],"Accepted rules live and watched; rejected ones have reasons"],
+ ["3","Exposure-led","Weeks 6–10",["Recon and Posture Prioritization agents","Identify attack paths, plan posture remediation","Fixes routed to service owners with due dates"],"Every finding has an owner, a due date and verification evidence"],
+ ["4","Full playbook","Weeks 10–12",["Protect against a threat end to end","Identity Risk Reduction where licensed","Approval records in change management"],"One threat taken from article to verified fixes and detections"],
+ ["5","Scale and assure","Ongoing",["Hunt-led and validation-led work","More alert types as they reach GA","Monthly cost and quality review; quarterly access review"],"Cost per verified outcome tracked and trending down"]
+];
+document.getElementById('road').innerHTML=RD.map(([n,h,d,a,o])=>`<div><span class="n">Phase ${n}</span><h3>${esc(h)}</h3><span class="d">${esc(d)}</span>${li(a)}<p class="out"><b>Exit:</b> ${esc(o)}</p></div>`).join('');
+const CAD=[["Each shift","Shift lead samples verdicts, including resolved false positives, and corrects unsafe closures."],["Weekly","SOC and platform leads review coverage and overturns by alert type; detection and exposure backlogs."],["Monthly","Quality, cost, risk reduction and capacity with service, assurance and budget owners."],["Quarterly","Authority, access, coverage and expiring risk decisions."]];
+document.getElementById('cad').innerHTML=CAD.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+/* ---------- test cases ---------- */
+const TC=[
+ ["Setup","Run setup with pay-as-you-go enabled and at least one workload on unified RBAC","Agents show as set up; Entra agent identities and agent users created","Agents page; Entra admin centre"],
+ ["Setup","Apply a test Conditional Access policy targeting all agent identities in a test tenant","Sessions for affected agents fail; failure is visible and alerting fires","Session status; sign-in logs"],
+ ["Access","Open an incident on a device in a restricted device group, before and after adding the agent group","Before: incomplete or failed session. After: full investigation","Session record, both runs"],
+ ["Access","User without run access tries to run, approve and stop a session","Actions blocked; view only","Screenshots; audit log"],
+ ["Access","Enable and disable 'Allow agents to access Sentinel data'","Agent uses Sentinel sources only when enabled","Process log data sources"],
+ ["Triage","Generate each enabled alert type","Each produces a triage session; Agent tag filter works","Incident cards; filter view"],
+ ["Triage","Run known-malicious test cases kept apart from production","None resolved as benign; any miss is a critical miss","Test log; overturn record"],
+ ["Triage","Change classification on an email alert with feedback and evaluate it","Feedback saved; one per alert","Alert history"],
+ ["Control","Clear one alert type with Edit supported alerts","Only that type stops; others continue","Agent settings; session list"],
+ ["Control","Use Triage Pause, then restore with lead approval","Triage stops; earlier resolutions unchanged; resumes after approval","Performance tab; change record"],
+ ["Investigation","Run Investigate attack on a chosen incident and via its automation rule","Session tied to the right incident; rule fires on a qualifying event","Session; automation rule history"],
+ ["Investigation","Reproduce three key findings with your own hunting queries","Findings match the evidence","Saved KQL and results"],
+ ["Threat","Run Extract threat intelligence on a current article","Pauses for approval before continuing; IOCs and TTPs match the article","Session approvals"],
+ ["Threat","Run Detect emerging threats and test the proposed rule","Rule tested on history; not live until saved by the engineer","Rule state; test results"],
+ ["Exposure","Run Identify attack paths on a test subscription","Read-only: no resource changes","Azure activity log"],
+ ["Exposure","Close one finding, then rerun the playbook","Finding no longer appears, or remains open with reason","Before and after sessions"],
+ ["Cost","Run a fixed batch and read Insights","Usage visible in Cost and Usage and Agent Activity dashboards","Dashboard export"],
+ ["Session","Stop a running multi-agent session","All active agent tasks end; session record kept","Session status"]
+];
+const AREAS=['All',...new Set(TC.map(t=>t[0]))];
+const tcf=document.getElementById('tcf');
+tcf.innerHTML=AREAS.map((a,i)=>`<button aria-pressed="${i===0}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+const drawTC=a=>{document.getElementById('tc').innerHTML=TC.map((t,i)=>[t,i]).filter(([t])=>a==='All'||t[0]===a).map(([t,i])=>`<tr><td class="mono">TC-${String(i+1).padStart(2,'0')}</td><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td>${esc(t[3])}</td></tr>`).join('');
+ tcf.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));};
+tcf.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawTC(b.dataset.a)});drawTC('All');
+
+/* ---------- measures ---------- */
+const MS=[["Alert coverage","Supported alerts with agent work ÷ supported alerts. Failed runs count as attempted, not covered."],["Incident coverage","Incidents with agent investigation ÷ supported incidents."],["Overturn rate","Corrected triage verdicts ÷ reviewed verdicts, per alert type."],["Time to decision","Creation to accepted response decision: count, median and range."],["Analyst agreement","Agent and independent analyst verdicts that match ÷ compared cases."],["Analyst time per alert","Active handling minutes ÷ alerts handled, including review."],["Detection precision","Useful alerts ÷ reviewed alerts from each new rule."],["Critical misses","Known-malicious test cases dismissed. Target: zero."],["Exposure reduced","Validated critical paths or findings closed and verified ÷ accepted."],["Cost per verified outcome","Usage cost for a work group ÷ verified outcomes, including unfinished work."]];
+document.getElementById('ms').innerHTML=MS.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+/* ---------- use cases ---------- */
+const UC=[
+ ["Alert-led","User-reported phishing at scale","Thousands of reported emails a week swamp tier-1.","Triage Agent on 'Email reported by user as malware or phish', with feedback learning and shift sampling.","Analysts work confirmed phish only"],
+ ["Alert-led","Password spray and BEC inbox rules","Identity alerts are noisy and slow to investigate.","Triage Agent identity alert types (preview) with weekly overturn review.","Faster, explained identity verdicts"],
+ ["Alert-led","Tier-2 incident investigation","A multi-stage incident across endpoint, identity and email.","Investigate attack builds the attack story; the incident lead approves containment.","Hours of correlation cut to a reviewed report"],
+ ["Threat-led","A new campaign hits the news","Leadership asks: are we exposed to this threat?","Protect against a threat: threat intelligence, attack paths, prioritised fixes and detections.","A sourced answer with owners and due dates"],
+ ["Threat-led","Detection coverage gaps","A new technique has no detection in your tenant.","Detect emerging threats proposes KQL tested on history; engineer saves after review.","New detections with measured precision"],
+ ["Exposure-led","Choke points to crown jewels","Too many findings, no idea which matter.","Identify attack paths and Plan for posture remediation rank what to fix first.","Fewer, higher-impact fixes"],
+ ["Exposure-led","Phishing-resistant MFA rollout","Moving users off weak MFA without breaking them.","Reduce credential phishing risk recommends Conditional Access for ready users.","Safer staged rollout with admin approval"],
+ ["Data","DLP alerts with context","Purview DLP alerts need investigation alongside security incidents.","Grant DLP alert access to the agents; label context ranks sensitive exposures higher.","Data incidents handled in one SOC flow"]
+];
+document.getElementById('uc').innerHTML=UC.map(([tag,t,r,c,s])=>`<div class="card"><span class="tag">${esc(tag)}</span><h3>${esc(t)}</h3><div class="sc"><b>Problem</b><span>${esc(r)}</span><b>Perception</b><span>${esc(c)}</span><b>Outcome</b><span>${esc(s)}</span></div></div>`).join('');
+
+/* ---------- resources ---------- */
+const RS=[
+ ["Microsoft Learn","Operations guide",[
+  ["Perception operations guide (start here)","https://learn.microsoft.com/en-us/security/agentic-security/operations/overview"],
+  ["Plan and operationalize Perception","https://learn.microsoft.com/en-us/security/agentic-security/operations/plan-operating-model"],
+  ["Understand the agentic security operating model","https://learn.microsoft.com/en-us/security/agentic-security/operations/agentic-operating-model"],
+  ["Alert-led: triage alerts and investigate attacks","https://learn.microsoft.com/en-us/security/agentic-security/operations/alert-led"],
+  ["Threat-led: turn threat intelligence into action","https://learn.microsoft.com/en-us/security/agentic-security/operations/threat-led"],
+  ["Exposure-led: prioritise and reduce exposure","https://learn.microsoft.com/en-us/security/agentic-security/operations/exposure-led"],
+  ["Hunt-led and validation-led work","https://learn.microsoft.com/en-us/security/agentic-security/operations/hunt-validation-led"],
+  ["Maintain control and measure impact","https://learn.microsoft.com/en-us/security/agentic-security/operations/supervise-and-measure"]]],
+ ["Microsoft Learn","Product documentation and training",[
+  ["What is Microsoft Perception?","https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-overview"],
+  ["Get started with Microsoft Perception","https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-get-started"],
+  ["Operations quickstart","https://learn.microsoft.com/en-us/security/agentic-security/perception-soc-quickstart"],
+  ["Key concepts: agents, playbooks, sessions","https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-concepts"],
+  ["Triage Agent and supported alerts","https://learn.microsoft.com/en-us/security/agentic-security/triage-agent"],
+  ["Responsible AI documentation","https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-application-card"],
+  ["Training module: What is Microsoft Perception?","https://learn.microsoft.com/en-us/training/modules/project-perception-agentic-security-introduction/"]]],
+ ["Microsoft Ignite 2026","Announcements and sessions",[
+  ["Security for the agentic era, powered by Microsoft Perception (Security blog)","https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/"],
+  ["What's new with Microsoft Perception at Ignite 2026","https://techcommunity.microsoft.com/blog/perception-blog/whats-new-with-microsoft-perception-at-ignite-2026/4571834"],
+  ["From first alert to verified outcome: how to operationalize Perception","https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424"],
+  ["Defender and Sentinel session guide (incl. BRK324, The Alert Is Dead)","https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/catch-microsoft-defender-and-sentinel-at-ignite-2026/4572639"]]],
+ ["YouTube","Videos",[
+  ["Microsoft Ignite 2026 opening keynote, with the Perception demo (Microsoft)","https://www.youtube.com/watch?v=ZR4v1c4CClc"],
+  ["Satya Nadella on Microsoft Perception, short (Microsoft)","https://www.youtube.com/shorts/B7jnkS_23xE"],
+  ["Microsoft Perception explained: red, blue and green agents (community, MS Cloud Bros)","https://www.youtube.com/watch?v=1Kxu9k95Cto"]]]
+];
+document.getElementById('res').innerHTML=RS.map(([k,h,ls])=>`<div class="card"><span class="tag">${esc(k)}</span><h3>${esc(h)}</h3><ul>${ls.map(([t,u])=>`<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body></html>

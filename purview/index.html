@@ -226,6 +226,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
   <div><b>Green agents prioritise fixes</b><span>Posture Prioritization weighs exposures; sensitivity context helps rank a public bucket with customer data above one with logs.</span></div>
   <div><b>Humans approve, Purview enforces</b><span>Analysts approve remediation. Purview labels, DLP and Data Security Triage Agent close the loop on the data side.</span></div>
  </div>
+ <p class="note">Deploying Perception itself? See the <a href="../perception/">Microsoft Perception deployment blueprint</a>: prerequisites, risks, rollout phases and a go-live test plan.</p>
  <div class="grid">
   <div class="card dec"><p class="q">Design rule 1: get sensitivity context right before adding agents</p><p class="a">Agents can only prioritise data they can see as sensitive. Unlabelled, unclassified data looks the same as logs to them.</p></div>
   <div class="card dec"><p class="q">Design rule 2: scope agent permissions like a privileged user</p><p class="a">Each Perception agent runs under its own agent identity and gets access through Defender unified RBAC. Grant DLP alert access only to the agents that need it, and review it like any privileged role.</p></div>
