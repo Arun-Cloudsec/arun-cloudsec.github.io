@@ -188,7 +188,7 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
 <section class="band hero"><div class="in">
  <span class="kick">Agentic software development lifecycle</span>
  <h1>From SDLC to an agent-run lifecycle, secured end to end</h1>
- <p class="lede">Agents now write, test, review and even fix code. This page explains what Anthropic's AI-native SDLC guidance says, then lays out a complete agentic lifecycle: how work is triggered, what happens in each phase, where SAST, SCA, DAST and AI review fit, a sample pipeline you can watch run, a STRIDE threat model, defence in depth, and what frontier bug-hunting models from Anthropic, OpenAI, Microsoft and Google mean for the way organisations build software.</p>
+ <p class="lede">Agents now write, test, review and even fix code. Building on Anthropic's AI-native SDLC guidance, this page lays out a complete agentic lifecycle: how work is triggered, what happens in each phase, where SAST, SCA, DAST and AI review fit, a sample pipeline you can watch run, a STRIDE threat model, defence in depth, and what frontier bug-hunting models from Anthropic, OpenAI, Microsoft and Google mean for the way organisations build software.</p>
  <p class="mute small" style="margin-top:12px;max-width:80ch"><b>Builds on Anthropic's published AI-native SDLC guidance</b> (summarised in the next section and linked under Sources). The lifecycle, triggers, testing matrix, pipeline, threat model, defence-in-depth layers and opinions below are mine.</p>
  <div class="chips"><span>intent.md → spec.md → plan.md</span><span>Agentic review</span><span>SAST · SCA · DAST</span><span>STRIDE</span><span>Claude Security</span><span>OpenAI Daybreak</span><span>Microsoft MDASH</span><span>Gemini Titanium</span></div>
  <div class="who">
@@ -205,15 +205,13 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
 </div></section>
 
 <section class="band alt" id="article"><div class="in">
- <span class="kick">What Anthropic's guidance says (summary)</span>
- <h2>The lifecycle has to change, not just the coding step</h2>
- <p class="sub">My reading of Anthropic's playbook, its December follow-up and its post on securing its own pipeline, in short: coding agents removed the typing bottleneck, so the slow parts are now review, testing, release evidence and governance. Those stages need redesigning too. Read the originals under <a href="#sources">Sources</a>.</p>
- <div class="tbl" role="region" aria-label="Traditional versus AI-native SDLC" tabindex="0"><table><thead><tr><th>Stage</th><th>Traditional SDLC</th><th>AI-native SDLC (per Anthropic)</th><th>Key artefact</th></tr></thead><tbody id="cmp"></tbody></table></div>
- <div class="grid">
-  <div class="card dec"><p class="q">Fix one bottleneck at a time</p><p class="a">Find where work queues longest between idea and production, improve that with a single team, then look again.</p></div>
-  <div class="card dec"><p class="q">Hand over autonomy gradually</p><p class="a">People move from prompting agents, to approving their output, to setting the policies they run under.</p></div>
-  <div class="card dec"><p class="q">Prove an agent before trusting it</p><p class="a">Tier changes by risk, test new agents against past incidents, and let them observe before they act.</p></div>
-  <div class="card dec"><p class="q">Keep people where it matters most</p><p class="a">The authoring agent never approves its own change, and track a speed metric alongside a quality metric.</p></div>
+ <span class="kick">Starting point</span>
+ <h2>Anthropic's view of the AI-native SDLC</h2>
+ <p class="sub">Anthropic argues that coding agents have made writing code fast, so the slow parts of software delivery are now review, testing, release evidence and governance. Its advice is to rebuild the whole lifecycle, not just the coding step: start with the stage where work waits longest, fix it with one team, and keep people in control of approvals and releases.</p>
+ <p class="sub">This page takes that idea as its starting point and asks what it means for security: what triggers agent work, what is tested where, what the pipeline looks like, how to threat-model agents, and how AI vulnerability-hunting models from Anthropic, OpenAI, Microsoft and Google change the picture.</p>
+ <div class="hero-links" style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+  <a class="btn" href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">Read Claude's article: The path to an AI-native SDLC →</a>
+  <a class="btn o" href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">The AI-native SDLC playbook</a>
  </div>
 </div></section>
 
@@ -239,6 +237,7 @@ nav .in>*{flex:none}nav .in{scrollbar-width:none}
  <span class="kick">End-to-end lifecycle</span>
  <h2>Watch a change move from intent to production and back</h2>
  <p class="sub">Each phase shows what triggers it, what the agents do, where a person decides, the security checks, and what it leaves behind. Use Play to animate the flow, or select a phase.</p>
+ <p class="note">The phase model and file names (intent.md, spec.md, plan.md, CLAUDE.md) are adapted from <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">Anthropic's AI-native SDLC playbook</a>. The triggers, security controls and testing in each phase are my own.</p>
  <div class="life" id="life" aria-label="Agentic SDLC phases">
   <div class="track" id="track"></div>
   <div class="ctrl"><button type="button" class="btn" id="lplay" aria-pressed="false">▶ Play</button><button type="button" class="btn o" id="lprev" aria-label="Previous phase">←</button><button type="button" class="btn o" id="lnext" aria-label="Next phase">→</button><span class="mute small" id="lstep"></span></div>
@@ -487,17 +486,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const li=a=>`<ul>${a.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
 const $=id=>document.getElementById(id);
 const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- Claude article comparison ---------- */
-const CMP=[
- ["Plan","Requirements by committee, workshops and hand-written documents","The originator brainstorms with Claude and commits an intent proto-spec that a product owner reviews","intent.md"],
- ["Design","Requirements and design in separate, slow hand-offs","One agent session produces the spec, constrained by organisational skills, with concerns flagged for review","spec.md"],
- ["Build","Code and tests hand-written; documentation afterwards","Claude plans first and the plan is approved before code; knowledge lives in CLAUDE.md and skills; hooks are guardrails","plan.md, CLAUDE.md, skills"],
- ["Test","QA gated at stage boundaries","Claude gets a feedback loop to verify its own work; continuous evals run in CI when agent configuration changes","Eval suite"],
- ["Deploy","Humans review every line","Layered agentic PR review on all changes; humans reserved for regulated or critical code; the agent can't pass the production gate","REVIEW.md, hooks"],
- ["Maintain","Humans watch production","Monitoring agents detect breaches, diagnose them and write findings back as new intent, restarting the loop","New intent.md"]
-];
-$('cmp').innerHTML=CMP.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="mono">${esc(r[3])}</td></tr>`).join('');
 
 /* ---------- goals ---------- */
 const GO=[["Faster flow","Cut idea-to-production time where work actually waits, not just coding time."],["Same or lower risk","Speed counts only if regression and change-failure rates stay flat or fall."],["Evidence by default","Every stage leaves a committed, reviewable record: intent, spec, plan, scans, approvals."],["Security as code","Policies live in the repo as skills, hooks and pipeline rules, owned by named people."],["Humans where it matters","People set limits, approve high-risk changes and releases, and decide what to fix."],["Closed loop","Production signals and incidents become new intent and new eval cases automatically."]];
