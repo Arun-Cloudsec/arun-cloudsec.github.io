@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-Quantum Cryptography Playbook · Arun Vivek Ponniah</title>
-<meta name="claude:search" content="A practitioner's guide to post-quantum cryptography migration: why it matters, harvest-now-decrypt-later, regulator deadlines, prioritised use cases, cloud KMS and HSM readiness, how to test a website for post-quantum TLS, a two-week assessment plan, inventory method and migration risks. Black and white page with a mint accent, an animated harvest-now-decrypt-later diagram and a Mosca risk calculator.">
+<meta name="claude:search" content="A practitioner's guide to post-quantum cryptography migration: why it matters, harvest-now-decrypt-later, regulator deadlines, prioritised use cases, cloud KMS and HSM readiness, how to test a website for post-quantum TLS, a two-week assessment plan, inventory method, migration risks and a library of standards and guidance from NIST, ETSI, IETF, EU, UK, India, HKMA, MAS, cloud providers, IBM and Accenture. Black and white page with a mint accent, an animated harvest-now-decrypt-later diagram and a Mosca risk calculator.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Post-quantum cryptography playbook">
 <meta property="og:description" content="Why PQC matters, harvest now decrypt later, regulator deadlines, prioritised use cases, cloud KMS and HSM readiness, how to test a website, a 2-week assessment plan and migration risks. Checked Dec 2026.">
@@ -93,7 +93,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#plan">2-week plan</a><a href="#migrate">Migration &amp; risks</a><a href="#sources">Sources</a>
+ <a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#plan">2-week plan</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
 </nav>
 
 <style>
@@ -354,6 +354,24 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 </div></section>
 
 <style>
+#library{background:var(--panel)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:8px}
+.li{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);text-decoration:none;color:inherit;min-height:150px}
+.li:hover,.li:focus-visible{border-color:var(--ink);outline:none}
+.li .org{font-size:13px;font-weight:600;color:var(--mute)}
+.li .t{font-family:"Space Grotesk";font-weight:700;font-size:17px;line-height:1.2}
+.li .d{font-size:14px;color:var(--mute);flex:1}
+.li .go{font-size:13px;font-weight:600}
+.li .go::after{content:" \2197"}
+</style>
+<section class="band" id="library"><div class="wrap">
+ <h2>Standards and guidance library: go to the source</h2>
+ <p>Every standard, national roadmap, cloud provider guide and integrator framework referenced on this page, in one place. Filter by type, then open the original.</p>
+ <div class="filt" role="group" aria-label="Filter library"><button id="la" aria-pressed="true">All</button><button id="l1" aria-pressed="false">Standards</button><button id="l2" aria-pressed="false">Governments &amp; regulators</button><button id="l3" aria-pressed="false">Cloud providers</button><button id="l4" aria-pressed="false">Integrators &amp; vendors</button></div>
+ <div class="lib" id="lib"></div>
+</div></section>
+
+<style>
 #sources{background:#0b0b0b;color:#e8e8e8}
 #sources ul{columns:2;column-gap:32px;padding-left:18px;font-size:14px}
 #sources li{break-inside:avoid;margin-bottom:8px}
@@ -491,6 +509,58 @@ const R=[
  ['Immature implementations','New code can have bugs and side channels','Use hybrid modes, FIPS-validated modules and well-maintained libraries']
 ];
 $('rk').innerHTML=R.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
+
+
+/* Library: [group 1-4, org, title, desc, url] */
+const LB=[
+ [1,'NIST','FIPS 203: ML-KEM','The key-encapsulation standard (was Kyber). Replaces RSA and ECDH key exchange.','https://csrc.nist.gov/pubs/fips/203/final'],
+ [1,'NIST','FIPS 204: ML-DSA','General-purpose post-quantum digital signatures (was Dilithium).','https://csrc.nist.gov/pubs/fips/204/final'],
+ [1,'NIST','FIPS 205: SLH-DSA','Stateless hash-based signatures (was SPHINCS+).','https://csrc.nist.gov/pubs/fips/205/final'],
+ [1,'NIST','SP 800-208: stateful hash-based signatures','LMS and XMSS, used for firmware and code signing.','https://csrc.nist.gov/pubs/sp/800/208/final'],
+ [1,'NIST','IR 8547: Transition to PQC standards','Deprecation of RSA and ECC after 2030 and disallowance after 2035.','https://csrc.nist.gov/pubs/ir/8547/ipd'],
+ [1,'NIST','PQC standardization project','Status of FIPS 206 (FN-DSA), HQC and the additional signature round.','https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization'],
+ [1,'NIST NCCoE','SP 1800-38: Migration to PQC','Practice guide on discovery tools, interoperability and performance, built with industry.','https://www.nccoe.nist.gov/crypto-agility-considerations-migrating-post-quantum-cryptographic-algorithms'],
+ [1,'ETSI','TS 103 744: Quantum-safe hybrid key establishment','European specification for combining ECDH with ML-KEM (V1.2.2, Feb 2026).','https://etsi.org/deliver/etsi_ts/103700_103799/103744/01.02.02_60/ts_103744v010202p.pdf'],
+ [1,'ETSI','TR 103 966: Deployment considerations for hybrid schemes','How to deploy hybrid classical and post-quantum schemes safely.','https://www.etsi.org/deliver/etsi_tr/103900_103999/103966/01.01.01_60/tr_103966v010101p.pdf'],
+ [1,'IETF','RFC 10024: Hybrid ML-KEM groups for TLS 1.3','Defines X25519MLKEM768 and SecP256r1MLKEM768, used by browsers today.','https://datatracker.ietf.org/doc/rfc10024/'],
+ [1,'ITU-T','XSTR.hyb-qsafe: Hybrid key management','Key management for hybrid PQC and QKD approaches (June 2026).','https://www.itu.int/dms_pub/itu-t/opb/tut/T-TUT-ICTS-2026-5-PDF-E.pdf'],
+ [2,'European Commission','Coordinated implementation roadmap','Start by end of 2026, high-risk by 2030, as much as feasible by 2035.','https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography'],
+ [2,'BSI, ANSSI and 16 other EU states','Joint statement: Securing tomorrow, today','Hybrid PQC now; most sensitive use cases protected by end of 2030.','https://cyber.gouv.fr/en/publications/jointly-led-international-publications/transitioning-to-post-quantum-cryptography/'],
+ [2,'BSI (Germany)','Quantum technologies and quantum-safe cryptography','Recommends hybrid schemes and gives TLS 1.3 hybrid groups.','https://bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Quantentechnologien-und-Post-Quanten-Kryptografie/quantentechnologien-und-post-quanten-kryptografie.html'],
+ [2,'UK NCSC','Timelines for migration to PQC','Discovery and plan by 2028, priority migrations by 2031, complete by 2035.','https://www.ncsc.gov.uk/guidance/pqc-migration-timelines'],
+ [2,'G7 Cybersecurity Working Group','Preparing for a PQC migration','Joint statement from Canada, Germany, Italy, France and the US (CISA).','https://www.cyber.gc.ca/en/news-events/g7-cybersecurity-working-group-statement-preparing-post-quantum-cryptography-migration'],
+ [2,'India DST (National Quantum Mission)','Quantum-safe ecosystem in India: roadmap','Final report, May 2026: CII migration by 2029, enterprise adoption by 2033, national test labs.','https://dst.gov.in/quantum-safe-ecosystem-in-india'],
+ [2,'India DST','Implementation of quantum-safe ecosystem: task force report','February 2026 draft roadmap, with TEC and DSCI sub-group reports.','https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf'],
+ [2,'HKMA (Hong Kong)','Quantum preparedness whitepaper and index','Banking sector QPI of 2.3 out of 10, July 2026.','https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/07/20260727-3/'],
+ [2,'HKMA and HKUST','PQC Toolkit for banks','Planning considerations for an orderly transition, November 2026.','https://www.hkma.gov.hk/eng/key-functions/banking/fintech-knowledge-hub/quantum-preparedness'],
+ [2,'MAS (Singapore)','Consultation: quantum-safe migration timelines','Proposed: critical systems by end of 2030, all systems by end of 2034.','https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/trpd/2026/p019-2026-november-2026-consultation-paper-on-quantumsafe-migration-guidance-and-timelines-for-the-f.pdf'],
+ [2,'NSA (US)','CNSA 2.0 milestones explained','New national security acquisitions from 1 Jan 2027; full use by end of 2031.','https://www.scworld.com/tech-explainer/cnsa-2-0-and-the-dated-migration-milestones'],
+ [3,'AWS','Migrating to post-quantum cryptography','AWS migration plan, shared responsibility model and services with PQ-TLS.','https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/'],
+ [3,'AWS','Post-quantum keys in AWS KMS','ML-DSA and ML-KEM keys, and hybrid post-quantum TLS to KMS.','https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html'],
+ [3,'Google Cloud','PQC in plaintext: roadmap','API endpoints, load balancers, Cloud KMS algorithms and the roadmap to 2029.','https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap'],
+ [3,'Google Cloud','Quantum-safe signatures in Cloud KMS','ML-DSA, SLH-DSA and ML-KEM generally available.','https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms'],
+ [3,'Microsoft','Quantum Safe Program progress','Microsoft roadmap, SymCrypt and standards work.','https://www.microsoft.com/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/'],
+ [3,'Microsoft','PQC APIs generally available in Windows','ML-KEM and ML-DSA in Windows Server 2025 and Windows 11 (CNG).','https://techcommunity.microsoft.com/t5/microsoft-security-community/post-quantum-cryptography-apis-now-generally-available-on/ba-p/4469093'],
+ [3,'Alibaba Cloud','KMS key types and specifications','ML-DSA keys with the post-quantum module.','https://help.aliyun.com/en/kms/key-management-service/user-guide/key-types-and-specifications'],
+ [3,'Alibaba Cloud','Post-quantum GVSM cloud HSM (beta)','Cloud HSM with ML-KEM and ML-DSA.','https://alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta'],
+ [3,'IBM Cloud','IBM Cloud post-quantum cryptography','Inventory, dependency mapping, vendor readiness and HNDL risk on IBM Cloud.','https://www.ibm.com/products/cloud/quantum-safe'],
+ [4,'IBM','IBM Quantum Safe','Strategy-first approach: inventory, risk-based prioritisation and remediation.','https://www.ibm.com/solutions/quantum-safe'],
+ [4,'IBM','Guardium Quantum Safe / Cryptography Manager','Discovery, inventory, CBOM, risk assessment and remediation.','https://www.ibm.com/products/guardium-quantum-safe'],
+ [4,'IBM Research','NIST PQC standards are here','How IBM researchers co-developed ML-KEM and ML-DSA.','https://research.ibm.com/blog/nist-pqc-standards'],
+ [4,'Accenture','8 steps to achieve crypto agility','Accenture framework for transitioning to PQC (March 2026).','https://accenture.com/us-en/blogs/security/8-steps-to-achieve-crypto-agility'],
+ [4,'Accenture','Prepare today for post-quantum security','Strategy, discovery and crypto agility services.','https://accenture.com/quantum'],
+ [4,'Accenture and AWS','Accelerating the PQC journey','Joint approach to inventory, policy and crypto agility on AWS.','https://aws.amazon.com/blogs/apn/accenture-and-aws-accelerate-customers-post-quantum-cryptography-journey'],
+ [4,'Thales','Luna HSM: quantum-safe readiness','ML-KEM, ML-DSA and HSS in Luna HSM firmware.','https://cpl.thalesgroup.com/sites/default/files/content/solution_briefs/quantum-safe-thales-luna-hsms-pqc-readiness-sb.pdf'],
+ [4,'Cloudflare','PQC support across software','Which browsers, libraries and servers support hybrid ML-KEM.','https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LF=0;
+function lib(){
+ $('lib').innerHTML=LB.filter(r=>!LF||r[0]===LF).map(r=>'<a class="li" href="'+esc(r[4])+'" target="_blank" rel="noopener"><span class="org">'+esc(r[1])+'</span><span class="t">'+esc(r[2])+'</span><span class="d">'+esc(r[3])+'</span><span class="go">Open source</span></a>').join('');
+ ['la','l1','l2','l3','l4'].forEach((id,i)=>$(id).setAttribute('aria-pressed',String(i===LF)));
+}
+['la','l1','l2','l3','l4'].forEach((id,i)=>$(id).addEventListener('click',()=>{LF=i;lib();}));lib();
+addEventListener('claude:export',e=>e.detail.setRows('#lib',LB.map(r=>({Type:['','Standards','Governments & regulators','Cloud providers','Integrators & vendors'][r[0]],Organisation:r[1],Title:r[2],Summary:r[3],Link:r[4]}))));
 
 /* Copy buttons */
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='Copied';}catch(e){b.textContent='Select text';}setTimeout(()=>b.textContent='Copy',1600);}));
