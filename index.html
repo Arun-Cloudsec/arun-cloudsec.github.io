@@ -4,88 +4,127 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arun's AI Hub</title>
-<meta name="description" content="AI agents, security guides and tools by Arun Vivek Ponniah, grouped by category: AI security, cyber defence, compliance, cloud, operations and business.">
+<meta name="description" content="AI agents, security guides and tools by Arun Vivek Ponniah, shown as a harbour skyline: every tower is a tool you can open, every district is a category.">
+<link rel="canonical" href="https://arun-cloudsec.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arun's AI Hub">
+<meta property="og:description" content="A harbour skyline of AI agents, security guides and tools. Every tower is one you can open.">
+<meta property="og:url" content="https://arun-cloudsec.github.io/">
+<meta property="og:image" content="https://arun-cloudsec.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="theme-color" content="#0d1638">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a1130'/%3E%3Cpath d='M4 27V15h6v12zm8 0V5h7v22zm9 0V11h7v16z' fill='%23ffb02e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
-:root{color-scheme:dark;--bg:#080b12;--surface:#111620;--card:#141921;--rim:rgba(255,255,255,.10);--text:#e8edf5;--text2:#a3b0c4;--accent:#6ea3ff;--violet:#a78bfa}
-body{font:16px/1.5 Inter,system-ui,sans-serif;background:radial-gradient(ellipse 80% 420px at 20% 0,rgba(79,142,247,.13),transparent) no-repeat var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px 48px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:root{color-scheme:dark;--night:#0a1130;--deep:#070c22;--ink:#fff6ea;--soft:#c3cbe6;--rule:rgba(195,203,230,.22);--c:#ffb02e;--g:24px}
+html,body{height:100%}
+body{font:16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;background:var(--deep);color:var(--ink);overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
-/* Header */
-header{padding:36px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
-h1{font:800 clamp(32px,4.6vw,50px)/1.05 Syne,sans-serif;letter-spacing:-1.2px}
-h1 span{background:linear-gradient(120deg,var(--accent),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{color:var(--text2);margin-top:10px}
-#q{width:300px;max-width:100%;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:var(--surface);color:var(--text);font:inherit;padding:0 14px}
-#q::placeholder{color:var(--text2)}
+/* The harbour. The gradient is what people see if 3D is unavailable. */
+#stage{position:fixed;inset:0;background:linear-gradient(#0d1638,#33396f 38%,#b9607a 62%,#ffab74 69%,#1a2350 69.2%,#070c22)}
+#stage canvas{display:block;width:100%;height:100%}
+#tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:#0a1130;font-weight:700;font-size:15px;padding:5px 10px;border-radius:3px;white-space:nowrap;opacity:0}
 
-/* Categories on the left, everything in the chosen one on the right */
-.hub{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
-.cats{display:grid;gap:6px}
-.cats button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid transparent;background:none;color:var(--text);font:500 16px/1.25 Inter,sans-serif;cursor:pointer}
-.cats button:hover{background:var(--surface)}
-.cats button[aria-pressed=true]{background:rgba(79,142,247,.16);border-color:rgba(110,163,255,.6);font-weight:600}
-.cats i{font-style:normal;font-size:20px}.cats b{font-weight:500;color:var(--text2);font-size:15px}
-.cats button[aria-pressed=true] b{color:var(--accent)}
+/* Sky: name on the left, search on the right */
+.sky{position:fixed;inset:0 0 auto;padding:28px var(--g);display:flex;justify-content:space-between;align-items:flex-start;gap:24px;pointer-events:none}
+.sky>*{pointer-events:auto}
+h1{font-size:clamp(38px,5.4vw,84px);line-height:.96;font-weight:800;font-stretch:118%;letter-spacing:-.025em;max-width:9.5em;text-shadow:0 2px 24px rgba(10,17,48,.55)}
+h1 button{font:inherit;letter-spacing:inherit;text-align:start;line-height:inherit}
+.sub{margin-top:16px;font-size:18px;max-width:34ch;text-shadow:0 1px 10px rgba(10,17,48,.9)}
+.find{position:fixed;top:28px;right:var(--g);display:flex;gap:10px}
+#q{width:250px;height:46px;border:1px solid rgba(255,246,234,.55);background:rgba(10,17,48,.72);border-radius:3px;padding:0 14px;font-size:16px}
+#q::placeholder{color:var(--soft)}
+#all{height:46px;padding:0 16px;border-radius:3px;background:var(--ink);color:#0a1130;font-weight:700;white-space:nowrap}
+#all[aria-pressed=true]{background:var(--c)}
 
-.panel h2{font:700 26px/1.15 Syne,sans-serif;letter-spacing:-.4px}
-.panel .about{color:var(--text2);margin:4px 0 16px}
-.panel h3{font:600 17px/1.3 Inter,sans-serif;margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--rim);color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
-.item:hover{border-color:var(--c);background:#1a212c}
-.item i{font-style:normal;font-size:22px;width:44px;height:44px;display:grid;place-items:center;border-radius:11px;background:var(--t)}
-.item strong{display:block;font-size:17px;line-height:1.3;font-weight:600}
-.item span{display:block;color:var(--text2);font-size:15px;line-height:1.45;margin-top:3px}
-.item em{font-style:normal;font-size:13px;font-weight:600;color:#080b12;background:var(--accent);border-radius:5px;padding:1px 7px;margin-inline-start:6px;white-space:nowrap}
-.soon{color:var(--text2);font-size:15px;margin-top:16px}
-footer{border-top:1px solid var(--rim);margin-top:40px;padding-top:20px;color:var(--text2);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* Waterfront: one column under each district */
+#cats{position:fixed;inset:auto var(--g) 18px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#cats button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;padding:11px 13px 12px;min-height:72px;background:rgba(7,12,34,.8);border-top:4px solid var(--k);font-weight:650;font-size:16px;line-height:1.2;transition:background .2s,color .2s}
+#cats button span{font-weight:400;font-size:14px;color:var(--soft)}
+#cats button:hover{background:#18224f}
+#cats button[aria-pressed=true]{background:var(--k);color:#0a1130}#cats button[aria-pressed=true] span{color:#0a1130}
 
-@media(max-width:900px){.hub{grid-template-columns:minmax(0,1fr);gap:22px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cats button{border-color:var(--rim);background:var(--surface)}.panel{scroll-margin-top:12px}}
-@media(max-width:620px){.wrap{padding:0 16px 40px}header{padding:26px 0 18px}#q{width:100%}.grid{grid-template-columns:minmax(0,1fr)}.cats button{grid-template-columns:24px minmax(0,1fr);gap:8px;padding:8px 10px;font-size:15px}.cats b{display:none}}
+/* Directory of the chosen district */
+#panel{position:fixed;left:var(--g);top:104px;max-height:calc(100% - 222px);width:min(61vw,860px);overflow-y:auto;background:rgba(8,14,40,.93);padding:24px 28px 26px;display:none;align-content:start}
+#panel.wide{width:auto;right:var(--g)}
+body.open #panel{display:block}
+body.open h1{font-size:26px;max-width:none;line-height:46px;letter-spacing:-.01em}body.open .sub{display:none}
+body.open .sky{padding-top:28px}
+#panel h2{font-size:clamp(30px,3.4vw,46px);font-weight:800;font-stretch:114%;letter-spacing:-.02em;line-height:1.05;color:var(--c)}
+#panel .about{color:var(--soft);font-size:17px;margin:6px 0 14px}
+#panel h3{font-size:19px;font-weight:700;margin:26px 0 4px;color:var(--k)}
+.dir{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wide .dir{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dir a{display:block;height:100%;padding:13px 10px 14px;margin:0 -10px;color:inherit;text-decoration:none;border-top:1px solid var(--rule)}
+.dir strong{display:block;font-size:18px;line-height:1.25;font-weight:700}
+.dir em{font-style:normal;font-size:13px;font-weight:700;background:var(--k);color:#0a1130;padding:1px 6px;margin-inline-start:7px;white-space:nowrap;border-radius:2px}
+.dir span{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
+.dir a:hover,.dir a:focus-visible{background:var(--k);color:#0a1130;border-color:transparent}
+.dir a:hover span,.dir a:focus-visible span{color:#0a1130}.dir a:hover em,.dir a:focus-visible em{background:#0a1130;color:#fff}
+.soon{color:var(--soft);font-size:15px;border-top:1px solid var(--rule);padding-top:14px;margin-top:4px}
+
+.back{margin-top:18px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:3px;font-weight:650}.back:hover{background:#18224f}
+@media(min-width:861px) and (max-height:840px){.back{display:none}#panel{padding-block:18px 14px}}
+
+@media(max-width:1180px) and (min-width:861px){#cats button{font-size:15px;padding:10px}#panel{width:68vw}.wide .dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Phones and narrow windows: the skyline stays on top, everything else scrolls under it */
+@media(max-width:860px){
+  :root{--g:16px;--h:min(44svh,380px)}
+  body{overflow:auto;height:auto}
+  #stage{position:sticky;inset:auto;top:0;height:var(--h);z-index:2}
+  .sky{position:absolute;height:var(--h);padding:18px var(--g);z-index:3;display:block}
+  h1{font-size:clamp(33px,10vw,54px)}.sub{font-size:16px;margin-top:9px}
+  body.open .sky{position:fixed;padding-top:12px;height:auto}body.open h1{font-size:19px;line-height:30px}
+  .find{position:static;padding:14px var(--g) 0}#q{flex:1;width:auto}
+  #cats{position:static;padding:14px var(--g) 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cats button{min-height:62px;background:#121b45}#cats button:hover{background:#18224f}#cats button[aria-pressed=true]{background:var(--k)}
+  #panel,#panel.wide{position:static;width:auto;max-height:none;background:none;padding:26px var(--g) 48px;overflow:visible;scroll-margin-top:var(--h)}
+  .dir,.wide .dir{grid-template-columns:minmax(0,1fr)}
+  main{min-height:calc(100svh - var(--h))}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>AI &amp; Cloud <span>Intelligence Hub</span></h1>
-      <p><strong id="live-total"></strong> live agents, guides and tools. Pick a category to see everything in it.</p>
-    </div>
-    <input id="q" type="search" placeholder="Search all tools" aria-label="Search all tools" autocomplete="off">
-  </header>
-  <main class="hub">
-    <nav class="cats" id="cats" aria-label="Categories"></nav>
-    <section class="panel" id="panel" aria-live="polite"></section>
-  </main>
-  <footer><span>Arun's AI Hub</span><span>Updated 22 Dec 2026</span></footer>
-</div>
+<div id="stage" aria-hidden="true"></div>
+<header class="sky">
+  <div><h1><button type="button" id="home">AI &amp; Cloud Intelligence Hub</button></h1><p class="sub" id="sub"></p></div>
+</header>
+<main>
+  <div class="find"><input id="q" type="search" placeholder="Search all tools" aria-label="Search all tools" autocomplete="off"><button type="button" id="all" aria-pressed="false"></button></div>
+  <nav id="cats" aria-label="Categories"></nav>
+  <section id="panel" aria-live="polite"></section>
+</main>
+<div id="tip" aria-hidden="true"></div>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
    CONFIGURATION
    To add a tool: add an entry to AGENTS (or GUIDES) with a cat id from
-   CATEGORIES and a one-line `short`. It appears in that category,
-   in "Everything" and in search. Link to a category with #its-id.
+   CATEGORIES and a one-line `short`. It gets its own tower in that
+   district, a line in the directory, and appears in search.
+   Link straight to a category with #its-id.
 ═══════════════════════════════════════════════════════════════════ */
 
 /* Leave as "" when index.html is in the same root folder as the sub-folders. */
 const BASE = "";
 
-/* Order matters: the first is open by default. */
+/* Left to right along the harbour. `color` is the district's neon. */
 const CATEGORIES = [
-  { id:"ai-security", label:"AI security",          icon:"🛡️", about:"Attack, test and protect AI agents, models and MCP servers." },
-  { id:"cyber",       label:"Cyber defence",        icon:"🌍", about:"Incidents, layered defence, data protection and cryptography." },
-  { id:"compliance",  label:"Compliance and legal", icon:"⚖️", about:"Questionnaires, regulation tracking and legal operations." },
-  { id:"cloud",       label:"Cloud and architecture", icon:"☁️", about:"Design, review, price and optimise cloud platforms." },
-  { id:"ops",         label:"AI and IT operations", icon:"⚙️", about:"Choose models, run support and govern a fleet of agents." },
-  { id:"business",    label:"Business",             icon:"📊", about:"Proposals, pricing, hiring and executive briefings." },
-  { id:"careers",     label:"Careers and travel",   icon:"🚀", about:"Job guides, trip planning and visas." },
+  { id:"ai-security", label:"AI security",            color:"#ff7d92", about:"Attack, test and protect AI agents, models and MCP servers." },
+  { id:"cyber",       label:"Cyber defence",          color:"#ffb02e", about:"Incidents, layered defence, data protection and cryptography." },
+  { id:"compliance",  label:"Compliance and legal",   color:"#f5e663", about:"Questionnaires, regulation tracking and legal operations." },
+  { id:"cloud",       label:"Cloud and architecture", color:"#4fd0ff", about:"Design, review, price and optimise cloud platforms." },
+  { id:"ops",         label:"AI and IT operations",   color:"#48e5b0", about:"Choose models, run support and govern a fleet of agents." },
+  { id:"business",    label:"Business",               color:"#b9a2ff", about:"Proposals, pricing, hiring and executive briefings." },
+  { id:"careers",     label:"Careers and travel",     color:"#ff9ee0", about:"Job guides, trip planning and visas." },
 ];
 
 /* Guides, blueprints and trackers. */
@@ -409,55 +448,65 @@ const AGENTS = [
 ];
 
 /* ═══════════════════════════════════════════════════════════════════
-   RENDERING
+   DIRECTORY (works without the 3D skyline)
 ═══════════════════════════════════════════════════════════════════ */
 const $ = id => document.getElementById(id);
-const live = AGENTS.filter(a => a.live);
+const live = AGENTS.filter(a => a.live).sort((a, b) => CATEGORIES.findIndex(c => c.id === a.cat) - CATEGORIES.findIndex(c => c.id === b.cat));
+const catOf = a => CATEGORIES.find(c => c.id === a.cat);
 const inCat = id => live.filter(a => a.cat === id);
 const url = a => a.external || (BASE + '/' + a.path).replace(/([^:]|^)\/+/g, '$1/');
+/* Shared with the skyline: what is showing, and which tower is pointed at. */
+const hub = window.hub = { live, CATEGORIES, url, active:null, shown:null, point:-1, select, changed(){} };
 
-const item = a => `<a class="item" href="${url(a)}" target="_blank" rel="noopener noreferrer" style="--c:${a.color};--t:${a.color}26"><i aria-hidden="true">${a.icon}</i><div><strong>${a.name}${a.isNew ? '<em>New</em>' : ''}</strong><span>${a.short || a.desc}</span></div></a>`;
-const grid = list => `<div class="grid">${list.map(item).join('')}</div>`;
+const row = a => `<li><a href="${url(a)}" target="_blank" rel="noopener noreferrer" data-i="${live.indexOf(a)}" style="--k:${catOf(a).color}"><strong>${a.name}${a.isNew ? '<em>New</em>' : ''}</strong><span>${a.short || a.desc}</span></a></li>`;
+const dir = list => `<ul class="dir">${list.map(row).join('')}</ul>`;
 
-let active = CATEGORIES[0].id;
+$('sub').textContent = `${live.length} agents, guides and tools. Every tower is one you can open. Pick a district to begin.`;
+$('all').textContent = `See all ${live.length}`;
+$('cats').innerHTML = CATEGORIES.map(c => `<button type="button" data-id="${c.id}" aria-pressed="false" style="--k:${c.color}">${c.label}<span>${inCat(c.id).length} tools</span></button>`).join('');
 
-function renderCats(){
-  const row = (id, icon, label, n) => `<button type="button" data-id="${id}" aria-pressed="${!$('q').value.trim() && id === active}"><i aria-hidden="true">${icon}</i><span>${label}</span><b>${n}</b></button>`;
-  $('cats').innerHTML = CATEGORIES.map(c => row(c.id, c.icon, c.label, inCat(c.id).length)).join('') + row('all', '🗂️', 'Everything', live.length);
-}
-
-function renderPanel(){
-  const q = $('q').value.trim().toLowerCase();
+function render(){
+  const q = $('q').value.trim().toLowerCase(), p = $('panel'), c = CATEGORIES.find(c => c.id === hub.active);
+  let html = '', shown = null, color = '#fff6ea';
   if(q){
-    const hits = live.filter(a => { const t = [a.name, a.short, a.desc, a.badge, ...a.tags].join(' ').toLowerCase(); return q.split(/\s+/).every(w => t.includes(w)); });
-    $('panel').innerHTML = `<h2>${hits.length || 'No'} ${hits.length === 1 ? 'match' : 'matches'}</h2><p class="about">${hits.length ? 'From every category.' : 'Try a shorter word, or pick a category.'}</p>` + grid(hits);
-  } else if(active === 'all'){
-    $('panel').innerHTML = '<h2>Everything</h2>' + CATEGORIES.map(c => `<h3>${c.label}</h3>` + grid(inCat(c.id))).join('');
-  } else {
-    const c = CATEGORIES.find(c => c.id === active);
-    const soon = AGENTS.filter(a => a.cat === active && !a.live).map(a => a.name);
-    $('panel').innerHTML = `<h2>${c.label}</h2><p class="about">${c.about}</p>` + grid(inCat(active)) + (soon.length ? `<p class="soon">Planned: ${soon.join(', ')}</p>` : '');
+    shown = live.filter(a => { const t = [a.name, a.short, a.desc, a.badge, catOf(a).label, ...a.tags].join(' ').toLowerCase(); return q.split(/\s+/).every(w => t.includes(w)); });
+    html = `<h2>${shown.length || 'No'} ${shown.length === 1 ? 'match' : 'matches'}</h2><p class="about">${shown.length ? 'Their towers are lit on the skyline.' : 'Try a shorter word, or pick a district.'}</p>` + dir(shown);
+  } else if(hub.active === 'all'){
+    shown = live;
+    html = '<h2>Everything</h2>' + CATEGORIES.map(c => `<h3 style="--k:${c.color}">${c.label}</h3>` + dir(inCat(c.id))).join('');
+  } else if(c){
+    shown = inCat(c.id); color = c.color;
+    const soon = AGENTS.filter(a => a.cat === c.id && !a.live).map(a => a.name);
+    html = `<h2>${c.label}</h2><p class="about">${c.about}</p>` + dir(shown) + (soon.length ? `<p class="soon">Under construction: ${soon.join(', ')}</p>` : '');
   }
+  if(html) html += '<button type="button" class="back">Back to the skyline</button>';
+  p.innerHTML = html; p.scrollTop = 0;
+  p.classList.toggle('wide', hub.active === 'all' && !q);
+  document.documentElement.style.setProperty('--c', color);
+  document.body.classList.toggle('open', !!shown);
+  for(const b of $('cats').children) b.setAttribute('aria-pressed', !q && b.dataset.id === hub.active);
+  $('all').setAttribute('aria-pressed', !q && hub.active === 'all');
+  hub.shown = shown; hub.point = -1; hub.changed();
 }
-
-function render(){ renderCats(); renderPanel(); }
-function open(id){ active = id; $('q').value = ''; render(); }
-
-$('cats').addEventListener('click', e => {
-  const b = e.target.closest('button'); if(!b) return;
-  const id = b.dataset.id;
-  open(id);
-  history.replaceState(null, '', '#' + id);
-  document.querySelector(`#cats [data-id="${id}"]`).focus({ preventScroll:true });
-  if(matchMedia('(max-width:900px)').matches) $('panel').scrollIntoView({ block:'start' });
-});
-$('q').addEventListener('input', render);
-const fromHash = () => { const id = location.hash.slice(1); if(id === 'all' || CATEGORIES.some(c => c.id === id)) open(id); };
+function select(id, byHash){
+  hub.active = id; $('q').value = ''; render();
+  if(!byHash) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
+  if(matchMedia('(max-width:860px)').matches){ if(id) $('panel').scrollIntoView(); else scrollTo(0, 0); }
+}
+$('cats').addEventListener('click', e => { const b = e.target.closest('button'); if(b) select(b.dataset.id === hub.active ? null : b.dataset.id); });
+$('all').addEventListener('click', () => select(hub.active === 'all' ? null : 'all'));
+$('panel').addEventListener('click', e => { if(e.target.closest('.back')) select(null); });
+$('home').addEventListener('click', () => select(null));
+$('q').addEventListener('input', () => { if(!$('q').value.trim()) hub.active = null; render(); });
+addEventListener('keydown', e => { if(e.key === 'Escape' && hub.shown) select(null); });
+for(const [on, off] of [['pointerover','pointerout'],['focusin','focusout']]){
+  $('panel').addEventListener(on, e => { const a = e.target.closest('a[data-i]'); if(a) hub.point = +a.dataset.i; hub.changed(); });
+  $('panel').addEventListener(off, () => { hub.point = -1; hub.changed(); });
+}
+const fromHash = () => { const id = location.hash.slice(1); if(id === 'all' || CATEGORIES.some(c => c.id === id)) select(id, true); };
 addEventListener('hashchange', fromHash);
-
-$('live-total').textContent = live.length;
-render();
-fromHash();
+render(); fromHash();
 </script>
+<script type="module" src="assets/skyline.js"></script>
 </body>
 </html>
