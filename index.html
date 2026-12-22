@@ -28,6 +28,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 
 /* The harbour. The gradient is what people see if 3D is unavailable. */
 #stage{position:fixed;inset:0;background:linear-gradient(#0d1638,#33396f 38%,#b9607a 62%,#ffab74 69%,#1a2350 69.2%,#070c22)}
+#stage.still{background:url(assets/skyline.jpg) 50% 100%/cover}
 #stage canvas{display:block;width:100%;height:100%}
 #tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:#0a1130;font-weight:700;font-size:15px;padding:5px 10px;border-radius:3px;white-space:nowrap;opacity:0}
 
@@ -507,6 +508,6 @@ const fromHash = () => { const id = location.hash.slice(1); if(id === 'all' || C
 addEventListener('hashchange', fromHash);
 render(); fromHash();
 </script>
-<script type="module" src="assets/skyline.js"></script>
+<script type="module" src="assets/skyline.js" onerror="document.getElementById('stage').classList.add('still')"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ const { live, CATEGORIES } = hub, stage = document.getElementById('stage'), tip 
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' }); } catch(e) {}
-if(renderer) build();
+if(renderer) build(); else stage.classList.add('still');
 
 function build(){
 const rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
