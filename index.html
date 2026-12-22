@@ -73,7 +73,7 @@ body.open .sky{padding-top:28px}
 .mail{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 22px}.mail a{font-size:clamp(21px,2.4vw,28px);font-weight:700;color:var(--ink);text-underline-offset:5px;text-decoration-thickness:2px}
 .mail button,.ask a{min-height:44px;padding:0 14px;border:1px solid rgba(195,203,230,.5);border-radius:3px;font-weight:650;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
 .mail button:hover,.ask a:hover{background:var(--ink);color:#0a1130}
-.ask{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 22px}.where{border-top:1px solid var(--rule);padding-top:14px;color:var(--soft)}.where strong{color:var(--ink)}
+.ask{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
 .soon{color:var(--soft);font-size:15px;border-top:1px solid var(--rule);padding-top:14px;margin-top:4px}
 
 .back{margin-top:18px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:3px;font-weight:650}.back:hover{background:#18224f}
@@ -125,7 +125,7 @@ const BASE = "";
 
 /* Shown when someone presses Contact. Each topic opens an email with its own
    subject, so messages from this site are easy to find and label in Gmail. */
-const CONTACT = { email:"arun.vivek@gmail.com", place:"Hong Kong", topics:["Support", "Guidance", "Recommendation", "Something else"] };
+const CONTACT = { email:"arun.vivek@gmail.com", topics:["Support", "Guidance", "Recommendation", "Something else"] };
 
 /* Left to right along the harbour. `color` is the district's neon. */
 const CATEGORIES = [
@@ -486,8 +486,7 @@ function render(){
     const to = t => `mailto:${CONTACT.email}?subject=${encodeURIComponent('[AI Hub] ' + t)}`;
     html = `<h2>Get in touch</h2><p class="about">Have a question, need support or want a recommendation? Email me directly.</p>
       <p class="mail"><a href="${to('Question')}">${CONTACT.email}</a><button type="button" class="copy">Copy address</button></p>
-      <p>Or start an email about:</p><p class="ask">${CONTACT.topics.map(t => `<a href="${to(t)}">${t}</a>`).join('')}</p>
-      <p class="where">Current location: <strong>${CONTACT.place}</strong></p>`;
+      <p>Or start an email about:</p><p class="ask">${CONTACT.topics.map(t => `<a href="${to(t)}">${t}</a>`).join('')}</p>`;
   } else if(hub.active === 'all'){
     shown = live;
     html = '<h2>Everything</h2>' + CATEGORIES.map(c => `<h3 style="--k:${c.color}">${c.label}</h3>` + dir(inCat(c.id))).join('');
