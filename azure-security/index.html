@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure security, one pane</title>
+<meta name="claude:search" content="A single reference page for Microsoft Azure and Microsoft 365 native security controls: identity, network, data, threat, posture and compliance, AI guardrails, model scanning, RAG and MCP attacks, and post-quantum plans. It shows a layered reference architecture with numbered enforcement points, a licence matrix (E3, E5, E7, Entra, Agent 365, Defender for Cloud) and a searchable control catalogue. Like a cloud security architecture cheat sheet or control map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1c,#e8ecf8);--mut:light-dark(#4a5168,#a3abc4);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#cfd7f0,#27305a);--co:#1240e0;--co2:light-dark(#1240e0,#7f9bff);--acc:light-dark(#d4380d,#ff8a5c);--ok:light-dark(#0b7a43,#5fd39a);--card:light-dark(#ffffff,#0f1428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;line-height:1.25}
+a{color:var(--co2)}p{margin:0 0 .8em}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.lede{max-width:70ch;color:var(--mut)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{font-family:"Space Grotesk";font-size:14px;background:var(--zone)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--zone);color:var(--co2);margin:1px 2px 1px 0;white-space:nowrap}
+.tag.pv{color:var(--acc)}.tag.ga{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--co);color:#fff;padding:34px 0 30px}
+.top h1{font-size:clamp(32px,5vw,52px);color:#fff;margin-bottom:.25em}
+.top p{color:#dfe6ff;max-width:78ch;font-size:17px}
+.top .meta{font-size:13.5px;color:#b9c6ff;margin-top:10px}
+nav.wrapnav{background:var(--bg);border-bottom:1px solid var(--line)}
+nav.wrapnav a{color:var(--co2);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;background:var(--zone);white-space:nowrap}
+@media(min-width:900px){nav.wrapnav{position:sticky;top:0;z-index:5}}
+</style>
+<header class="top"><div class="w">
+<h1>Azure security on one pane</h1>
+<p>This page maps every native Microsoft control for identity, network, data, threats, posture, compliance and AI. Each control shows where it is enforced and which licence it needs. In short, protection comes from three layers: identity, the landing-zone network, and the guardrails around AI. Microsoft Defender, Purview and Sentinel watch all three. A control applies only if you hold the right licence and have switched it on.</p>
+<div class="meta">Checked against Microsoft sources on 22 Dec 2026. Each row shows a status: GA (generally available) or Preview. List prices are US dollars and will differ under your agreement.</div>
+</div></header>
+<nav class="wrapnav" aria-label="Sections"><div class="w scroll" style="display:flex;gap:6px;padding:10px clamp(16px,3vw,32px)">
+<a href="#architecture">Architecture</a><a href="#licences">Licences</a><a href="#catalogue">Control catalogue</a><a href="#ai">AI security</a><a href="#rag-mcp">RAG &amp; MCP attacks</a><a href="#leakage">Data leakage</a><a href="#secops">SecOps &amp; Perception</a><a href="#pqc">Post-quantum</a><a href="#landing-zone">CAF · WAF · landing zone</a><a href="#start">Where to start</a><a href="#sources">Sources</a>
+</div></nav>
+
+<style>
+#architecture{border-top:0}
+.arch{display:grid;gap:10px;margin-top:18px}
+.lane{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;align-items:stretch;background:var(--zone);border-radius:12px;padding:12px}
+.lane>b{font-family:"Space Grotesk";font-size:15px;align-self:center;color:var(--co2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;line-height:1.3;flex:1 1 170px}
+.chip small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;margin-right:6px;vertical-align:1px}
+.down{text-align:center;color:var(--mut);font-size:13px;line-height:1}
+.archwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px}
+.gov{background:var(--co);color:#fff;border-radius:12px;padding:14px}
+.gov b{font-family:"Space Grotesk";font-size:16px}
+.gov .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;flex-basis:100%}
+.gov .chip small{color:#cbd6ff}
+@media(max-width:900px){.archwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}}
+.ep{columns:2 340px;column-gap:28px;margin-top:22px;padding:0;list-style:none}
+.ep li{break-inside:avoid;margin:0 0 12px;font-size:15px}
+</style>
+<section id="architecture"><div class="w">
+<h2>Controls are enforced at 12 points on every path</h2>
+<p class="lede">The diagram shows a request travelling from a user or an agent to a model, a tool and the data. Each numbered point is a place where a native control can allow, block or log the request. The blue column on the right is the governance and detection plane, which watches every layer.</p>
+<div class="archwrap">
+<div class="arch">
+ <div class="lane"><b>Who connects</b><div class="chips">
+  <div class="chip">Employees &amp; devices<small>Intune compliance, Defender for Endpoint</small></div>
+  <div class="chip">AI agents<small>Copilot Studio, Foundry, third-party, local</small></div>
+  <div class="chip">Customers &amp; partner APIs<small>B2C / External ID, API keys → OAuth</small></div>
+  <div class="chip">Admins &amp; pipelines<small>PIM, workload identities, GitHub/ADO</small></div></div></div>
+ <div class="down">▼</div>
+ <div class="lane"><b>Identity &amp; access plane</b><div class="chips">
+  <div class="chip"><span class="n">1</span>Entra ID Conditional Access<small>MFA, device, risk, location, token protection</small></div>
+  <div class="chip"><span class="n">2</span>Entra Agent ID + PIM<small>Agent and admin identities, just-in-time access</small></div>
+  <div class="chip"><span class="n">3</span>Global Secure Access<small>Internet Access: secure web and AI gateway; Private Access: ZTNA</small></div></div></div>
+ <div class="down">▼</div>
+ <div class="lane"><b>Edge</b><div class="chips">
+  <div class="chip"><span class="n">4</span>Front Door + WAF<small>OWASP rules, bots, rate limits, hybrid PQ TLS</small></div>
+  <div class="chip">DDoS Protection<small>Network or IP protection tier</small></div></div></div>
+ <div class="down">▼</div>
+ <div class="lane"><b>Hub (connectivity subscription)</b><div class="chips">
+  <div class="chip"><span class="n">5</span>Azure Firewall Premium<small>TLS inspection, IDPS, FQDN/URL egress allow-list</small></div>
+  <div class="chip">Bastion · Private DNS · ExpressRoute/VPN<small>No public RDP/SSH; private name resolution</small></div></div></div>
+ <div class="down">▼</div>
+ <div class="lane"><b>Application landing zone (spoke)</b><div class="chips">
+  <div class="chip"><span class="n">6</span>App Service / AKS / Container Apps<small>Defender for Servers, Containers, App Service</small></div>
+  <div class="chip"><span class="n">7</span>Azure AI Gateway / APIM<small>Entra token check, content safety for models and MCP tools, token limits</small></div>
+  <div class="chip"><span class="n">8</span>Foundry models &amp; agents<small>Guardrails: content filters, Prompt Shields, task adherence</small></div>
+  <div class="chip"><span class="n">9</span>RAG: AI Search + Storage<small>Private endpoints, document-level permissions, malware scanning</small></div>
+  <div class="chip"><span class="n">10</span>MCP servers &amp; tools<small>Behind the gateway, listed in the API Center / Agent 365 registry</small></div>
+  <div class="chip"><span class="n">11</span>Key Vault / Managed HSM<small>Customer-managed keys, secrets, certificates</small></div></div></div>
+</div>
+<aside class="gov"><b>Governance &amp; detection plane</b>
+ <div class="chips" style="margin-top:10px">
+  <div class="chip"><span class="n">12</span>Management groups + Azure Policy<small>Deny, audit, modify, deploy-if-not-exists at every scope</small></div>
+  <div class="chip">Defender for Cloud<small>CSPM, AI security posture (AI-SPM), workload protection, attack paths</small></div>
+  <div class="chip">Purview<small>Labels, DLP, DSPM, insider risk, audit</small></div>
+  <div class="chip">Agent 365<small>Agent registry, policy, agent posture &amp; threat protection</small></div>
+  <div class="chip">Defender XDR + Sentinel<small>Incidents, SIEM, data lake, graph, MCP server</small></div>
+  <div class="chip">Security Copilot + Project Perception<small>Assistive and agentic SOC</small></div></div>
+</aside>
+</div>
+<ol class="ep">
+ <li><span class="n">1</span><b>Conditional Access.</b> This is the main policy point. It decides who gets a token, from which device, at what risk level and with which strength of MFA. Every Azure, Microsoft 365 and Foundry call starts here.</li>
+ <li><span class="n">2</span><b>Agent ID and PIM.</b> Every agent gets its own identity and a named human sponsor. Admin roles are eligible rather than standing, and are activated just in time with approval.</li>
+ <li><span class="n">3</span><b>Secure web and AI gateway.</b> It inspects traffic to public AI apps from managed devices. It can find shadow AI, block prompt injection at the network layer (preview) and block unsanctioned MCP servers.</li>
+ <li><span class="n">4</span><b>Front Door with WAF.</b> It stops web attacks before they reach your apps. Client-to-edge TLS can use hybrid post-quantum key exchange.</li>
+ <li><span class="n">5</span><b>Firewall egress control.</b> Agents and models reach only approved destinations, which limits how far data can be exfiltrated.</li>
+ <li><span class="n">6</span><b>Workload protection.</b> Defender plans scan for vulnerabilities, detect runtime threats and check the container supply chain.</li>
+ <li><span class="n">7</span><b>AI gateway.</b> One controlled path to every model and MCP tool. It validates Entra tokens, runs content safety on prompts and tool traffic, sets token quotas and logs usage.</li>
+ <li><span class="n">8</span><b>Model guardrails.</b> Inputs and outputs are filtered for harm, jailbreaks, indirect injection, protected material and PII. Task adherence flags an agent that drifts off its task.</li>
+ <li><span class="n">9</span><b>Retrieval.</b> Search results are filtered by the user's permissions, so the model sees only what the user may see. Content is scanned before it is indexed.</li>
+ <li><span class="n">10</span><b>Tools.</b> MCP servers sit behind the gateway and use OAuth on behalf of the user, with no token passthrough. Each server is listed in a registry and its version is pinned.</li>
+ <li><span class="n">11</span><b>Keys.</b> Customer-managed keys in an HSM give you control over encryption, the ability to cut off access, and a place to start crypto-agility for post-quantum.</li>
+ <li><span class="n">12</span><b>Policy.</b> Guardrails are set once at the management-group level and inherited everywhere. Examples are no public endpoints, diagnostics on, and Defender plans enabled.</li>
+</ol>
+</div></section>
+
+<style>
+.lic td:not(:first-child),.lic th:not(:first-child){text-align:center}
+.lic td:first-child{font-weight:600}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--mut)}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+.az{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:16px}
+.az div{background:var(--zone);border-radius:10px;padding:12px;font-size:14.5px}
+.az b{display:block;font-family:"Space Grotesk"}
+</style>
+<section id="licences"><div class="w">
+<h2>E5 covers most of it; E7 adds agents and Entra Suite</h2>
+<p class="lede">Microsoft 365 licences are priced per user and cover identity, endpoint, email, SaaS and data security. Azure controls are billed by consumption, per resource, GB or token, whatever Microsoft 365 suite you hold. You need both sides for full coverage.</p>
+<div class="scroll"><table class="lic stack">
+<thead><tr><th>Capability</th><th>Microsoft 365 E3</th><th>Microsoft 365 E5</th><th>Microsoft 365 E7</th><th>Standalone / add-on</th></tr></thead>
+<tbody id="licbody"></tbody></table></div>
+<p class="note">E7 (the "Frontier Suite") became generally available on 1 May 2026. Microsoft describes it as E5 plus Microsoft 365 Copilot, Entra Suite and Agent 365. Prices are US list prices per user per month on annual commitment, from Microsoft's pages. Check your Enterprise Agreement or CSP price.</p>
+<h3 style="margin-top:28px">Azure side: billed by consumption</h3>
+<div class="az" id="azbill"></div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.tools button{font:600 14px Inter;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+.tools input{font:16px Inter;min-height:44px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 240px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cat td:first-child{font-weight:600;min-width:150px}
+#count{font-size:14px;color:var(--mut)}
+</style>
+<section id="catalogue"><div class="w">
+<h2>Control catalogue: what each control does, where it runs and what it needs</h2>
+<p class="lede">The catalogue lists the native controls by domain. Use the buttons to filter by domain, or search by name, threat or licence (for example "E5", "MCP" or "ransomware").</p>
+<div class="tools" role="group" aria-label="Filter controls"><span id="dombtns" style="display:contents"></span><input id="q" type="search" placeholder="Search controls, threats, licences" aria-label="Search controls"><span id="count"></span></div>
+<div class="scroll"><table class="stack" id="cat"><thead><tr><th>Control</th><th>What it does</th><th>Enforced at</th><th>Licence / billing</th><th>Status</th></tr></thead><tbody id="catbody"></tbody></table></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:16px}
+.box{background:var(--zone);border-radius:12px;padding:16px 18px}
+.box ul{margin:.3em 0 0;padding-left:1.1em}.box li{margin:.3em 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:14px 0}
+.flow div{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--co);border-radius:8px;padding:10px;font-size:14px}
+.flow b{display:block;font-family:"Space Grotesk";font-size:15px}
+</style>
+<section id="ai"><div class="w">
+<h2>AI security: models are scanned before release, and every call passes through guardrails</h2>
+<p class="lede">Microsoft secures AI in four layers: the model supply chain, guardrails at runtime, posture and threat protection, and governance of agents. Models in Foundry run as software on Microsoft's own servers. They have no runtime connection back to the model providers, and customer prompts are not used to train shared models.</p>
+<div class="flow">
+ <div><b>1 · Supply chain</b>Catalog scanning (HiddenLayer Model Scanner plus Microsoft checks) and Defender AI model scanning for your own models</div>
+ <div><b>2 · Runtime guardrails</b>Foundry guardrails, Content Safety, Prompt Shields with spotlighting, task adherence</div>
+ <div><b>3 · Gateways</b>Azure AI Gateway / APIM for apps and agents; Entra Internet Access for employees using public AI</div>
+ <div><b>4 · Posture &amp; threat</b>AI-SPM in Defender CSPM, Defender for AI Services, Agent 365 agent protection</div>
+ <div><b>5 · Data &amp; identity</b>Purview DSPM and DLP for AI; Entra Agent ID; Agent 365 registry</div>
+</div>
+<div class="two">
+<div class="box"><h3>How models are scanned for malware (the "hidden layer" question)</h3>
+<ul>
+<li><b>Catalog models.</b> Since May 2024, Azure AI has used <b>HiddenLayer Model Scanner</b> to check third-party and open models before they are added to the curated catalog. The checks cover malware, vulnerabilities, tampering and model integrity, which means analysing the layers, components and tensors.</li>
+<li><b>High-visibility models</b> (DeepSeek R1, for example) also get Microsoft's own pre-release checks: malware analysis, vulnerability assessment, backdoor detection and integrity review. A scanned model is marked on its model card, and customers don't need to do anything.</li>
+<li><b>Your own or imported models.</b> <b>Defender for Cloud AI model security</b> (preview, part of Defender for AI Services) scans model artifacts for embedded malware, unsafe operators (such as pickle code execution) and exposed secrets before they reach production. It is free during preview, but Microsoft says the licensing may change at GA.</li>
+<li><b>Good practice.</b> Prefer the safetensors format, sign and hash model files, keep them in a private registry or storage with Defender for Storage malware scanning, and gate promotion in CI.</li>
+</ul></div>
+<div class="box"><h3>Foundry guardrails (formerly content filters)</h3>
+<ul>
+<li><b>Harm categories:</b> hate, sexual, violence and self-harm, at configurable severity. They apply to both input and output.</li>
+<li><b>Prompt Shields:</b> catch <i>user prompt attacks</i> (jailbreaks) and <i>indirect / document attacks</i> hidden in emails, files, web pages and tool outputs.</li>
+<li><b>Spotlighting</b> (preview): marks where untrusted content came from so the model treats it as data. Microsoft Research reported that it cut indirect-injection success from over 50% to under 2% in GPT tests.</li>
+<li><b>Groundedness</b> (preview), <b>protected material</b> (text and code), <b>PII</b> (preview) and <b>task adherence</b> (preview), which flags agent actions that drift from the assigned task.</li>
+<li>Guided set-up turns on tool-response validation and spotlighting for agents that call tools, and action validation for agents that take actions.</li>
+<li>The same Content Safety checks can also run as an <b>AI Gateway</b> policy, so models that aren't hosted in Foundry and MCP traffic get them too.</li>
+</ul></div>
+<div class="box"><h3>Models available in Foundry</h3>
+<p>Microsoft Foundry Models include OpenAI GPT and reasoning models, Microsoft's Phi and MAI models, Anthropic Claude, Meta Llama, Mistral, DeepSeek, Cohere, NVIDIA, xAI and many open models. <b>Model router</b> (GA) picks a model for each prompt based on cost and quality. Security points to note:</p>
+<ul><li>Use Entra auth and turn off key-based (local) auth. Use managed identity and private endpoints.</li>
+<li>Choose the deployment type (global, data zone or regional) to match your data-residency rules.</li>
+<li>Apply one guardrail policy per risk tier. Don't let each team switch filters off on its own.</li></ul></div>
+<div class="box"><h3>Agent governance</h3>
+<ul>
+<li><b>Entra Agent ID</b> (GA): agents get their own identity types (agent blueprint, agent identity and agent user) with a human sponsor, Conditional Access, lifecycle policies and access packages.</li>
+<li><b>Agent 365</b> (GA 1 May 2026, $15 per user per month or in E7): one registry of Microsoft, third-party and shadow agents, with policy templates and a tools registry. Defender adds posture, threat detection and real-time protection for agents.</li>
+<li>Since <b>1 July 2026</b>, agent-level discovery, posture and threat protection for Foundry and third-party cloud agents <b>need an Agent 365 licence</b>. Defender CSPM still discovers Foundry accounts and projects.</li>
+<li><b>Purview</b>: DSPM shows each agent's data risk. The Purview SDK in Agent Framework labels and protects data inside the agents you build.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.owasp{font-family:"Space Grotesk";font-weight:600;color:var(--acc);white-space:nowrap}
+</style>
+<section id="rag-mcp"><div class="w">
+<h2>RAG and MCP attacks, each matched to a native control</h2>
+<p class="lede">Each row starts with the attack and its OWASP Top 10 for LLM Applications (2025) ID, then the native control that stops it. No single control is enough: combine the gateway, guardrail, identity and data controls.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Attack</th><th>OWASP</th><th>What happens</th><th>Native controls</th></tr></thead><tbody id="attbody"></tbody></table></div>
+<div class="two">
+<div class="box"><h3>Secure RAG pattern on Azure</h3>
+<ul>
+<li><b>Ingest:</b> land documents in private Storage with Defender for Storage malware scanning. Let Purview auto-label them, and exclude items labelled Highly Confidential unless the app is approved for them.</li>
+<li><b>Index:</b> use AI Search with private endpoints and managed identity. Keep each document's ACLs or security groups as fields and filter on them at query time, so a user sees only what they are allowed to see.</li>
+<li><b>Retrieve:</b> pass retrieved chunks as <i>documents</i> so that Prompt Shields document detection and spotlighting can inspect them.</li>
+<li><b>Generate:</b> run groundedness detection and citations, protected material and PII filters on the output, and treat the output as untrusted before rendering it or running it in tools.</li>
+<li><b>Observe:</b> send traces and evaluations to Application Insights, alerts to Defender for AI Services, and audit records to Purview, all flowing into Sentinel.</li>
+</ul></div>
+<div class="box"><h3>Secure MCP pattern on Azure</h3>
+<ul>
+<li>Publish remote MCP servers <b>only through Azure AI Gateway or APIM</b>. Use <code>validate-azure-ad-token</code> inbound and credential manager OAuth outbound.</li>
+<li><b>No token passthrough:</b> the MCP server gets its own audience-scoped token. This prevents confused-deputy attacks.</li>
+<li>Register servers in <b>API Center</b> or the <b>Agent 365 tools registry</b>. Review the tool descriptions, which can be poisoned, and pin versions to prevent rug-pull changes.</li>
+<li>Apply the <b>content safety policy to MCP and A2A traffic</b> (GA, June 2026), along with IP filters and request rate limits.</li>
+<li>On employee devices, use Entra Internet Access to <b>block unsanctioned MCP servers</b> and find shadow AI.</li>
+<li>Give each agent an Agent ID with least-privilege scopes. Require human approval for destructive tools.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="leakage"><div class="w">
+<h2>Sensitive data leakage: find it, label it, block it, then watch for it</h2>
+<p class="lede">Data leaks through three channels: users pasting into AI tools, AI reading data it shouldn't (oversharing), and attackers exfiltrating it. The chain below covers all three.</p>
+<div class="flow">
+ <div><b>Discover</b>Purview DSPM and Data Map for Microsoft 365, Azure and others; Defender CSPM sensitive-data discovery for storage and databases</div>
+ <div><b>Classify</b>Sensitive info types, trainable classifiers, auto-labelling (E5)</div>
+ <div><b>Protect</b>Label encryption, customer-managed keys, private endpoints, no public blob access, SharePoint Advanced Management restricted access</div>
+ <div><b>Prevent</b>DLP for Exchange, SharePoint, OneDrive and Teams, endpoint, browser, network (preview) and Copilot / AI prompts</div>
+ <div><b>Detect</b>Insider Risk, Defender for Cloud Apps sessions, Defender for Storage anomalies, Communication Compliance</div>
+ <div><b>Respond</b>Defender XDR / Sentinel incidents, Data Security Investigations, eDiscovery and audit</div>
+</div>
+<div class="two">
+<div class="box"><h3>Stopping leaks into AI tools</h3><ul>
+<li><b>Endpoint DLP and the Purview browser extension</b>: block or warn when users paste or upload sensitive data to ChatGPT, Gemini and other AI sites.</li>
+<li><b>Network DLP</b> (preview, Entra Internet Access): inspects traffic to AI apps without an agent on the device, but needs TLS inspection.</li>
+<li><b>Defender for Cloud Apps</b>: rates generative AI apps by risk and marks unsanctioned ones, which Defender for Endpoint then blocks.</li>
+<li><b>DSPM one-click policies</b>: ready-made DLP and Insider Risk policies for AI interactions.</li></ul></div>
+<div class="box"><h3>Stopping AI from oversharing</h3><ul>
+<li>Run <b>DSPM data risk assessments</b> before a Copilot or agent rollout. They find widely shared sites holding sensitive files.</li>
+<li><b>DLP for Microsoft 365 Copilot</b>: stops Copilot processing items with chosen labels.</li>
+<li><b>SharePoint Advanced Management</b>: restricted content discovery, site access reviews and reports on sites shared with everyone.</li>
+<li>For custom RAG, use permission-trimmed retrieval in AI Search and leave the most sensitive labels out of indexing.</li></ul></div>
+</div>
+</div></section>
+
+<section id="secops"><div class="w">
+<h2>SecOps: Defender XDR and Sentinel detect, Copilot assists, Perception acts</h2>
+<div class="two">
+<div class="box"><h3>Microsoft Sentinel</h3><ul>
+<li>A cloud SIEM in the Defender portal, billed per GB ingested. The <b>data lake</b> (GA 30 Sep 2025) keeps a cheaper long-term copy of the data.</li>
+<li><b>Sentinel graph</b> (GA 1 Dec 2025) maps relationships between identities, devices and threats.</li>
+<li><b>Sentinel MCP server</b> (GA) lets agents and MCP clients such as Security Copilot, VS Code and Claude query security data in natural language.</li>
+<li>UEBA, AI-generated playbooks (GA May 2026), and over 380 connectors. Agent telemetry can be brought into the data lake for hunting.</li></ul></div>
+<div class="box"><h3>Security Copilot and Project Perception</h3><ul>
+<li><b>Security Copilot</b> is included in Microsoft 365 E5 and E7, with rollout from 18 Nov 2025. Capacity is 400 Security Compute Units (SCUs) per 1,000 users per month, up to 10,000. It runs embedded agents in Defender, Entra, Intune and Purview.</li>
+<li><b>Project Perception</b> (public preview from 3 Aug 2026) is a multi-agent system inside Defender. Red, blue and green agents find exposures, investigate threats and drive fixes, using models including <b>MAI-Cyber-1</b>. A human approves critical actions.</li>
+<li>Microsoft's own summary: Security Copilot is "AI that assists" and Perception is "AI that acts". Perception is pay as you go, billed in SCUs.</li>
+<li>Before you allow automated actions, review the agents' permissions and approval settings.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.tl{margin-top:16px;display:grid;gap:8px}
+.tl div{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px;padding:10px 12px;background:var(--zone);border-radius:9px;font-size:15px}
+.tl b{font-family:"Space Grotesk";color:var(--co2)}
+</style>
+<section id="pqc"><div class="w">
+<h2>Post-quantum: Microsoft moved its target to 2029, and hybrid TLS is live on Azure edges</h2>
+<p class="lede">Microsoft's Quantum Safe Program has three phases. First, foundational libraries (SymCrypt). Second, core infrastructure such as identity and key management. Third, every service and endpoint across Windows, Azure, Microsoft 365 and AI. In August 2025 Microsoft set early adoption by 2029 and full transition by 2033. On 30 June 2026 it brought the plan forward, with the goal of moving products and services to PQC <b>by 2029</b>.</p>
+<div class="tl" id="pqtl"></div>
+<div class="two">
+<div class="box"><h3>Not yet there (as of Dec 2026)</h3><ul>
+<li><b>Key Vault / Managed HSM ML-KEM and ML-DSA keys:</b> no GA announcement found. Key Vault Premium has <b>AES-256 symmetric keys</b> in preview, aligned with CNSA 2.0. AWS KMS and Google Cloud KMS already offer ML-DSA.</li>
+<li><b>Front Door to origin:</b> the hybrid PQ exchange protects only the client-to-edge leg. App Service protection stops at its front end, and outbound calls aren't covered.</li>
+<li><b>Entra token signing and PQ certificates for public TLS:</b> not yet available. These depend on browser and CA standards.</li></ul></div>
+<div class="box"><h3>What an Azure architect should do now</h3><ul>
+<li>Build a <b>crypto inventory</b>: certificates, keys, TLS endpoints, VPN and ExpressRoute encryption, code signing, and vendor HSMs.</li>
+<li>Require <b>TLS 1.3</b> wherever you can, because hybrid ML-KEM needs it. Turn on the Front Door key-exchange policy, and test with <code>openssl s_client -groups X25519MLKEM768</code>.</li>
+<li>Prioritise data that must stay secret for a long time, because of <b>harvest-now, decrypt-later</b> attacks. Use AES-256 and plan key rotation.</li>
+<li>Pilot ML-DSA certificates in <b>AD CS</b> in a lab. Upgrade legacy CSP templates to CNG first, because ML-DSA isn't available in them.</li>
+<li>Ask every vendor, HSM supplier and SaaS provider for their PQC roadmap and dates. Write PQC readiness into new contracts.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.mg{display:grid;gap:8px;margin-top:12px;font-size:14px}
+.mg .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mg span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:center}
+.mg .root{background:var(--co);color:#fff;border-color:var(--co)}
+.pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
+.pill div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}
+.pill b{display:block;font-family:"Space Grotesk"}
+</style>
+<section id="landing-zone"><div class="w">
+<h2>CAF sets out how to adopt; the landing zone puts it in place; WAF checks each workload</h2>
+<p class="lede">The <b>Cloud Adoption Framework (CAF)</b> guides adoption from strategy to operations and has a dedicated AI scenario. An <b>Azure landing zone</b> builds the platform: management groups, policy, networking and identity. The <b>Well-Architected Framework (WAF)</b> reviews each workload against five pillars, and has guidance for AI workloads. The <b>Microsoft cloud security benchmark (MCSB)</b> is the control set that Defender for Cloud scores you against.</p>
+<div class="two">
+<div class="box"><h3>Landing zone management-group hierarchy</h3>
+<div class="mg">
+ <div class="row"><span class="root">Tenant root group</span></div>
+ <div class="row"><span class="root">Organisation (intermediate root)</span></div>
+ <div class="row"><span><b>Platform</b><br>Identity · Management · Connectivity · Security</span><span><b>Landing zones</b><br>Corp (private) · Online (internet-facing) · AI</span></div>
+ <div class="row"><span>Sandbox</span><span>Decommissioned</span></div>
+</div>
+<p style="margin-top:12px;font-size:14.5px">Typical policies inherited from the top: deny public IPs and public network access in Corp, deny RDP and SSH from the internet, deploy diagnostic settings to Log Analytics, enable Defender plans, require private endpoints and private DNS, allowed regions, required tags, and Key Vault soft-delete and purge protection. For AI, add policies for Foundry, AI services and AI Search: disable local auth, require private endpoints and restrict which models can be deployed.</p></div>
+<div class="box"><h3>Landing zone design areas</h3>
+<div class="pill">
+<div><b>Billing &amp; tenant</b>Enterprise Agreement or MCA, tenant design</div><div><b>Identity &amp; access</b>Entra, PIM, break-glass accounts</div><div><b>Resource organisation</b>Management groups, subscriptions, naming</div><div><b>Network topology</b>Hub-and-spoke or Virtual WAN, private DNS</div><div><b>Security</b>Defender, Sentinel, Key Vault</div><div><b>Management</b>Monitor, backup, updates</div><div><b>Governance</b>Policy, cost, tags</div><div><b>Platform automation</b>Bicep / Terraform with Azure Verified Modules, CI/CD</div>
+</div>
+<p style="margin-top:12px;font-size:14.5px"><b>AI Landing Zones</b> (open source, with Bicep, Terraform and portal deployments) add a <b>Foundry landing zone</b> and an <b>AI Gateway landing zone</b>. You can deploy them together or separately. Begin with the <i>Baseline Foundry chat architecture in an Azure landing zone</i>.</p></div>
+<div class="box"><h3>CAF phases</h3>
+<div class="pill"><div><b>Strategy</b>Business outcomes, AI strategy</div><div><b>Plan</b>Skills, estate, adoption plan</div><div><b>Ready</b>Landing zone, AI-ready platform</div><div><b>Adopt</b>Migrate, modernise, build AI</div><div><b>Govern</b>Policy, cost, responsible AI</div><div><b>Secure</b>Zero Trust across the estate</div><div><b>Manage</b>Operations and resilience</div></div></div>
+<div class="box"><h3>WAF pillars, with an AI example for each</h3>
+<div class="pill"><div><b>Security</b>Guardrails, identity, private networking, red teaming</div><div><b>Reliability</b>Model fallback through the gateway, multi-region deployments</div><div><b>Cost optimisation</b>Token quotas, semantic caching, model router</div><div><b>Operational excellence</b>Evaluations, tracing, prompt versioning</div><div><b>Performance efficiency</b>Provisioned throughput, latency SLOs</div></div></div>
+</div>
+</div></section>
+
+<style>
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:16px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--zone);border-radius:10px;padding:12px 14px 12px 52px;position:relative;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font:700 14px "Space Grotesk"}
+</style>
+<section id="start"><div class="w">
+<h2>Where to start: ten moves in priority order</h2>
+<ol class="steps">
+<li><b>Identity first.</b> Use phishing-resistant MFA for admins, block legacy auth, and enforce compliant devices through Conditional Access. Make admin roles eligible in PIM.</li>
+<li><b>Landing zone policy.</b> Use the ALZ accelerator, deny public endpoints in Corp, and deploy diagnostics everywhere.</li>
+<li><b>Turn on Defender for Cloud.</b> Use foundational CSPM everywhere, and Defender CSPM plus workload plans for production subscriptions.</li>
+<li><b>One AI gateway.</b> Send every model and MCP call through Azure AI Gateway or APIM, with Entra auth, content safety and token quotas.</li>
+<li><b>Guardrail baseline.</b> Turn on Prompt Shields (user and document), spotlighting for tool-using agents, and PII and task adherence for agents.</li>
+<li><b>Agents get identities.</b> Give each agent an Agent ID with a sponsor and least privilege, and use the Agent 365 registry to find shadow agents.</li>
+<li><b>Fix oversharing before Copilot.</b> Run DSPM risk assessments and SharePoint Advanced Management reports, then auto-label.</li>
+<li><b>DLP on AI channels.</b> Use endpoint and browser DLP for public AI, and DLP for Copilot to cover labelled content.</li>
+<li><b>Detection.</b> Connect Defender XDR, Defender for Cloud, Purview and AI logs to Sentinel, and set the Defender for AI Services alerts.</li>
+<li><b>PQC readiness.</b> Build a crypto inventory, move to TLS 1.3, turn on the Front Door hybrid PQ policy and ask vendors for their roadmaps.</li>
+</ol>
+</div></section>
+
+<style>
+#sources ul{columns:2 360px;column-gap:28px;padding-left:1.1em;font-size:14.5px}
+#sources li{break-inside:avoid;margin:0 0 7px}
+footer{padding:26px 0 40px;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+<section id="sources"><div class="w">
+<h2>Sources</h2>
+<ul id="srclist"></ul>
+</div></section>
+<footer><div class="w">Compiled by Arun Ponniah · arun-cloudsec.github.io. Feature status and licensing change often: confirm against Microsoft Learn and your agreement before you design or buy. This page is not affiliated with Microsoft.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Y='<span class="yes">✓</span>',N='<span class="no">—</span>';
+const lic=[
+["Entra ID tier","P1","P2","Entra Suite","P1 $7 · P2 $10 · Suite $12"],
+["Conditional Access, MFA, SSO",Y,Y,Y,"In P1 and above"],
+["ID Protection (risk-based access) · PIM",N,Y,Y,"Entra ID P2"],
+["ID Governance (lifecycle workflows, advanced reviews)",N,N,Y,"ID Governance add-on or Suite"],
+["Private Access (ZTNA) · Internet Access (secure web &amp; AI gateway)",N,N,Y,"Standalone or Entra Suite"],
+["Entra Agent ID · Agent 365 (registry, agent security)",N,N,Y,"Agent 365 $15"],
+["Defender for Endpoint","P1","P2","P2","Standalone P1/P2"],
+["Defender for Office 365","EOP only","P2","P2","MDO P1/P2"],
+["Defender for Identity · Defender for Cloud Apps",N,Y,Y,"Standalone"],
+["Purview Information Protection","Manual labels","Auto-labelling","Auto-labelling","Add-ons"],
+["Purview DLP","Exchange, SharePoint, OneDrive","+ Teams, endpoint, Copilot","Same as E5 + agent governance","Some AI DLP is pay as you go"],
+["Purview DSPM, Insider Risk, Communication Compliance",N,Y,Y,"E5 Compliance add-on"],
+["Audit · eDiscovery","Standard","Premium","Premium","E5 Compliance"],
+["Security Copilot",N,"Included","Included","SCUs; overage billed per SCU"],
+["Microsoft 365 Copilot","Add-on","Add-on",Y,"Per-user add-on"],
+["Intune","P1","P1","P1","Intune Suite add-ons"]];
+document.getElementById('licbody').innerHTML=lic.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+
+const az=[
+["Defender for Cloud","Foundational CSPM is free. Defender CSPM, Servers P1/P2, Containers, Storage (plus malware scanning per GB), SQL and open-source databases, Cosmos DB, App Service, Key Vault, Resource Manager, APIs and AI Services (per 1,000 tokens). New Defender Workload Unit pricing model."],
+["Microsoft Sentinel","Billed per GB to the analytics tier, with a cheaper data lake tier. E5 customers get a data grant for some Microsoft 365 log types."],
+["Network security","Azure Firewall (Basic, Standard or Premium; Premium adds IDPS and TLS inspection), DDoS Network or IP Protection, WAF on Front Door Premium or Application Gateway, Bastion."],
+["Keys","Key Vault Standard (software keys) or Premium (HSM-backed), Managed HSM (single-tenant, FIPS 140-3 Level 3), Azure Cloud HSM."],
+["AI","Foundry guardrails come with model deployments. Content Safety is billed per call when used on its own. Azure AI Gateway went GA on 17 Nov 2026; check its pricing page."],
+["Security agents","Project Perception is pay as you go in SCUs. Security Copilot usage beyond the E5 allowance is billed per SCU."]];
+document.getElementById('azbill').innerHTML=az.map(a=>'<div><b>'+a[0]+'</b>'+a[1]+'</div>').join('');
+
+const D={id:"Identity & access",net:"Network",data:"Data security",thr:"Threat protection",pos:"Posture & compliance",ai:"AI security",key:"Keys & crypto",gov:"Governance & DevSecOps"};
+const C=[
+["id","Phishing-resistant MFA","Passkeys, FIDO2, Windows Hello and certificate-based auth; authentication strength in CA","Entra sign-in","Free (security defaults); P1 for CA policies","GA"],
+["id","Conditional Access","If/then policy on user, group, app, device state, location, client and risk; session controls","Token issuance","Entra ID P1 (E3)","GA"],
+["id","Continuous access evaluation · token protection","Near-real-time revocation; tokens bound to the device to stop replay","Token use","Entra ID P1","GA"],
+["id","ID Protection","User and sign-in risk, leaked credentials, risk-based CA and self-remediation","Sign-in","Entra ID P2 (E5)","GA"],
+["id","Privileged Identity Management","Just-in-time Entra and Azure roles with approval, MFA and justification; PIM for app roles (preview)","Role activation","P2 / ID Governance","GA"],
+["id","Access reviews · entitlement management","Recertify access; access packages with separation-of-duties checks","Governance","P2 basic; ID Governance advanced","GA"],
+["id","Lifecycle workflows","Automated joiner, mover and leaver tasks","HR-driven","ID Governance / Entra Suite","GA"],
+["id","Managed identities · Azure RBAC + ABAC","Secretless service auth; least-privilege roles with attribute conditions","Azure Resource Manager / data plane","Free","GA"],
+["id","Workload ID Premium","Conditional Access and risk detection for service principals","App tokens","Workload ID add-on","GA"],
+["id","Entra Agent ID","Agent identities, blueprints, sponsors, lifecycle policies, Conditional Access for agents","Agent tokens","Agent 365 / E7","GA"],
+["id","Private Access","Identity-based ZTNA that replaces VPN, with CA and MFA on private and on-premises apps","GSA client / connectors","Entra Suite or standalone","GA"],
+["id","Internet Access: secure web &amp; AI gateway","Web filtering, threat-intel filtering, shadow AI discovery, block unsanctioned MCP servers, prompt injection protection","GSA client / remote networks","Entra Suite or standalone","GA; prompt shield preview"],
+["id","Defender for Identity","Detects AD, AD CS, ADFS and Entra Connect attacks (Kerberoasting, DCSync and similar)","Domain controllers","E5","GA"],
+["net","NSG · ASG · AVNM admin rules","Subnet and NIC filtering; organisation-wide rules users can't override","VNet","Free (AVNM billed)","GA"],
+["net","Azure Firewall Premium","IDPS, TLS inspection, URL and web categories, FQDN egress allow-lists","Hub VNet","Per hour + GB","GA"],
+["net","WAF (Front Door / Application Gateway)","OWASP core rule set, bot manager, rate limiting, geo-filtering","Edge / regional","Per policy + requests","GA"],
+["net","DDoS Protection","Network-level (L3/L4) DDoS mitigation with telemetry and response support","Public IPs","Network or IP Protection SKU","GA"],
+["net","Private Link · private endpoints","PaaS reached privately; turn off public network access","VNet","Per endpoint + GB","GA"],
+["net","Bastion","Browser-based RDP/SSH with no public IP on VMs","Hub","Per hour","GA"],
+["net","Front Door PQ key-exchange policy","Hybrid ML-KEM groups on client-to-edge TLS 1.3","Edge","Front Door","GA (Nov 2026)"],
+["data","Sensitivity labels","Classify, encrypt, add visual markings; Copilot and agents honour the labels","M365, Office apps, Purview Data Map","Manual E3; auto E5","GA"],
+["data","Data loss prevention","Policies for Exchange, SharePoint, OneDrive, Teams, endpoints, browsers and Copilot prompts and responses","Service / device / AI","E3 basic; E5 full","GA"],
+["data","Network DLP","Inspects files and prompts on their way to AI and SaaS apps","Entra Internet Access","Entra Suite / Internet Access","Preview"],
+["data","DSPM (incl. AI observability)","One view of data risk, oversharing assessments, agent inventory and risk, one-click policies","Purview","E5 (some pay as you go)","GA"],
+["data","Insider Risk Management","Detects risky behaviour such as data theft, departing employees and risky AI use","Purview","E5","GA"],
+["data","SharePoint Advanced Management","Restricted content discovery, site access reviews, oversharing reports","SharePoint","With M365 Copilot or standalone","GA"],
+["data","Defender for Storage","Malware scanning on upload and on demand; sensitive-data threat detection","Blob, Files, ADLS Gen2","Per account + per GB scanned","GA"],
+["data","Encryption with customer-managed keys","Encrypt services with your own keys, with the option to revoke","Storage, SQL, Foundry, AI Search and more","Key Vault / Managed HSM costs","GA"],
+["data","Confidential computing","Confidential VMs, containers and GPUs keep data encrypted while in use","Compute","VM SKUs","GA"],
+["data","Customer Lockbox","Microsoft engineer access to your data needs your approval","M365 / Azure","E5 (M365); Azure needs a paid support plan","GA"],
+["thr","Defender XDR","Combines endpoint, email, identity and cloud app signals into one incident; automatic attack disruption","Defender portal","E5","GA"],
+["thr","Defender for Endpoint","EDR, attack surface reduction, ransomware protection, device isolation","Devices and servers","P1 in E3; P2 in E5","GA"],
+["thr","Defender for Cloud Apps","CASB, session control, app governance, generative AI app catalogue and risk scoring","SaaS","E5","GA"],
+["thr","Defender for Servers / Containers / Databases / App Service / APIs / Resource Manager / Key Vault","Agentless and agent-based threat detection, vulnerability management, file integrity monitoring, container image scanning","Azure, AWS, GCP, Arc","Per resource","GA"],
+["thr","Defender for AI Services","Runtime detection of jailbreaks, data leakage, wallet abuse and suspicious access on AI endpoints; alerts include prompt evidence","Foundry / Azure OpenAI","Per 1,000 tokens","GA"],
+["thr","Agent threat protection","Detection and real-time blocking for agents (Copilot Studio, Foundry, third-party cloud)","Defender / Agent 365","Agent 365 (since 1 Jul 2026)","GA"],
+["thr","Microsoft Sentinel","SIEM, SOAR, UEBA, data lake, graph, MCP server","Defender portal","Per GB","GA"],
+["thr","Security Copilot","Assistive and agentic help in Defender, Entra, Intune and Purview","Portals","Included in E5/E7 (SCU allowance)","GA"],
+["thr","Project Perception","Multi-agent red, blue and green security system with human approval","Defender","Pay as you go (SCU)","Preview"],
+["thr","Defender External Attack Surface Management","Discovers internet-facing assets you may not know about","Internet","Per asset","GA"],
+["pos","Foundational CSPM · Secure Score · MCSB","Free recommendations and asset inventory across Azure, AWS and GCP","Defender for Cloud","Free","GA"],
+["pos","Defender CSPM","Attack-path analysis, cloud security graph, agentless vulnerability scanning, data-aware posture, code-to-cloud mapping","Defender for Cloud","Per billable resource","GA"],
+["pos","AI security posture management","AI bill of materials, AI misconfigurations, internet-exposed AI endpoints, AI attack paths (Azure and AWS)","Defender CSPM","Defender CSPM; agents need Agent 365","GA"],
+["pos","Regulatory compliance dashboard","Maps posture to ISO 27001, PCI DSS, NIST, CIS, SOC 2 and more","Defender for Cloud","MCSB free; other standards with paid plans","GA"],
+["pos","Purview Compliance Manager","Improvement actions and assessments for regulations (GDPR, DORA, EU AI Act, ISO 42001 and more)","Purview","Templates E5 / premium add-on","GA"],
+["pos","Exposure Management","Critical asset map, attack paths and exposure score across Microsoft security signals","Defender","Uses existing Defender licences","GA"],
+["ai","Model catalog scanning","HiddenLayer and Microsoft check models for malware, vulnerabilities, backdoors and integrity before release","Foundry catalog","Free, run by Microsoft","GA"],
+["ai","AI model security scanning","Scans your custom models for embedded malware, unsafe operators and secrets","Defender for AI Services","Included during preview","Preview"],
+["ai","Content filters (harm categories)","Hate, sexual, violence and self-harm detection on input and output at chosen severity","Foundry guardrails","Included with deployments","GA"],
+["ai","Prompt Shields (user + document)","Detects jailbreaks and indirect prompt injection in documents and tool outputs","Foundry / Content Safety / AI Gateway","Included; Content Safety API per call","GA"],
+["ai","Spotlighting","Marks where untrusted content came from to blunt indirect injection","Foundry guardrails","Included","Preview"],
+["ai","Groundedness · PII · task adherence","Hallucination check against sources; PII detection; flags agent drift off task","Foundry guardrails","Included","Preview"],
+["ai","Protected material (text, code)","Detects copyrighted text and public code in outputs","Foundry guardrails","Included","GA"],
+["ai","Azure AI Gateway / APIM AI gateway","Entra auth, content safety for models, MCP and A2A, token limits, semantic cache, fallback, logging","Gateway","AI Gateway (GA 17 Nov 2026) / APIM tier","GA"],
+["ai","Agent 365","Agent registry, map, policy templates, tools registry, shadow agent discovery","Microsoft 365 admin center / Defender","$15 per user / E7","GA"],
+["ai","AI red teaming and evaluations","Automated adversarial probing (PyRIT-based) and safety and quality evaluators before release","Foundry","Foundry usage","Preview"],
+["key","Key Vault (Standard / Premium)","Secrets, keys and certificates; RBAC; soft-delete and purge protection; private endpoints","Platform","Per operation / key","GA"],
+["key","Managed HSM","Single-tenant FIPS 140-3 Level 3 HSM pools; external key management (preview)","Platform","Per HSM pool per hour","GA"],
+["key","Key Vault Premium AES-256 symmetric keys","oct-HSM symmetric keys aligned with CNSA 2.0, a PQ-resilient option","Key Vault Premium","Premium","Preview (Jul 2026)"],
+["key","Windows / .NET PQC","ML-KEM and ML-DSA in CNG and SymCrypt; hybrid ML-KEM in Schannel TLS 1.3; ML-DSA certificates in AD CS","OS / apps","Windows Server 2025, Windows 11, .NET 10","GA"],
+["key","App Service / Functions PQ TLS","Automatic X25519MLKEM768 for TLS 1.3 clients","App Service front end","Included","GA (Nov–Dec 2026)"],
+["gov","Azure Policy","Deny, audit, modify and deployIfNotExists; built-in initiatives (MCSB, ALZ, regulatory)","Azure Resource Manager","Free","GA"],
+["gov","Management groups · Deployment Stacks","Hierarchy for policy and RBAC; deny-assignments protect deployed resources","Tenant","Free","GA"],
+["gov","Azure landing zone accelerator","Ready-made platform built with Bicep or Terraform (Azure Verified Modules)","Platform","Free (you pay for resources)","GA"],
+["gov","DevOps security (Defender for Cloud)","Posture for GitHub, Azure DevOps and GitLab; IaC and secret scanning; code-to-cloud tracing","Pipelines","Foundational free; advanced in Defender CSPM","GA"],
+["gov","GitHub Advanced Security","Code scanning, secret scanning with push protection, dependency review","Repos","Per committer","GA"]];
+const btn=document.getElementById('dombtns');let dom='all';
+btn.innerHTML='<button data-d="all" aria-pressed="true">All</button>'+Object.entries(D).map(([k,v])=>'<button data-d="'+k+'" aria-pressed="false">'+v+'</button>').join('');
+const body=document.getElementById('catbody'),q=document.getElementById('q'),cnt=document.getElementById('count');
+const st=s=>'<span class="tag '+(/Preview/.test(s)&&!/^GA/.test(s)?'pv':'ga')+'">'+esc(s)+'</span>';
+function draw(){const t=q.value.trim().toLowerCase();const rows=C.filter(r=>(dom==='all'||r[0]===dom)&&(!t||r.join(' ').toLowerCase().includes(t)));
+body.innerHTML=rows.map(r=>'<tr><td>'+r[1]+'<br><span class="tag">'+D[r[0]]+'</span></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+st(r[5])+'</td></tr>').join('');cnt.textContent=rows.length+' of '+C.length+' controls'}
+btn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dom=b.dataset.d;btn.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+q.addEventListener('input',draw);draw();
+addEventListener('claude:export',e=>e.detail.setRows('#cat',C.map(r=>({Domain:D[r[0]],Control:r[1].replace(/&amp;/g,'&'),"What it does":r[2],"Enforced at":r[3],"Licence / billing":r[4],Status:r[5]}))));
+
+const att=[
+["Direct prompt injection / jailbreak","LLM01","A user tells the model to ignore its rules or reveal hidden data","Prompt Shields (user) · Internet Access prompt protection · AI Gateway content safety · Defender for AI alerts"],
+["Indirect prompt injection","LLM01","Hidden instructions in a retrieved document, email, web page or tool output take over the agent","Prompt Shields (document) + spotlighting · tool-response validation · task adherence · least-privilege Agent ID"],
+["Oversharing through RAG","LLM02 · LLM08","The index holds data the user shouldn't see, and the model repeats it","Permission-trimmed AI Search queries · Purview labels honoured · DSPM oversharing assessment · SharePoint Advanced Management"],
+["Sensitive data in prompts or outputs","LLM02","Users paste secrets or PII; the model returns PII","Endpoint, browser and network DLP · DLP for Copilot · PII guardrail · Insider Risk"],
+["System prompt leakage","LLM07","Attacker pulls out instructions, keys or business logic","Keep secrets out of prompts (Key Vault + managed identity) · Prompt Shields · output filters"],
+["Data / vector poisoning","LLM04 · LLM08","Malicious content is planted in the corpus or embeddings","Controlled ingestion with approvals · Defender for Storage malware scanning · provenance labels · private index"],
+["Model supply chain (malicious weights, pickle)","LLM03","A downloaded model runs code when loaded or carries a backdoor","Catalog scanning (HiddenLayer + Microsoft) · Defender AI model scanning · safetensors · signed artifacts in private ACR or Storage"],
+["MCP tool poisoning / rug pull","LLM03 · LLM06","A tool description hides instructions, or a server changes after approval","Registry (API Center / Agent 365 tools) · review descriptions · pin versions · gateway content safety on MCP traffic"],
+["Confused deputy / token passthrough","LLM06","An MCP server reuses the client's token to call APIs with too much privilege","AI Gateway validate-azure-ad-token · audience-scoped tokens · credential manager on-behalf-of flow · no passthrough"],
+["Shadow MCP and shadow agents","LLM06","Unapproved local MCP servers and agents reach company data","Entra Internet Access: block unsanctioned MCP · Agent 365 shadow agent discovery · Defender for Cloud Apps"],
+["Excessive agency","LLM06","An agent takes destructive or high-value actions without a check","Agent ID least privilege · PIM / access packages · human approval steps · task adherence · Agent 365 real-time protection"],
+["Improper output handling","LLM05","Model output is run as code, SQL or HTML without checks","Treat output as untrusted: validate, encode, sandbox (Dynamic Sessions / Container Apps), WAF"],
+["Misinformation / hallucination","LLM09","Answers not supported by the sources","Groundedness detection · citations · evaluations in Foundry"],
+["Denial of wallet / unbounded consumption","LLM10","Token floods drive up cost or exhaust capacity","AI Gateway token and request limits · quotas per consumer · budgets and alerts · Defender for AI wallet-abuse alerts"],
+["Exposed AI endpoints and keys","—","Public endpoints with key auth get abused","Disable local auth · private endpoints · AI-SPM attack paths · Azure Policy deny"]];
+document.getElementById('attbody').innerHTML=att.map(a=>'<tr><td><b>'+a[0]+'</b></td><td class="owasp">'+a[1]+'</td><td>'+a[2]+'</td><td>'+a[3]+'</td></tr>').join('');
+
+const tl=[
+["Aug 2025","Quantum Safe Program announced: early adoption by 2029, full transition by 2033."],
+["Nov 2025","ML-KEM and ML-DSA GA in Windows CNG and SymCrypt (Windows 11, Windows Server 2025) and .NET 10."],
+["May 2026","AD CS can issue ML-DSA certificates (Windows Server 2025, KB5087539). Hybrid ML-KEM groups in Schannel on Windows 11, off by default."],
+["30 Jun 2026","Microsoft brings its timeline forward: the goal is to transition products and services to PQC by 2029."],
+["14 Jul 2026","Windows Server 2025 gets hybrid post-quantum key exchange in TLS 1.3 (KB5099536)."],
+["30 Jul 2026","Key Vault Premium AES-256 symmetric keys in public preview, aligned with CNSA 2.0."],
+["Oct 2026","Windows security update adds pure ML-KEM key exchange and ML-DSA authentication in TLS."],
+["5 Nov 2026","Azure Front Door TLS key-exchange policy with post-quantum hybrid groups is GA (client to edge)."],
+["Nov–Dec 2026","App Service and Functions negotiate X25519MLKEM768 automatically with TLS 1.3 clients (GA, rolling out by region)."]];
+document.getElementById('pqtl').innerHTML=tl.map(t=>'<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>').join('');
+
+const src=[
+["Security Copilot inclusion in Microsoft 365 E5/E7","https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion"],
+["Microsoft 365 E3/E5/E7 licence feature overview","https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-license-feature-overview"],
+["Microsoft 365 E7 and Agent 365 now generally available","https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295"],
+["Microsoft Entra pricing","https://www.microsoft.com/en-us/security/business/microsoft-entra-pricing"],
+["Entra Agent ID: what's new","https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id"],
+["Agent ID governance overview","https://learn.microsoft.com/en-nz/Entra/id-governance/agent-id-governance-overview"],
+["Moving agent security to Agent 365","https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/transition-agent-security-to-agent-365"],
+["Defender for Cloud: AI security posture management","https://learn.microsoft.com/azure/defender-for-cloud/ai-security-posture"],
+["Defender for Cloud: AI model security (preview)","https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-model-security"],
+["Defender for Cloud pricing","https://azure.microsoft.com/pricing/details/defender-for-cloud"],
+["HiddenLayer Model Scanner in Azure AI","https://techcommunity.microsoft.com/t5/ai-ai-platform-blog/hiddenlayer-model-scanner-helps-developers-assess-the-security/ba-p/4140576"],
+["Foundry guardrails overview","https://learn.microsoft.com/azure/ai-foundry/guardrails/guardrails-overview"],
+["Prompt Shields in Microsoft Foundry","https://learn.microsoft.com/azure/ai-services/openai/concepts/content-filter-prompt-shields"],
+["Spotlighting in Prompt Shields","https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/-/4458404"],
+["Purview DSPM for AI","https://learn.microsoft.com/ms-my/purview/dspm-for-ai"],
+["Entra secure web and AI gateway","https://techcommunity.microsoft.com/blog/microsoft-entra-blog/securing-the-ai-era-starts-with-identity/4478952"],
+["Prompt Shield in Global Secure Access","https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-ai-prompt-shield"],
+["Secure MCP servers in API Management","https://learn.microsoft.com/azure/api-management/secure-mcp-servers"],
+["New AI gateway capabilities in API Management (MCP/A2A content safety)","https://techcommunity.microsoft.com/blog/integrationsonazureblog/new-ai-gateway-capabilities-in-azure-api-management/4524604"],
+["Azure AI Gateway generally available (InfoQ)","https://infoq.com/news/2026/11/azure-ai-gateway-ga/"],
+["Sentinel data lake GA","https://techcommunity.microsoft.com/blog/microsoft-security-blog/microsoft-sentinel-data-lake-is-now-generally-available/4456342"],
+["Sentinel MCP server GA","https://techcommunity.microsoft.com/blog/microsoft-security-blog/-/4470125"],
+["Project Perception overview","https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-overview"],
+["Rethinking security for the age of AI (Perception)","https://blogs.microsoft.com/2026/07/27/rethinking-security-for-the-age-of-ai/"],
+["Microsoft advances quantum-safe security (30 Jun 2026)","https://microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts"],
+["Quantum-safe security progress (Aug 2025)","https://www.microsoft.com/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/"],
+["PQC APIs GA on Microsoft platforms","https://techcommunity.microsoft.com/blog/microsoft-security-blog/-/4469093"],
+["Windows TLS 1.3 and post-quantum FAQ","https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389"],
+["Preparing for a post-quantum future with TLS in Windows","https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619"],
+["App Service and Functions post-quantum TLS","https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html"],
+["Azure Front Door PQ key exchange policy (Azure update)","https://mc.merill.net/message/AZ577668"],
+["Key Vault Premium symmetric keys preview (Azure update)","https://mc.merill.net/message/AZ566746"],
+["CAF AI scenario: AI Ready","https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/ready"],
+["AI Landing Zones (GitHub)","https://github.com/Azure/AI-Landing-Zones"],
+["Baseline Foundry chat architecture in an Azure landing zone","https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone"],
+["OWASP Top 10 for LLM Applications 2025","https://genai.owasp.org/llm-top-10/"]];
+document.getElementById('srclist').innerHTML=src.map(s=>'<li><a href="'+s[1]+'">'+esc(s[0])+'</a></li>').join('');
+}
+</script>
+</body>
+</html>
