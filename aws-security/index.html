@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS security, one pane</title>
+<meta name="claude:search" content="A single reference page for AWS native security controls: identity, network, data, threat detection, posture and compliance, Bedrock guardrails, AgentCore, RAG and MCP attacks, data perimeters and post-quantum plans. It shows a layered reference architecture with numbered enforcement points, how AWS security is priced, and a searchable control catalogue. Like a cloud security architecture cheat sheet or control map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f17);--ink:light-dark(#0f141c,#e9edf3);--mut:light-dark(#4b5563,#a6afbd);--zone:light-dark(#f2f4f7,#151c28);--line:light-dark(#d5dbe3,#2a3446);--co:#161e2d;--co2:light-dark(#b45309,#ffb24d);--acc:light-dark(#c2410c,#ff9a4d);--ok:light-dark(#0b7a43,#5fd39a);--card:light-dark(#ffffff,#101724);--or:#ff9900}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;line-height:1.25}
+a{color:var(--co2)}p{margin:0 0 .8em}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.lede{max-width:70ch;color:var(--mut)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{font-family:"Space Grotesk";font-size:14px;background:var(--zone)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--zone);color:var(--co2);margin:1px 2px 1px 0;white-space:nowrap}
+.tag.pv{color:var(--acc)}.tag.ga{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--co);color:#fff;padding:34px 0 30px;border-bottom:6px solid var(--or)}
+.top h1{font-size:clamp(32px,5vw,52px);color:#fff;margin-bottom:.25em}
+.top p{color:#d8dee8;max-width:78ch;font-size:17px}
+.top .meta{font-size:13.5px;color:#aab4c4;margin-top:10px}
+nav.wrapnav{background:var(--bg);border-bottom:1px solid var(--line)}
+nav.wrapnav a{color:var(--ink);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;background:var(--zone);white-space:nowrap}
+@media(min-width:900px){nav.wrapnav{position:sticky;top:0;z-index:5}}
+</style>
+<header class="top"><div class="w">
+<h1>AWS security on one pane</h1>
+<p>This page maps every native AWS control for identity, network, data, threats, posture, compliance and AI, with where each one is enforced and how it is billed. AWS protection rests on three things: <b>organisation-wide guardrails</b> (SCPs, RCPs and declarative policies), a <b>data perimeter</b> that allows only your identities, your resources and your networks, and the <b>Bedrock and AgentCore controls</b> around AI. Security Hub, GuardDuty and CloudTrail watch everything. Unlike Microsoft 365, there are no per-user suites: almost everything is billed by usage.</p>
+<div class="meta">Checked against AWS sources on 22 Dec 2026. Each row shows a status: GA (generally available) or Preview. Prices change; check AWS pricing pages.</div>
+</div></header>
+<nav class="wrapnav" aria-label="Sections"><div class="w scroll" style="display:flex;gap:6px;padding:10px clamp(16px,3vw,32px)">
+<a href="#architecture">Architecture</a><a href="#pricing">How it's billed</a><a href="#catalogue">Control catalogue</a><a href="#ai">AI security</a><a href="#rag-mcp">RAG &amp; MCP attacks</a><a href="#leakage">Data leakage &amp; perimeter</a><a href="#secops">SecOps &amp; Continuum</a><a href="#pqc">Post-quantum</a><a href="#landing-zone">CAF · Well-Architected · landing zone</a><a href="#azure">AWS vs Azure</a><a href="#start">Where to start</a><a href="#sources">Sources</a>
+</div></nav>
+
+<style>
+#architecture{border-top:0}
+.arch{display:grid;gap:10px;margin-top:18px}
+.lane{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;align-items:stretch;background:var(--zone);border-radius:12px;padding:12px}
+.lane>b{font-family:"Space Grotesk";font-size:15px;align-self:center;color:var(--co2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;line-height:1.3;flex:1 1 170px}
+.chip small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;margin-right:6px;vertical-align:1px}
+.down{text-align:center;color:var(--mut);font-size:13px;line-height:1}
+.archwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px}
+.gov{background:var(--co);color:#fff;border-radius:12px;padding:14px;border-top:5px solid var(--or)}
+.gov b{font-family:"Space Grotesk";font-size:16px}
+.gov .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff;flex-basis:100%}
+.gov .chip small{color:#c3ccd9}
+@media(max-width:900px){.archwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}}
+.ep{columns:2 340px;column-gap:28px;margin-top:22px;padding:0;list-style:none}
+.ep li{break-inside:avoid;margin:0 0 12px;font-size:15px}
+</style>
+<section id="architecture"><div class="w">
+<h2>Controls are enforced at 12 points on every path</h2>
+<p class="lede">The diagram follows a request from a person or an agent through to a model, a tool and the data. Each numbered point is where a native AWS control can allow, block or log it. The dark column is the organisation's governance and detection plane, which sees every account.</p>
+<div class="archwrap">
+<div class="arch">
+ <div class="lane"><b>Who connects</b><div class="chips">
+  <div class="chip">Workforce<small>Federated from Entra ID, Okta or another IdP</small></div>
+  <div class="chip">AI agents<small>AgentCore, Bedrock Agents, Strands, third-party</small></div>
+  <div class="chip">Customers &amp; partners<small>Cognito, API Gateway, CloudFront</small></div>
+  <div class="chip">Workloads &amp; pipelines<small>IAM roles, Roles Anywhere, OIDC from CI</small></div></div></div>
+ <div class="down">▼</div>
+ <div class="lane"><b>Identity &amp; access plane</b><div class="chips">
+  <div class="chip"><span class="n">1</span>IAM Identity Center<small>SSO, MFA, permission sets, ABAC, short-lived credentials</small></div>
+  <div class="chip"><span class="n">2</span>Agent identity<small>AgentCore Identity (GA); IAM for agents (preview)</small></div>
+  <div class="chip"><span class="n">3</span>Verified Access<small>VPN-less access with identity and device checks</small></div></div></div>
+ <div class="down">▼</div>
+ <div class="lane"><b>Edge</b><div class="chips">
+  <div class="chip"><span class="n">4</span>CloudFront + AWS WAF<small>Managed rules, Bot Control, rate limits; PQ TLS rolling out</small></div>
+  <div class="chip">Shield Standard / Advanced<small>DDoS protection; Advanced adds response team and cost protection</small></div></div></div>
+ <div class="down">▼</div>
+ <div class="lane"><b>Network account (inspection VPC)</b><div class="chips">
+  <div class="chip"><span class="n">5</span>Network Firewall + DNS Firewall<small>IPS, TLS inspection, domain allow-lists for egress</small></div>
+  <div class="chip">Transit Gateway · VPC endpoints<small>Private access to AWS services, endpoint policies</small></div></div></div>
+ <div class="down">▼</div>
+ <div class="lane"><b>Workload account</b><div class="chips">
+  <div class="chip"><span class="n">6</span>EC2 / EKS / ECS / Lambda<small>GuardDuty Runtime, Inspector, security groups</small></div>
+  <div class="chip"><span class="n">7</span>AgentCore Gateway + Policy<small>MCP endpoint, inbound OAuth, Cedar rules on every tool call</small></div>
+  <div class="chip"><span class="n">8</span>Bedrock models + Guardrails<small>Content, prompt attack, PII, grounding, Automated Reasoning</small></div>
+  <div class="chip"><span class="n">9</span>RAG: Knowledge Bases<small>S3, S3 Vectors or OpenSearch; metadata filters; Macie</small></div>
+  <div class="chip"><span class="n">10</span>MCP servers &amp; tools<small>Behind the Gateway; Greenlight rules (preview)</small></div>
+  <div class="chip"><span class="n">11</span>KMS · CloudHSM · Secrets Manager<small>Customer-managed keys, key policies, rotation</small></div></div></div>
+</div>
+<aside class="gov"><b>Governance &amp; detection plane</b>
+ <div class="chips" style="margin-top:10px">
+  <div class="chip"><span class="n">12</span>Organizations: SCP · RCP · declarative policies<small>Applied by Control Tower and LZA to every OU and account</small></div>
+  <div class="chip">Security Hub<small>CSPM, exposures, AI inventory, correlation across services</small></div>
+  <div class="chip">GuardDuty<small>Threats, Extended Threat Detection, AI Protection</small></div>
+  <div class="chip">IAM Access Analyzer<small>External, internal and unused access</small></div>
+  <div class="chip">CloudTrail · Security Lake · Detective<small>Audit, OCSF data lake, investigation</small></div>
+  <div class="chip">Config · Audit Manager · Artifact<small>Configuration history, evidence, reports</small></div>
+  <div class="chip">AWS Continuum<small>Agentic pen testing, threat modelling, code and supply chain</small></div></div>
+</aside>
+</div>
+<ol class="ep">
+ <li><span class="n">1</span><b>Identity Center.</b> People get temporary role credentials through permission sets, never long-lived IAM user keys. MFA and session length are set here or in your IdP.</li>
+ <li><span class="n">2</span><b>Agent identity.</b> AgentCore Identity handles agent sign-in and stores OAuth tokens for outbound calls. IAM for agents (preview, Dec 2026) gives each agent and sub-agent its own verifiable identity with short-lived credentials.</li>
+ <li><span class="n">3</span><b>Verified Access.</b> Internal apps are reached without a VPN; every request is checked against identity and device posture.</li>
+ <li><span class="n">4</span><b>Edge.</b> WAF and Shield stop web attacks and floods before they reach origins. CloudFront is rolling out hybrid post-quantum key exchange with clients.</li>
+ <li><span class="n">5</span><b>Egress control.</b> Network Firewall and DNS Firewall let agents and workloads reach only approved domains, which limits exfiltration.</li>
+ <li><span class="n">6</span><b>Workload protection.</b> GuardDuty watches runtime and API activity; Inspector finds vulnerable packages, code and container images.</li>
+ <li><span class="n">7</span><b>Agent gateway.</b> AgentCore Gateway turns APIs and Lambda functions into MCP tools. Policy (GA Mar 2026) checks each tool call against Cedar rules, outside the agent's code.</li>
+ <li><span class="n">8</span><b>Model guardrails.</b> Bedrock Guardrails filter inputs and outputs. The ApplyGuardrail API also covers models hosted outside Bedrock.</li>
+ <li><span class="n">9</span><b>Retrieval.</b> Knowledge Bases filter results by metadata such as group or tenant, so the model sees only permitted chunks.</li>
+ <li><span class="n">10</span><b>Tools.</b> MCP servers sit behind the Gateway with scoped outbound credentials (IAM role, OAuth or API key). Greenlight (preview) enforces written rules on agent actions using automated reasoning.</li>
+ <li><span class="n">11</span><b>Keys.</b> Key policies decide who can decrypt. Revoking a key cuts off access to every copy of the data.</li>
+ <li><span class="n">12</span><b>Organisation guardrails.</b> SCPs cap what your identities can do, RCPs cap who can reach your resources, and declarative policies fix service settings (for example, VPC Block Public Access) at the control plane.</li>
+</ol>
+</div></section>
+
+<style>
+.az{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:16px}
+.az div{background:var(--zone);border-radius:10px;padding:12px;font-size:14.5px}
+.az b{display:block;font-family:"Space Grotesk"}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}
+.plans div{border:1px solid var(--line);border-top:5px solid var(--or);border-radius:10px;padding:14px;background:var(--card);font-size:15px}
+.plans b{font-family:"Space Grotesk";font-size:18px;display:block;margin-bottom:4px}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+</style>
+<section id="pricing"><div class="w">
+<h2>No E5 here: AWS security is pay-as-you-go, now grouped under Security Hub plans</h2>
+<p class="lede">AWS has no per-user security suites. The core guardrails (IAM, Organizations policies, Identity Center, Shield Standard, Artifact) cost nothing. Detection and posture services are billed per resource, event, GB or token. Since Dec 2025 you can buy the main ones together through Security Hub.</p>
+<div class="plans">
+ <div><b>Security Hub Essentials</b>Billed per resource unit per month. Covers posture management (CSPM), vulnerability management through Inspector, threat detection through GuardDuty, identity analysis, risk analytics and the AI inventory, across AWS and Azure. 30-day free trial.</div>
+ <div><b>Add-ons</b>Deeper coverage you switch on where needed, such as extra GuardDuty protection plans and Inspector code security. Billed outside the Essentials unit.</div>
+ <div><b>Security Hub Extended</b>Curated partner products bought through AWS on one bill: endpoint, identity, email, network, data, browser, cloud and AI. As of May 2026 there were 21 partner solutions in 9 categories.</div>
+</div>
+<h3 style="margin-top:28px">What each part costs (by type)</h3>
+<div class="az" id="azbill"></div>
+<p class="note">Workforce identity usually stays in your existing IdP (Entra ID or Okta) and is federated into Identity Center, so the per-user identity cost sits with that IdP, not AWS.</p>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.tools button{font:600 14px Inter;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+.tools input{font:16px Inter;min-height:44px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 240px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cat td:first-child{font-weight:600;min-width:150px}
+#count{font-size:14px;color:var(--mut)}
+</style>
+<section id="catalogue"><div class="w">
+<h2>Control catalogue: what each control does, where it runs and how it's billed</h2>
+<p class="lede">Filter by domain, or search by name, threat or keyword (for example "Cedar", "ransomware", "MCP" or "free").</p>
+<div class="tools" role="group" aria-label="Filter controls"><span id="dombtns" style="display:contents"></span><input id="q" type="search" placeholder="Search controls, threats, billing" aria-label="Search controls"><span id="count"></span></div>
+<div class="scroll"><table class="stack" id="cat"><thead><tr><th>Control</th><th>What it does</th><th>Enforced at</th><th>Billing</th><th>Status</th></tr></thead><tbody id="catbody"></tbody></table></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:16px}
+.box{background:var(--zone);border-radius:12px;padding:16px 18px}
+.box ul{margin:.3em 0 0;padding-left:1.1em}.box li{margin:.3em 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:14px 0}
+.flow div{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--or);border-radius:8px;padding:10px;font-size:14px}
+.flow b{display:block;font-family:"Space Grotesk";font-size:15px}
+</style>
+<section id="ai"><div class="w">
+<h2>AI security: isolated model accounts, guardrails on every call, and policy outside the agent</h2>
+<p class="lede">AWS secures AI in five layers. Bedrock runs each provider's model in an AWS-owned deployment account the provider cannot reach. Guardrails filter what goes in and out. AgentCore keeps identity and tool policy outside the agent's code. Security Hub and GuardDuty find and watch AI assets. Continuum tests and inventories agents.</p>
+<div class="flow">
+ <div><b>1 · Model isolation</b>Deployment account per provider; prompts and outputs not shared with providers or used for training</div>
+ <div><b>2 · Guardrails</b>Content and prompt-attack filters, denied topics, PII, grounding, Automated Reasoning, code domain</div>
+ <div><b>3 · Agent controls</b>AgentCore Identity, Gateway, Policy (Cedar), Runtime session isolation; Greenlight (preview)</div>
+ <div><b>4 · Posture &amp; threat</b>Security Hub AI inventory and AI best-practice standard; GuardDuty AI Protection</div>
+ <div><b>5 · Test &amp; supply chain</b>Continuum pen testing, threat modelling, agents and supply chain (preview); AgentCore Evaluations</div>
+</div>
+<div class="two">
+<div class="box"><h3>Is the model safe? How AWS handles model supply chain</h3>
+<ul>
+<li><b>Hosted models.</b> In each Region, Bedrock has one model deployment account per model provider, owned and run by the Bedrock team. Providers have no access to it, so they cannot see logs, prompts or completions, and model calls stay on the AWS network.</li>
+<li><b>No published HiddenLayer-style scan.</b> Unlike Azure's catalog scanning, I found no AWS statement describing malware or backdoor scanning of Bedrock catalog models. AWS's protection is isolation: models run as software in locked-down accounts.</li>
+<li><b>Your own models.</b> Custom Model Import takes Hugging Face <b>safetensors</b> weights, a format that can't carry the pickle code-execution payloads. For other formats, and for SageMaker, scan with a partner tool (for example Protect AI Guardian) in your pipeline before promotion.</li>
+<li><b>Supply chain.</b> Continuum for software supply chain (preview, re:Invent 2026) detects and blocks malicious open-source packages, agent skills and MCP servers. Inspector's SBOM now finds inference endpoints, models and agents on EC2 and in ECR images.</li>
+<li><b>Data-sharing models.</b> Some newer models require data retention or sharing with the provider. Use Bedrock's data retention mode and an SCP to enforce zero data retention where your policy demands it.</li>
+</ul></div>
+<div class="box"><h3>Bedrock Guardrails: the six safeguards</h3>
+<ul>
+<li><b>Content filters:</b> hate, insults, sexual, violence and misconduct, for text and images, at adjustable strength.</li>
+<li><b>Prompt attack:</b> jailbreaks, prompt injection and prompt leakage (leakage detection needs the Standard tier).</li>
+<li><b>Denied topics</b> and <b>word filters</b> (including profanity and custom word lists).</li>
+<li><b>Sensitive information filters:</b> block or mask PII and custom regex in prompts and responses.</li>
+<li><b>Contextual grounding:</b> checks answers against the retrieved source and the question.</li>
+<li><b>Automated Reasoning checks:</b> validate answers against rules you define using formal logic, with an explanation for each decision.</li>
+<li><b>Code domain:</b> the filters also cover comments, variables, function names and string literals.</li>
+<li><b>Cross-account safeguards</b> enforce one guardrail across every account in the organisation. The <b>ApplyGuardrail API</b> works with any model, including OpenAI and Gemini hosted elsewhere.</li>
+</ul></div>
+<div class="box"><h3>AgentCore: the agent control plane</h3>
+<ul>
+<li><b>Runtime</b> runs each agent session in its own isolated environment.</li>
+<li><b>Identity</b> handles inbound auth and stores outbound OAuth tokens and API keys, and can reference existing Secrets Manager secrets.</li>
+<li><b>Gateway</b> exposes APIs, Lambda functions and MCP servers as MCP tools, with inbound OAuth (Cognito, Okta, Auth0 or your IdP) and scoped outbound credentials. Its semantic search means agents see only relevant tools, not the full list.</li>
+<li><b>Policy</b> (GA 3 Mar 2026) checks each tool call against <b>Cedar</b> rules written in plain language or as code. Since 17 Jun 2026 a policy can also call Bedrock Guardrails.</li>
+<li><b>Observability</b> logs every policy decision. <b>Evaluations</b> (GA 31 Mar 2026) score agent quality before and after release.</li>
+</ul></div>
+<div class="box"><h3>Agent governance announced at re:Invent 2026 (preview)</h3>
+<ul>
+<li><b>IAM for agents:</b> a distinct identity for each agent and sub-agent, built on your existing roles and policies, with short-lived credentials. <b>IAM Credential Broker</b> gets agents credentials for external services.</li>
+<li><b>AWS Greenlight:</b> you write the rules an agent must follow in natural language; automated reasoning checks them for conflicts and enforces them outside the agent.</li>
+<li><b>Continuum for agents:</b> finds shadow agents across AWS, Azure and Google Cloud, maps each agent's model, frameworks and data access, and flags permissions broader than its purpose.</li>
+<li>Treat these as previews: pilot them, but keep AgentCore Policy, IAM least privilege and human approval as your production controls.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.owasp{font-family:"Space Grotesk";font-weight:600;color:var(--acc);white-space:nowrap}
+</style>
+<section id="rag-mcp"><div class="w">
+<h2>RAG and MCP attacks, each matched to an AWS control</h2>
+<p class="lede">Each row gives the attack, its OWASP Top 10 for LLM Applications (2025) ID, and the AWS controls that stop it. Combine guardrail, identity, policy and data controls; none of them is enough alone.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Attack</th><th>OWASP</th><th>What happens</th><th>AWS controls</th></tr></thead><tbody id="attbody"></tbody></table></div>
+<div class="two">
+<div class="box"><h3>Secure RAG pattern on AWS</h3>
+<ul>
+<li><b>Ingest:</b> land documents in a private S3 bucket with Block Public Access, KMS encryption and GuardDuty Malware Protection for S3. Run Macie to find sensitive data before indexing.</li>
+<li><b>Index:</b> use Bedrock Knowledge Bases with S3 Vectors or OpenSearch Serverless behind VPC endpoints. Store group, tenant and classification as metadata.</li>
+<li><b>Retrieve:</b> apply metadata filters from the caller's identity on every query, so a user only gets chunks they may see.</li>
+<li><b>Generate:</b> attach a guardrail with prompt attack, PII masking and contextual grounding; treat the output as untrusted before rendering or running it.</li>
+<li><b>Observe:</b> turn on model invocation logging (to an encrypted bucket), CloudTrail data events and GuardDuty AI Protection; send findings to Security Hub.</li>
+</ul></div>
+<div class="box"><h3>Secure MCP pattern on AWS</h3>
+<ul>
+<li>Publish tools <b>only through AgentCore Gateway</b>, with inbound OAuth tied to your IdP and approved client IDs and audiences.</li>
+<li>Give each target its own <b>scoped outbound credential</b>: an IAM role for Lambda and Smithy targets, OAuth or an API key for OpenAPI targets. No token passthrough.</li>
+<li>Write <b>AgentCore Policy</b> rules in Cedar on OAuth claims and tool inputs, for example "only finance roles may call refund, and only under $500".</li>
+<li>Use <b>Gateway interceptors</b> to filter which tools each caller can list and call.</li>
+<li>Use the <b>AWS-managed remote MCP servers</b> (AWS, EKS, ECS, SageMaker) rather than community copies, and control them with IAM and network perimeter conditions.</li>
+<li>Scan third-party MCP servers and agent skills with <b>Continuum for software supply chain</b> (preview), and pin versions.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="leakage"><div class="w">
+<h2>Data leakage: build a data perimeter, then find, encrypt and watch the data</h2>
+<p class="lede">AWS's signature pattern is the <b>data perimeter</b>: only trusted identities can reach trusted resources, and only from expected networks. It is built from SCPs, RCPs and VPC endpoint policies using conditions such as <code>aws:PrincipalOrgID</code>, <code>aws:ResourceOrgID</code> and <code>aws:SourceVpce</code>. AWS has no native endpoint or email DLP like Microsoft Purview; that comes from Purview, a partner, or Security Hub Extended.</p>
+<div class="flow">
+ <div><b>Perimeter</b>SCPs (your identities), RCPs (your resources), VPC endpoint policies (your networks), declarative policies</div>
+ <div><b>Discover</b>Macie for S3; Security Hub AI inventory; Config resource inventory</div>
+ <div><b>Protect</b>KMS keys and key policies, S3 Block Public Access, Object Lock, Lake Formation permissions</div>
+ <div><b>Prevent</b>Guardrails PII masking; Network Firewall and DNS Firewall egress control; zero data retention mode for AI</div>
+ <div><b>Detect</b>GuardDuty S3 and exfiltration findings, IAM Access Analyzer external and internal access</div>
+ <div><b>Respond</b>Security Incident Response, Detective, CloudTrail Lake, Security Lake</div>
+</div>
+<div class="two">
+<div class="box"><h3>Stopping leaks through AI</h3><ul>
+<li>Mask PII with <b>Guardrails sensitive information filters</b> on both prompts and responses.</li>
+<li>Keep model invocation logs in an encrypted bucket with tight access, because they contain prompts.</li>
+<li>Reach Bedrock through <b>PrivateLink</b> and restrict it with a VPC endpoint policy.</li>
+<li>Use SCPs to deny model access you haven't approved, cross-Region inference you don't allow, and models that need data sharing.</li></ul></div>
+<div class="box"><h3>Stopping AI oversharing</h3><ul>
+<li>Run Macie on source buckets before you index them; leave out or redact the most sensitive classes.</li>
+<li>Filter Knowledge Base queries on metadata taken from the caller's identity, not from the prompt.</li>
+<li>Use IAM Access Analyzer <b>internal access</b> findings to see which roles can read the index and source data.</li>
+<li>For Microsoft 365 data, Purview remains the place to fix oversharing; AWS has no equivalent.</li></ul></div>
+</div>
+</div></section>
+
+<section id="secops"><div class="w">
+<h2>SecOps: GuardDuty detects, Security Hub correlates, Continuum tests and fixes</h2>
+<div class="two">
+<div class="box"><h3>Detection and response</h3><ul>
+<li><b>Security Hub</b> (re-launched, GA 2 Dec 2025) correlates findings from CSPM, Inspector, Macie and GuardDuty into <b>exposures</b>, ranked by risk, in near real time.</li>
+<li><b>GuardDuty Extended Threat Detection</b> links weak signals into multi-stage attack sequences. It is on by default at no extra cost and covers more as you enable more plans.</li>
+<li><b>GuardDuty AI Protection</b> (14 Jul 2026) watches Bedrock, AgentCore and SageMaker for unusual invocations, cost-harvesting (token and GPU abuse) and prompt injection seen by Guardrails. Since Sep 2026 its findings feed attack sequences.</li>
+<li><b>Security Lake</b> stores logs in OCSF format for your SIEM; <b>Detective</b> builds investigation graphs; <b>Security Incident Response</b> gives you AWS's incident team.</li></ul></div>
+<div class="box"><h3>AWS Continuum (agentic security)</h3><ul>
+<li>Launched 17 Jun 2026. It absorbed <b>AWS Security Agent</b>, whose penetration testing had gone GA on 31 Mar 2026.</li>
+<li>Continuum finds, ranks, proves (in an isolated sandbox) and fixes vulnerabilities within guardrails you set, with rollback.</li>
+<li>At re:Invent 2026: penetration testing and threat modelling reached GA; software supply chain entered preview; Continuum for threats and Continuum for agents were added.</li>
+<li>It works across AWS, Azure, Google Cloud and on-premises. It is the nearest AWS match to Microsoft's Project Perception.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.tl{margin-top:16px;display:grid;gap:8px}
+.tl div{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px;padding:10px 12px;background:var(--zone);border-radius:9px;font-size:15px}
+.tl b{font-family:"Space Grotesk";color:var(--co2)}
+</style>
+<section id="pqc"><div class="w">
+<h2>Post-quantum: hybrid key exchange is nearly everywhere; PQ certificates come by end of 2027</h2>
+<p class="lede">AWS's plan puts confidentiality first, to stop harvest-now-decrypt-later, using hybrid ML-KEM key exchange in TLS, then signatures and roots of trust with ML-DSA. Its foundation is AWS-LC, a FIPS 140-3 validated library, and s2n-tls. On 16 Dec 2026 AWS said about 90% of services already support PQ key exchange on public endpoints, with the rest due by <b>March 2027</b>.</p>
+<div class="tl" id="pqtl"></div>
+<div class="two">
+<div class="box"><h3>What you must do (shared responsibility)</h3><ul>
+<li>AWS endpoints prefer hybrid PQ automatically, but your <b>clients must be up to date</b>: current AWS SDKs, CLI and browsers.</li>
+<li>On resources you own, apply the PQ TLS policies yourself: <b>ALB and NLB listeners</b> (and API Gateway where offered) are opt-in.</li>
+<li>Use the TLS key-exchange fields in <b>CloudTrail</b> and ELB connection logs to find clients still using classical key exchange.</li>
+<li>Pilot <b>ML-DSA</b> in KMS and Private CA for code signing and internal PKI.</li></ul></div>
+<div class="box"><h3>Compared with Azure</h3><ul>
+<li>AWS is ahead on <b>PQ keys</b>: KMS, Private CA and CloudHSM already offer ML-DSA, and KMS supports ML-KEM. Azure Key Vault had no GA ML-KEM or ML-DSA keys as of Dec 2026.</li>
+<li>Both offer hybrid PQ TLS on major service endpoints; Azure Front Door is GA, and AWS lists CloudFront as rolling out.</li>
+<li>Neither yet issues PQ certificates for public websites; that depends on browser and CA standards (including Merkle Tree Certificates).</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.mg{display:grid;gap:8px;margin-top:12px;font-size:14px}
+.mg .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mg span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:center}
+.mg .root{background:var(--co);color:#fff;border-color:var(--co)}
+.pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
+.pill div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}
+.pill b{display:block;font-family:"Space Grotesk"}
+</style>
+<section id="landing-zone"><div class="w">
+<h2>CAF says how to adopt; Control Tower and LZA build the landing zone; Well-Architected checks each workload</h2>
+<p class="lede">The <b>AWS Cloud Adoption Framework (CAF)</b> organises adoption into six perspectives, one of which is Security. <b>Control Tower</b> sets up the multi-account landing zone, and the <b>Landing Zone Accelerator (LZA)</b> adds deeper, compliance-ready configuration on top. The <b>Security Reference Architecture (SRA)</b> shows which security service goes in which account, with a separate AI security edition. The <b>Well-Architected Framework</b> reviews workloads against six pillars, with Generative AI and Agentic AI lenses.</p>
+<div class="two">
+<div class="box"><h3>Recommended organisation structure</h3>
+<div class="mg">
+ <div class="row"><span class="root">Management account (Organizations, billing, Control Tower)</span></div>
+ <div class="row"><span><b>Security OU</b><br>Log Archive · Security Tooling (delegated admin)</span><span><b>Infrastructure OU</b><br>Network · Shared Services</span></div>
+ <div class="row"><span><b>Workloads OU</b><br>Prod · Non-prod · AI platform</span><span><b>Sandbox</b></span><span><b>Suspended</b></span></div>
+</div>
+<p style="margin-top:12px;font-size:14.5px">Typical guardrails: deny leaving the organisation, deny disabling CloudTrail, GuardDuty or Config, deny unapproved Regions, deny root user actions, enforce IMDSv2 and S3 Block Public Access, and RCPs that block access from outside the organisation. For AI accounts, add SCPs that allow only approved Bedrock models, require a guardrail, block unapproved cross-Region inference and enforce the data retention mode.</p></div>
+<div class="box"><h3>CAF Security perspective: nine capabilities</h3>
+<div class="pill">
+<div><b>Security governance</b></div><div><b>Security assurance</b></div><div><b>Identity &amp; access</b></div><div><b>Threat detection</b></div><div><b>Vulnerability management</b></div><div><b>Infrastructure protection</b></div><div><b>Data protection</b></div><div><b>Application security</b></div><div><b>Incident response</b></div>
+</div>
+<p style="margin-top:12px;font-size:14.5px">The other CAF perspectives are Business, People, Governance, Platform and Operations.</p></div>
+<div class="box"><h3>Landing zone building blocks</h3>
+<div class="pill"><div><b>Control Tower</b>Accounts, OUs, preventive, detective and proactive controls</div><div><b>LZA</b>YAML-driven config on top of Control Tower; Universal Configuration baseline and Compliance Workbook</div><div><b>SRA</b>Core architecture (Dec 2025) and AI security edition (refreshed Nov 2026)</div><div><b>Bedrock baseline</b>Reference architecture for Bedrock inside an LZA landing zone, with a central AI network account</div></div></div>
+<div class="box"><h3>Well-Architected pillars, with an AI example for each</h3>
+<div class="pill"><div><b>Security</b>Guardrails, least privilege, data perimeter</div><div><b>Reliability</b>Cross-Region inference, quotas, fallback models</div><div><b>Cost optimisation</b>Token budgets, model choice, prompt caching</div><div><b>Operational excellence</b>Evaluations, invocation logging, tracing</div><div><b>Performance efficiency</b>Provisioned throughput, latency targets</div><div><b>Sustainability</b>Right-size models and GPU use</div></div></div>
+</div>
+</div></section>
+
+<section id="azure"><div class="w">
+<h2>AWS and Azure side by side</h2>
+<p class="lede">The same job is done by these native services in each cloud. Use it when you design for both or move between them.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>AWS</th><th>Azure / Microsoft</th></tr></thead><tbody id="mapbody"></tbody></table></div>
+</div></section>
+
+<style>
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:16px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--zone);border-radius:10px;padding:12px 14px 12px 52px;position:relative;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font:700 14px "Space Grotesk"}
+</style>
+<section id="start"><div class="w">
+<h2>Where to start: ten moves in priority order</h2>
+<ol class="steps">
+<li><b>Lock down root and identity.</b> Centralise root access, remove root credentials from member accounts, federate people through Identity Center, and remove IAM user keys.</li>
+<li><b>Landing zone.</b> Deploy Control Tower, add LZA for compliance baselines, and set delegated admin in a Security Tooling account.</li>
+<li><b>Organisation guardrails.</b> SCPs for identities, RCPs for resources, declarative policies for VPC and EC2 settings.</li>
+<li><b>Turn on Security Hub Essentials</b> org-wide, with GuardDuty and Inspector in every account and Region.</li>
+<li><b>Data perimeter.</b> Restrict access to your organisation's identities, resources and VPC endpoints.</li>
+<li><b>Guardrail baseline for AI.</b> One org-wide guardrail with prompt attack, PII masking and grounding; SCPs that allow only approved models.</li>
+<li><b>Agents behind the Gateway.</b> Every tool through AgentCore Gateway with Cedar policies; give each agent its own identity.</li>
+<li><b>Watch AI.</b> Enable GuardDuty AI Protection, the AI Security Best Practices standard and the AI inventory.</li>
+<li><b>Logs.</b> Organisation CloudTrail to Log Archive, invocation logging, and Security Lake for your SIEM.</li>
+<li><b>PQC readiness.</b> Update SDKs and clients, apply PQ TLS policies to load balancers, and pilot ML-DSA in KMS and Private CA.</li>
+</ol>
+</div></section>
+
+<style>
+#sources ul{columns:2 360px;column-gap:28px;padding-left:1.1em;font-size:14.5px}
+#sources li{break-inside:avoid;margin:0 0 7px}
+footer{padding:26px 0 40px;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+<section id="sources"><div class="w">
+<h2>Sources</h2>
+<ul id="srclist"></ul>
+</div></section>
+<footer><div class="w">Compiled by Arun Ponniah · arun-cloudsec.github.io. Features and pricing change often: confirm against AWS documentation before you design or buy. Preview features are marked and may change. This page is not affiliated with Amazon Web Services.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const az=[
+["Free guardrails","IAM, Identity Center, Organizations policies (SCP, RCP, declarative), Control Tower controls, Shield Standard, Artifact, VPC Block Public Access, IAM Access Analyzer external access."],
+["Detection","GuardDuty by events and GB analysed, with extra protection plans (S3, EKS, runtime, malware, RDS, Lambda, AI). Extended Threat Detection at no extra cost. Detective by data ingested."],
+["Posture & compliance","Security Hub CSPM per check, Config per item recorded and rule evaluation, Audit Manager per assessment, Access Analyzer internal and unused access per resource or role."],
+["Data","Macie per bucket and GB scanned, KMS per key and request, CloudHSM per HSM hour, Secrets Manager per secret."],
+["Network","AWS WAF per web ACL, rule and request; Network Firewall per endpoint hour and GB; Shield Advanced as a monthly subscription per organisation."],
+["AI","Bedrock Guardrails per text unit by safeguard; AgentCore by usage, including Policy evaluations; GuardDuty AI Protection (30-day trial)."]];
+document.getElementById('azbill').innerHTML=az.map(a=>'<div><b>'+a[0]+'</b>'+a[1]+'</div>').join('');
+
+const D={id:"Identity & access",net:"Network",data:"Data protection",thr:"Threat detection",pos:"Posture & compliance",ai:"AI security",gov:"Governance & DevSecOps"};
+const C=[
+["id","IAM Identity Center","Workforce SSO with permission sets, MFA, ABAC and trusted identity propagation; temporary credentials","Sign-in / STS","Free","GA"],
+["id","IAM roles and policies","Least-privilege roles, permission boundaries, session policies, condition keys","Every API call","Free","GA"],
+["id","Centralised root access","Remove root credentials from member accounts; run privileged root tasks centrally","Organizations","Free","GA"],
+["id","IAM Access Analyzer: external access","Uses automated reasoning to find resources shared outside your account or organisation","Resource policies","Free","GA"],
+["id","IAM Access Analyzer: internal and unused access","Which roles inside the organisation can reach critical resources; unused roles, keys and permissions","SCP + RCP + identity policies","Per resource / role monitored","GA"],
+["id","Access Analyzer policy checks","Validate policies against grammar, best practice and your own standards in CI","Pipelines","Per check","GA"],
+["id","IAM Roles Anywhere","X.509 certificates give on-premises workloads temporary AWS credentials","STS","Free","GA"],
+["id","Amazon Cognito","Customer sign-in, MFA, federation, threat protection","Apps","Per monthly active user","GA"],
+["id","Amazon Verified Permissions","Fine-grained app authorisation with Cedar policies","App","Per authorisation request","GA"],
+["id","AWS Verified Access","VPN-less access to internal apps with identity and device checks","Edge","Per app hour + GB","GA"],
+["id","AgentCore Identity","Agent inbound auth; outbound OAuth token and API key vault; Secrets Manager references","Agent","Usage","GA"],
+["id","IAM for agents · IAM Credential Broker","Distinct identity per agent and sub-agent; short-lived credentials; credentials for external services","STS / IAM","Preview","Preview"],
+["net","Security groups · NACLs · VPC Block Public Access","Instance and subnet filtering; block internet access to VPCs centrally","VPC","Free","GA"],
+["net","AWS Network Firewall","Stateful IPS, TLS inspection, domain and URL filtering","Inspection VPC","Per endpoint hour + GB","GA"],
+["net","Route 53 Resolver DNS Firewall","Blocks DNS to malicious or unapproved domains, a common exfiltration path","VPC resolver","Per domain list + query","GA"],
+["net","AWS WAF","Managed rule groups, Bot Control, account takeover and fraud prevention, rate limits","CloudFront, ALB, API Gateway, AppSync","Per web ACL, rule and request","GA"],
+["net","AWS Shield","Standard: automatic L3/L4 DDoS protection. Advanced: response team, L7 help, cost protection","Edge","Standard free; Advanced subscription","GA"],
+["net","AWS Firewall Manager","Central policies for WAF, security groups, Network Firewall and DNS Firewall","Organization","Per policy per Region","GA"],
+["net","PrivateLink · VPC endpoint policies","Private access to AWS services; endpoint policies form part of the data perimeter","VPC","Per endpoint hour + GB","GA"],
+["net","VPC Lattice","Service-to-service networking with IAM auth policies","Service network","Per service + request","GA"],
+["net","Load balancer PQ TLS policies","Hybrid ML-KEM key exchange on ALB and NLB listeners (opt-in)","ELB","Included","GA"],
+["data","AWS KMS","Customer-managed keys, key policies, grants, multi-Region keys; ML-DSA and ML-KEM","All encrypting services","Per key per month + requests","GA"],
+["data","AWS CloudHSM","Single-tenant FIPS-validated HSMs under your control; ML-DSA signatures","VPC","Per HSM hour","GA"],
+["data","Secrets Manager","Store and rotate secrets; agents and Lambda fetch them over PQ TLS","Apps","Per secret + API calls","GA"],
+["data","ACM · AWS Private CA","Public and private certificates; Private CA can issue ML-DSA certificates","TLS / PKI","Public certs free; Private CA per CA","GA"],
+["data","Amazon Macie","Automated sensitive-data discovery and classification in S3","S3","Per bucket + GB inspected","GA"],
+["data","S3 Block Public Access · Object Lock","Stop public exposure; write-once retention for records and ransomware recovery","S3","Free / storage","GA"],
+["data","Data perimeter (SCP + RCP + endpoint policies)","Only your identities, on your resources, from your networks","Organization / VPC","Free","GA"],
+["data","Lake Formation","Row, column and tag-based access to data lakes","Analytics","Free (pay underlying)","GA"],
+["data","AWS Backup vault lock · air-gapped vault","Immutable, logically isolated backups; GuardDuty malware scan of backups","Backup","Per GB","GA"],
+["data","Nitro System · Nitro Enclaves","No operator access to instance memory; isolated enclaves for sensitive processing","EC2","Included","GA"],
+["thr","Amazon GuardDuty","Threat detection from CloudTrail, VPC Flow, DNS, S3, EKS, runtime, RDS and Lambda activity","Account / Region","Per event and GB, per plan","GA"],
+["thr","GuardDuty Extended Threat Detection","Links signals into multi-stage attack sequences (credential theft, privilege escalation, exfiltration)","GuardDuty","No extra cost","GA"],
+["thr","GuardDuty Malware Protection","Scans EBS volumes, S3 uploads and AWS Backup data for malware","EC2 / S3 / Backup","Per GB scanned","GA"],
+["thr","GuardDuty AI Protection","Unusual model calls, cost harvesting and prompt injection on Bedrock, AgentCore and SageMaker","AI services","Paid; 30-day trial","GA (Jul 2026)"],
+["thr","Amazon Inspector","Vulnerabilities in EC2, ECR images and Lambda; code security; SBOM including AI components","Workloads / repos","Per resource and scan","GA"],
+["thr","AWS Security Hub","Correlates findings into ranked exposures; dashboards, trends, automation, ticketing","Organization","Essentials per resource unit","GA"],
+["thr","Amazon Detective","Investigation graphs and finding groups across logs","Organization","Per GB ingested","GA"],
+["thr","Amazon Security Lake","Central OCSF security data lake for any SIEM","Organization","Per GB normalised + S3","GA"],
+["thr","AWS CloudTrail · CloudTrail Lake","API audit trail; data events; SQL queries over events; TLS key-exchange fields","Organization","One management trail free; data events paid","GA"],
+["thr","AWS Security Incident Response","Triage, containment help and 24/7 access to the AWS incident response team","Organization","Subscription","GA"],
+["thr","AWS Continuum","Agentic pen testing, threat modelling, code vulnerabilities; supply chain, threats and agents","Apps / pipelines / org","Usage","GA + preview parts"],
+["pos","Security Hub CSPM","Automated checks against AWS Foundational Best Practices, CIS, PCI DSS, NIST 800-53 and more","Accounts","Per check (in Essentials)","GA"],
+["pos","AI Security Best Practices standard","31 automated controls for Bedrock, AgentCore and SageMaker (network isolation, encryption, KMS, VPC placement, authorisation)","Security Hub CSPM","Per check","GA (Jun 2026)"],
+["pos","Security Hub AI inventory","Finds managed AI resources, self-hosted models and agents (via Inspector SBOM) and outbound calls to external AI APIs (via GuardDuty DNS)","Security Hub","Included in Essentials","GA (Jul 2026)"],
+["pos","AWS Config · conformance packs","Configuration history, rules and packs mapped to frameworks; auto-remediation","Accounts","Per item recorded + evaluation","GA"],
+["pos","Control Tower controls","Preventive (SCP/RCP), detective (Config) and proactive (CloudFormation hooks) controls by framework","OUs","Free (pay underlying)","GA"],
+["pos","AWS Audit Manager","Collects evidence continuously and maps it to frameworks","Accounts","Per resource assessment","GA"],
+["pos","AWS Artifact","AWS compliance reports (SOC, ISO, PCI) and agreements","Portal","Free","GA"],
+["pos","Trusted Advisor","Security, cost and resilience checks","Accounts","Full checks need Business support or higher","GA"],
+["ai","Bedrock model isolation","Deployment account per provider; providers can't see logs or prompts; data not used to train","Bedrock","Included","GA"],
+["ai","Guardrails: content and prompt attack","Hate, insults, sexual, violence, misconduct; jailbreak, injection, prompt leakage","Bedrock / ApplyGuardrail","Per text unit","GA"],
+["ai","Guardrails: denied topics · word filters","Block subjects and words your policy forbids","Bedrock","Per text unit","GA"],
+["ai","Guardrails: sensitive information","Block or mask PII and custom regex in inputs and outputs","Bedrock","Per text unit","GA"],
+["ai","Guardrails: contextual grounding","Flags answers not supported by the source or not relevant to the question","Bedrock","Per text unit","GA"],
+["ai","Guardrails: Automated Reasoning checks","Validates answers against your rules with formal logic and explains each decision","Bedrock","Per text unit","GA"],
+["ai","Cross-account guardrails","Enforce one guardrail across every account in the organisation","Organization","Included","GA"],
+["ai","Zero data retention mode","Account setting that blocks models which need data retention or sharing; enforce with SCP","Bedrock","Included","GA"],
+["ai","AgentCore Gateway","MCP endpoint for APIs, Lambda and MCP servers; inbound OAuth; scoped outbound credentials; semantic tool search; interceptors","Agent → tools","Usage","GA"],
+["ai","AgentCore Policy","Cedar rules on every tool call, outside agent code; can call Bedrock Guardrails","Gateway","Per policy evaluation","GA (Mar 2026)"],
+["ai","AgentCore Runtime · Observability · Evaluations","Isolated agent sessions, VPC egress, tracing, quality and safety evaluations","Agent","Usage","GA"],
+["ai","AWS Greenlight","Natural-language rules for agents, checked by automated reasoning and enforced outside the agent","Agent actions","Preview","Preview"],
+["ai","Continuum for agents · software supply chain","Shadow agent inventory across clouds; blocks malicious packages, agent skills and MCP servers","Org / pipelines","Preview","Preview"],
+["ai","SageMaker AI isolation","Network isolation, VPC-only notebooks and endpoints, KMS, Model Monitor","SageMaker","Included","GA"],
+["gov","AWS Organizations policies","SCPs, RCPs, declarative policies, tag and backup policies","Organization","Free","GA"],
+["gov","Control Tower · Landing Zone Accelerator","Account factory, OUs, controls; LZA adds compliance baselines as YAML","Organization","Free (pay underlying)","GA"],
+["gov","CloudFormation Guard · hooks","Policy-as-code checks on templates before deployment","Pipelines","Free / hooks per invocation","GA"],
+["gov","IAM Policy Autopilot","Open-source tool that drafts least-privilege policies from code","Developer","Free","GA"]];
+const btn=document.getElementById('dombtns');let dom='all';
+btn.innerHTML='<button data-d="all" aria-pressed="true">All</button>'+Object.entries(D).map(([k,v])=>'<button data-d="'+k+'" aria-pressed="false">'+v+'</button>').join('');
+const body=document.getElementById('catbody'),q=document.getElementById('q'),cnt=document.getElementById('count');
+const st=s=>'<span class="tag '+(/Preview|preview/.test(s)&&!/^GA/.test(s)?'pv':'ga')+'">'+esc(s)+'</span>';
+function draw(){const t=q.value.trim().toLowerCase();const rows=C.filter(r=>(dom==='all'||r[0]===dom)&&(!t||r.join(' ').toLowerCase().includes(t)));
+body.innerHTML=rows.map(r=>'<tr><td>'+esc(r[1])+'<br><span class="tag">'+esc(D[r[0]])+'</span></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td>'+st(r[5])+'</td></tr>').join('');cnt.textContent=rows.length+' of '+C.length+' controls'}
+btn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dom=b.dataset.d;btn.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+q.addEventListener('input',draw);draw();
+addEventListener('claude:export',e=>e.detail.setRows('#cat',C.map(r=>({Domain:D[r[0]],Control:r[1],"What it does":r[2],"Enforced at":r[3],Billing:r[4],Status:r[5]}))));
+
+const att=[
+["Direct prompt injection / jailbreak","LLM01","A user tells the model to ignore its rules or reveal hidden data","Guardrails prompt attack filter · GuardDuty AI Protection · AgentCore Policy limits what a hijacked agent can do"],
+["Indirect prompt injection","LLM01","Hidden instructions in a retrieved document, web page or tool output take over the agent","Guardrails prompt attack on retrieved content and tool results · Policy on every tool call · least-privilege tool credentials"],
+["Oversharing through RAG","LLM02 · LLM08","The index holds data the user shouldn't see","Knowledge Base metadata filters from caller identity · Macie before indexing · Access Analyzer internal access"],
+["Sensitive data in prompts or outputs","LLM02","PII or secrets go into or come out of the model","Guardrails PII masking · invocation logs encrypted and restricted · zero data retention mode"],
+["System prompt leakage","LLM07","Attacker extracts instructions, keys or business logic","Guardrails prompt leakage detection (Standard tier) · secrets in Secrets Manager, not prompts"],
+["Data / vector poisoning","LLM04 · LLM08","Malicious content is planted in the corpus","Controlled ingestion pipeline · GuardDuty Malware Protection for S3 · S3 Object Lock and versioning · write access only for the pipeline role"],
+["Model supply chain","LLM03","Imported weights run code when loaded or hide a backdoor","safetensors for Custom Model Import · partner model scanning in CI · Inspector SBOM · Continuum supply chain (preview)"],
+["MCP tool poisoning / rug pull","LLM03 · LLM06","A tool description hides instructions, or a server changes after approval","Tools only via AgentCore Gateway · interceptors · version pinning · Continuum blocks malicious MCP servers and skills (preview)"],
+["Confused deputy / token passthrough","LLM06","An MCP server reuses the caller's token with too much privilege","Gateway inbound OAuth with approved audiences · separate scoped outbound credential per target · Cedar rules on claims"],
+["Shadow agents and shadow AI","LLM06","Unregistered agents or calls to outside AI APIs","Security Hub AI inventory (incl. external AI endpoints via GuardDuty DNS) · Continuum for agents · SCPs on model access"],
+["Excessive agency","LLM06","An agent takes destructive or high-value actions unchecked","AgentCore Policy · IAM least privilege and permission boundaries · Greenlight (preview) · human approval for high-risk tools"],
+["Improper output handling","LLM05","Model output run as code, SQL or HTML without checks","Treat output as untrusted · Guardrails code domain · sandboxed execution (AgentCore Code Interpreter) · WAF"],
+["Misinformation / hallucination","LLM09","Answers not supported by sources or rules","Contextual grounding · Automated Reasoning checks · AgentCore Evaluations"],
+["Denial of wallet / unbounded consumption","LLM10","Token floods or GPU abuse drive up cost","Bedrock quotas · application rate limits · Budgets and anomaly alerts · GuardDuty AI Protection cost-harvesting findings"],
+["Exposed AI endpoints and keys","—","Public endpoints or long-lived keys get abused","VPC endpoints + endpoint policies · no IAM user keys · AI Security Best Practices standard · data perimeter RCPs"]];
+document.getElementById('attbody').innerHTML=att.map(a=>'<tr><td><b>'+esc(a[0])+'</b></td><td class="owasp">'+esc(a[1])+'</td><td>'+esc(a[2])+'</td><td>'+esc(a[3])+'</td></tr>').join('');
+
+const tl=[
+["2025","Hybrid ML-KEM key exchange deployed on KMS, ACM and Secrets Manager endpoints; KMS adds ML-DSA signing keys."],
+["2026","CRYSTALS-Kyber (the pre-standard version) removed from AWS endpoints in favour of ML-KEM."],
+["By Dec 2026","Hybrid PQ TLS on S3 endpoints, with CloudFront (client to edge) rolling out; opt-in PQ TLS policies for ALB and NLB; PQ SFTP in Transfer Family; ML-KEM for Site-to-Site and Client VPN tunnels."],
+["By Dec 2026","Private CA issues ML-DSA certificates; CloudHSM supports ML-DSA; KMS supports ML-KEM."],
+["16 Dec 2026","About 90% of services support PQ key exchange on public endpoints. CloudTrail and ELB logs record the key exchange used."],
+["Mar 2027","Target: PQ key exchange on all public endpoints and protocols (TLS, IPsec, SSH)."],
+["Early 2027","ACM test infrastructure for Merkle Tree Certificates; cross-industry PQ certificate interoperability demo in the first half of 2027."],
+["31 Dec 2027","Target for ACM to issue post-quantum certificates, aligned with browser timelines."]];
+document.getElementById('pqtl').innerHTML=tl.map(t=>'<div><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div>').join('');
+
+const map=[
+["Workforce SSO","IAM Identity Center (federated)","Entra ID + Conditional Access"],
+["Privileged access","Permission sets, centralised root, session policies","PIM"],
+["Org-wide guardrails","SCP, RCP, declarative policies","Management groups + Azure Policy"],
+["Landing zone","Control Tower + LZA","Azure landing zone accelerator"],
+["Posture","Security Hub CSPM","Defender CSPM / Secure Score"],
+["Correlation / attack paths","Security Hub exposures","Defender CSPM attack paths, Exposure Management"],
+["Threat detection","GuardDuty","Defender for Cloud plans + Defender XDR"],
+["SIEM / data lake","Security Lake (+ your SIEM)","Microsoft Sentinel"],
+["Vulnerabilities","Inspector","Defender for Servers / Containers"],
+["Sensitive data discovery","Macie","Purview DSPM + Defender CSPM data posture"],
+["Keys","KMS, CloudHSM","Key Vault, Managed HSM, Cloud HSM"],
+["Model guardrails","Bedrock Guardrails","Foundry guardrails / Content Safety"],
+["Agent tool gateway","AgentCore Gateway + Policy (Cedar)","Azure AI Gateway / APIM"],
+["Agent identity","AgentCore Identity; IAM for agents (preview)","Entra Agent ID"],
+["Agent inventory","Security Hub AI inventory; Continuum for agents","Agent 365 registry"],
+["AI threat detection","GuardDuty AI Protection","Defender for AI Services; Agent 365"],
+["Agentic security ops","AWS Continuum","Project Perception + Security Copilot"],
+["Endpoint / email DLP","Not native (partner or Purview)","Purview DLP, Defender for Endpoint"]];
+document.getElementById('mapbody').innerHTML=map.map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i?'':'<b>')+esc(c)+(i?'':'</b>')+'</td>').join('')+'</tr>').join('');
+
+const src=[
+["AWS Security Hub now generally available (Dec 2025)","https://aws.amazon.com/about-aws/whats-new/2025/12/security-hub-near-real-time-risk-analytics"],
+["AWS Security Hub pricing","https://aws.amazon.com/security-hub/pricing/"],
+["Security Hub Extended","https://aws.amazon.com/blogs/aws/aws-security-hub-extended-offers-full-stack-enterprise-security-with-curated-partner-solutions"],
+["Security Hub AI inventory (Jul 2026)","https://aws.amazon.com/about-aws/whats-new/2026/07/aws-security-hub-ai/"],
+["Security Hub CSPM AI Security Best Practices standard (Jun 2026)","https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-cspm-ai-security/"],
+["GuardDuty AI Protection (Jul 2026)","https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-guardduty-ai-protection-aws/"],
+["GuardDuty Extended Threat Detection","https://aws.amazon.com/blogs/aws/introducing-amazon-guardduty-extended-threat-detection-aiml-attack-sequence-identification-for-enhanced-cloud-security"],
+["Amazon Bedrock Guardrails","https://aws.amazon.com/bedrock/guardrails/"],
+["Guardrails components (docs)","https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html"],
+["Guardrails code domain support","https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-code-domain.html"],
+["Bedrock data protection","https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"],
+["Does Bedrock share data with model providers?","https://repost.aws/knowledge-center/amazon-bedrock-model-data-use"],
+["Enforce zero data retention on Bedrock","https://aws.amazon.com/blogs/security/enforce-zero-data-retention-on-amazon-bedrock-with-bedrock-projects-and-service-control-policies/"],
+["Bedrock Custom Model Import","https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html"],
+["Policy in AgentCore GA (Mar 2026)","https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available"],
+["AgentCore supports Bedrock Guardrails in policy (Jun 2026)","https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"],
+["AgentCore Gateway (docs)","https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"],
+["Agentic AI Lens: implement tool authorization","https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec02-bp01.html"],
+["Introducing AWS Continuum (Jun 2026)","https://aws.amazon.com/about-aws/whats-new/2026/06/aws-continuum/"],
+["AWS Continuum expands at re:Invent 2026 (SiliconANGLE)","https://siliconangle.com/?p=856144"],
+["AWS Security Agent pen testing GA (Mar 2026)","https://aws.amazon.com/about-aws/whats-new/2026/03/aws-security-agent-ondemand-penetration"],
+["IAM for agents and Greenlight (Security Boulevard)","https://securityboulevard.com/2026/12/aws-reinvent-recap-agent-ready-iam-is-the-urgent-need/"],
+["IAM Access Analyzer internal access","https://aws.amazon.com/blogs/aws/verify-internal-access-to-critical-aws-resources-with-new-iam-access-analyzer-capabilities"],
+["SCPs, RCPs and declarative policies (SRA)","https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/organizations-security.html"],
+["Accelerating PQC migration on AWS (Dec 2026)","https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"],
+["AWS post-quantum cryptography","https://aws.amazon.com/security/post-quantum-cryptography"],
+["ML-KEM PQ TLS in KMS, ACM and Secrets Manager","https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager"],
+["AWS SRA – AI security","https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/introduction.html"],
+["Control Tower and Landing Zone Accelerator","https://docs.aws.amazon.com/controltower/latest/userguide/about-lza.html"],
+["Bedrock baseline architecture in an AWS landing zone","https://aws.amazon.com/blogs/architecture/amazon-bedrock-baseline-architecture-in-an-aws-landing-zone"],
+["OWASP Top 10 for LLM Applications 2025","https://genai.owasp.org/llm-top-10/"]];
+document.getElementById('srclist').innerHTML=src.map(s=>'<li><a href="'+s[1]+'">'+esc(s[0])+'</a></li>').join('');
+}
+</script>
+</body>
+</html>
