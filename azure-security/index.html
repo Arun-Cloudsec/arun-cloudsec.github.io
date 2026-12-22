@@ -24,10 +24,12 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left
 .tag.pv{color:var(--acc)}.tag.ga{color:var(--ok)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
+.xbar{background:var(--co);border-bottom:1px solid rgba(255,255,255,.14)}.xbar .w{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:6px clamp(16px,3vw,32px);font-size:14px}.xbar a{color:#fff;text-decoration:none;font-weight:600;padding:8px 0;border-bottom:2px solid transparent}.xbar a:hover{border-bottom-color:rgba(255,255,255,.6)}.xbar a[aria-current]{border-bottom-color:var(--or,#fff)}.xbar span{color:rgba(255,255,255,.65)}.xbar .home{margin-right:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<nav class="xbar" aria-label="Portal"><div class="w"><a class="home" href="https://arun-cloudsec.github.io/">← Hub</a><span>Cloud security maps:</span><a href="https://arun-cloudsec.github.io/azure-security/" aria-current="page">Azure</a><a href="https://arun-cloudsec.github.io/aws-security/">AWS</a><a href="https://arun-cloudsec.github.io/gcp-security/">Google Cloud</a><a href="https://arun-cloudsec.github.io/oci-security/">Oracle Cloud</a><a href="https://arun-cloudsec.github.io/alibaba-security/">Alibaba Cloud</a></div></nav>
 
 <style>
 .top{background:var(--co);color:#fff;padding:34px 0 30px}
@@ -366,7 +368,7 @@ footer{padding:26px 0 40px;font-size:13.5px;color:var(--mut);border-top:1px soli
 <h2>Sources</h2>
 <ul id="srclist"></ul>
 </div></section>
-<footer><div class="w">Compiled by Arun Ponniah · arun-cloudsec.github.io. Feature status and licensing change often: confirm against Microsoft Learn and your agreement before you design or buy. This page is not affiliated with Microsoft.</div></footer>
+<footer><div class="w"><a href="https://arun-cloudsec.github.io/">← Back to the hub</a> · Compiled by Arun Ponniah · arun-cloudsec.github.io. Feature status and licensing change often: confirm against Microsoft Learn and your agreement before you design or buy. This page is not affiliated with Microsoft.</div></footer>
 
 <script>
 {
