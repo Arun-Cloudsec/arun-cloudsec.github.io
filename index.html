@@ -41,8 +41,9 @@ h1 button{font:inherit;letter-spacing:inherit;text-align:start;line-height:inher
 .find{position:fixed;top:28px;right:var(--g);display:flex;gap:10px}
 #q{width:250px;height:46px;border:1px solid rgba(255,246,234,.55);background:rgba(10,17,48,.72);border-radius:3px;padding:0 14px;font-size:16px}
 #q::placeholder{color:var(--soft)}
-#all{height:46px;padding:0 16px;border-radius:3px;background:var(--ink);color:#0a1130;font-weight:700;white-space:nowrap}
-#all[aria-pressed=true]{background:var(--c)}
+#all,#contact{height:46px;padding:0 16px;border-radius:3px;background:var(--ink);color:#0a1130;font-weight:700;white-space:nowrap}
+#contact{background:rgba(10,17,48,.72);color:var(--ink);border:1px solid rgba(255,246,234,.55)}#contact:hover{background:#18224f}
+#all[aria-pressed=true],#contact[aria-pressed=true]{background:var(--c);color:#0a1130}
 
 /* Waterfront: one column under each district */
 #cats{position:fixed;inset:auto var(--g) 18px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
@@ -68,12 +69,17 @@ body.open .sky{padding-top:28px}
 .dir span{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
 .dir a:hover,.dir a:focus-visible{background:var(--k);color:#0a1130;border-color:transparent}
 .dir a:hover span,.dir a:focus-visible span{color:#0a1130}.dir a:hover em,.dir a:focus-visible em{background:#0a1130;color:#fff}
+#panel.card{width:min(100% - 48px,620px)}
+.mail{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 22px}.mail a{font-size:clamp(21px,2.4vw,28px);font-weight:700;color:var(--ink);text-underline-offset:5px;text-decoration-thickness:2px}
+.mail button,.ask a{min-height:44px;padding:0 14px;border:1px solid rgba(195,203,230,.5);border-radius:3px;font-weight:650;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
+.mail button:hover,.ask a:hover{background:var(--ink);color:#0a1130}
+.ask{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 22px}.where{border-top:1px solid var(--rule);padding-top:14px;color:var(--soft)}.where strong{color:var(--ink)}
 .soon{color:var(--soft);font-size:15px;border-top:1px solid var(--rule);padding-top:14px;margin-top:4px}
 
 .back{margin-top:18px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:3px;font-weight:650}.back:hover{background:#18224f}
 @media(min-width:861px) and (max-height:840px){.back{display:none}#panel{padding-block:18px 14px}}
 
-@media(max-width:1180px) and (min-width:861px){#cats button{font-size:15px;padding:10px}#panel{width:68vw}.wide .dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px) and (min-width:861px){#q{width:165px}#cats button{font-size:15px;padding:10px}#panel{width:68vw}.wide .dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Phones and narrow windows: the skyline stays on top, everything else scrolls under it */
 @media(max-width:860px){
@@ -86,7 +92,7 @@ body.open .sky{padding-top:28px}
   .find{position:static;padding:14px var(--g) 0}#q{flex:1;width:auto}
   #cats{position:static;padding:14px var(--g) 0;grid-template-columns:repeat(2,minmax(0,1fr))}
   #cats button{min-height:62px;background:#121b45}#cats button:hover{background:#18224f}#cats button[aria-pressed=true]{background:var(--k)}
-  #panel,#panel.wide{position:static;width:auto;max-height:none;background:none;padding:26px var(--g) 48px;overflow:visible;scroll-margin-top:var(--h)}
+  #panel,#panel.wide,#panel.card{position:static;width:auto;max-height:none;background:none;padding:26px var(--g) 48px;overflow:visible;scroll-margin-top:var(--h)}
   .dir,.wide .dir{grid-template-columns:minmax(0,1fr)}
   main{min-height:calc(100svh - var(--h))}
 }
@@ -99,7 +105,7 @@ body.open .sky{padding-top:28px}
   <div><h1><button type="button" id="home">AI &amp; Cloud Intelligence Hub</button></h1><p class="sub" id="sub"></p></div>
 </header>
 <main>
-  <div class="find"><input id="q" type="search" placeholder="Search all tools" aria-label="Search all tools" autocomplete="off"><button type="button" id="all" aria-pressed="false"></button></div>
+  <div class="find"><input id="q" type="search" placeholder="Search" aria-label="Search all tools" autocomplete="off"><button type="button" id="all" aria-pressed="false"></button><button type="button" id="contact" aria-pressed="false">Contact</button></div>
   <nav id="cats" aria-label="Categories"></nav>
   <section id="panel" aria-live="polite"></section>
 </main>
@@ -116,6 +122,10 @@ body.open .sky{padding-top:28px}
 
 /* Leave as "" when index.html is in the same root folder as the sub-folders. */
 const BASE = "";
+
+/* Shown when someone presses Contact. Each topic opens an email with its own
+   subject, so messages from this site are easy to find and label in Gmail. */
+const CONTACT = { email:"arun.vivek@gmail.com", place:"Hong Kong", topics:["Support", "Guidance", "Recommendation", "Something else"] };
 
 /* Left to right along the harbour. `color` is the district's neon. */
 const CATEGORIES = [
@@ -472,6 +482,12 @@ function render(){
   if(q){
     shown = live.filter(a => { const t = [a.name, a.short, a.desc, a.badge, catOf(a).label, ...a.tags].join(' ').toLowerCase(); return q.split(/\s+/).every(w => t.includes(w)); });
     html = `<h2>${shown.length || 'No'} ${shown.length === 1 ? 'match' : 'matches'}</h2><p class="about">${shown.length ? 'Their towers are lit on the skyline.' : 'Try a shorter word, or pick a district.'}</p>` + dir(shown);
+  } else if(hub.active === 'contact'){
+    const to = t => `mailto:${CONTACT.email}?subject=${encodeURIComponent('[AI Hub] ' + t)}`;
+    html = `<h2>Get in touch</h2><p class="about">Have a question, need support or want a recommendation? Email me directly.</p>
+      <p class="mail"><a href="${to('Question')}">${CONTACT.email}</a><button type="button" class="copy">Copy address</button></p>
+      <p>Or start an email about:</p><p class="ask">${CONTACT.topics.map(t => `<a href="${to(t)}">${t}</a>`).join('')}</p>
+      <p class="where">Current location: <strong>${CONTACT.place}</strong></p>`;
   } else if(hub.active === 'all'){
     shown = live;
     html = '<h2>Everything</h2>' + CATEGORIES.map(c => `<h3 style="--k:${c.color}">${c.label}</h3>` + dir(inCat(c.id))).join('');
@@ -482,11 +498,12 @@ function render(){
   }
   if(html) html += '<button type="button" class="back">Back to the skyline</button>';
   p.innerHTML = html; p.scrollTop = 0;
+  p.classList.toggle('card', hub.active === 'contact' && !q);
   p.classList.toggle('wide', hub.active === 'all' && !q);
   document.documentElement.style.setProperty('--c', color);
-  document.body.classList.toggle('open', !!shown);
+  document.body.classList.toggle('open', !!html);
   for(const b of $('cats').children) b.setAttribute('aria-pressed', !q && b.dataset.id === hub.active);
-  $('all').setAttribute('aria-pressed', !q && hub.active === 'all');
+  for(const k of ['all', 'contact']) $(k).setAttribute('aria-pressed', !q && hub.active === k);
   hub.shown = shown; hub.point = -1; hub.changed();
 }
 function select(id, byHash){
@@ -495,16 +512,20 @@ function select(id, byHash){
   if(matchMedia('(max-width:860px)').matches){ if(id) $('panel').scrollIntoView(); else scrollTo(0, 0); }
 }
 $('cats').addEventListener('click', e => { const b = e.target.closest('button'); if(b) select(b.dataset.id === hub.active ? null : b.dataset.id); });
-$('all').addEventListener('click', () => select(hub.active === 'all' ? null : 'all'));
-$('panel').addEventListener('click', e => { if(e.target.closest('.back')) select(null); });
+for(const k of ['all', 'contact']) $(k).addEventListener('click', () => select(hub.active === k ? null : k));
+$('panel').addEventListener('click', async e => {
+  if(e.target.closest('.back')) select(null);
+  const c = e.target.closest('.copy'); if(!c) return;
+  try { await navigator.clipboard.writeText(CONTACT.email); c.textContent = 'Copied'; } catch { getSelection().selectAllChildren(document.querySelector('.mail a')); c.textContent = 'Selected, now copy it'; }
+});
 $('home').addEventListener('click', () => select(null));
 $('q').addEventListener('input', () => { if(!$('q').value.trim()) hub.active = null; render(); });
-addEventListener('keydown', e => { if(e.key === 'Escape' && hub.shown) select(null); });
+addEventListener('keydown', e => { if(e.key === 'Escape' && document.body.classList.contains('open')) select(null); });
 for(const [on, off] of [['pointerover','pointerout'],['focusin','focusout']]){
   $('panel').addEventListener(on, e => { const a = e.target.closest('a[data-i]'); if(a) hub.point = +a.dataset.i; hub.changed(); });
   $('panel').addEventListener(off, () => { hub.point = -1; hub.changed(); });
 }
-const fromHash = () => { const id = location.hash.slice(1); if(id === 'all' || CATEGORIES.some(c => c.id === id)) select(id, true); };
+const fromHash = () => { const id = location.hash.slice(1); if(id === 'all' || id === 'contact' || CATEGORIES.some(c => c.id === id)) select(id, true); };
 addEventListener('hashchange', fromHash);
 render(); fromHash();
 </script>
