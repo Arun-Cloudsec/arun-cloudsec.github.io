@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-Quantum Cryptography Playbook · Arun Vivek Ponniah</title>
-<meta name="claude:search" content="A practitioner's guide to post-quantum cryptography migration: why it matters, harvest-now-decrypt-later, regulator deadlines, prioritised use cases, cloud KMS and HSM readiness, how to test a website for post-quantum TLS, a two-week assessment plan, inventory method, migration risks and a library of standards and guidance from NIST, ETSI, IETF, EU, UK, India, HKMA, MAS, cloud providers, IBM and Accenture. Black and white page with a mint accent, an animated harvest-now-decrypt-later diagram and a Mosca risk calculator.">
+<meta name="claude:search" content="A practitioner's guide to post-quantum cryptography migration: why it matters, harvest-now-decrypt-later, regulator deadlines, prioritised use cases, cloud KMS and HSM readiness, how to test a website for post-quantum TLS, a two-week assessment plan, inventory method, a filterable list of free and paid cryptographic discovery tools with use cases, migration risks and a library of standards and guidance from NIST, ETSI, IETF, EU, UK, India, HKMA, MAS, cloud providers, IBM and Accenture. Black and white page with a mint accent, an animated harvest-now-decrypt-later diagram and a Mosca risk calculator.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Post-quantum cryptography playbook">
 <meta property="og:description" content="Why PQC matters, harvest now decrypt later, regulator deadlines, prioritised use cases, cloud KMS and HSM readiness, how to test a website, a 2-week assessment plan and migration risks. Checked Dec 2026.">
@@ -93,7 +93,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#watch">Video</a><a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#plan">2-week plan</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
+ <a href="#watch">Video</a><a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#tools">Discovery tools</a><a href="#plan">2-week plan</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
 </nav>
 
 <style>
@@ -324,6 +324,33 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 </div></section>
 
 <style>
+.tset{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:20px 0 28px}
+.tset .card{background:var(--mint);color:#0b0b0b;border:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px}
+.tool{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.tool header{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.tool .tag{flex:none}.tool h3{margin:0;font-size:19px}.tool p{margin:0;font-size:15px}.tool .w{color:var(--mute);font-size:14px;flex:1}
+.sees{display:flex;flex-wrap:wrap;gap:6px}.sees span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.tool a{font-size:14px;font-weight:600;padding:6px 0}
+#toolcount{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<section class="band" id="tools"><div class="wrap">
+ <h2>Discovery tools: which one finds what</h2>
+ <p>These tools find encryption that is already in your environment. Each sees only part of it, so choose by where you need to look, then combine at least one tool for code, one for files and one for the network. Many can export a CBOM in CycloneDX format, which lets you merge the results.</p>
+ <div class="tset">
+  <div class="card"><b>No budget</b>CBOMkit for code, files and containers, testssl.sh for TLS and ssh-audit for SSH. Merge the results in one register.</div>
+  <div class="card"><b>Enterprise rollout</b>Shortlist two platforms and run both against the same sample. Reuse sensors you already own, such as firewalls, EDR or cloud security.</div>
+  <div class="card"><b>OT or fragile systems</b>Start with passive monitoring: Zeek or CryptoMon if you have the skills, or a commercial probe. Avoid active scans.</div>
+ </div>
+ <div class="filt" role="group" aria-label="Filter tools"></div>
+ <p id="toolcount" aria-live="polite"></p>
+ <div class="tools" id="toollist"></div>
+ <h3 style="margin-top:32px">Test before you trust: a small lab run</h3>
+ <p>CBOMkit (CLI 3.0.0-beta.3) was run on a test lab with 32 planted weaknesses in December 2026. It found 11 of 14 in certificates and keys, but 2 of 8 in code and binaries, and none of the 10 in live endpoints and protocol settings. It missed MD5 called through Python's built-in <code>hashlib</code>, yet found MD5 called through the <code>cryptography</code> library. It raised no false alarms on 3 decoys. This is one small lab and a beta build, not a rating. The lesson is to plant known weaknesses and score every tool, free or paid, before you rely on it.</p>
+ <p style="font-size:14px;color:var(--mute)">Listed alphabetically within each group. Paid entries rely mainly on vendor descriptions and were not tested here. Only scan systems you are authorised to test.</p>
+</div></section>
+
+<style>
 #plan{background:var(--panel)}
 .gantt{display:grid;gap:8px;margin-top:18px}
 .gr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:center}
@@ -421,6 +448,8 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
   <li><a href="https://alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta">Alibaba Cloud: PQC GVSM (beta)</a></li>
   <li><a href="https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption">Thales: Luna HSM firmware 7.9 with ML-KEM and ML-DSA</a></li>
   <li><a href="https://radar.cloudflare.com/post-quantum">Cloudflare Radar: post-quantum browser check</a></li>
+  <li><a href="https://postquantum.com/post-quantum/cryptographic-inventory-vendors/">PostQuantum.com: cryptographic inventory vendors and methods</a></li>
+  <li><a href="https://www.nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38b-preliminary-draft.pdf">NIST SP 1800-38B (draft): cryptographic discovery tools</a></li>
   <li><a href="https://www.digicert.com/pqc-checker">DigiCert: TLS quantum readiness check</a></li>
   <li><a href="https://hackernoon.com/x25519mlkem768-explained-how-the-web-is-preparing-for-quantum-attacks">Testing X25519MLKEM768 with OpenSSL and DevTools</a></li>
   <li><a href="https://betterstack.com/community/guides/web-servers/post-quantum-tls-clienthello-middleboxes/">Better Stack: PQ TLS and middlebox parsing bugs</a></li>
@@ -582,6 +611,37 @@ function lib(){
 }
 ['la','l1','l2','l3','l4'].forEach((id,i)=>$(id).addEventListener('click',()=>{LF=i;lib();}));lib();
 addEventListener('claude:export',e=>e.detail.setRows('#lib',LB.map(r=>({Type:['','Standards','Governments & regulators','Cloud providers','Integrators & vendors'][r[0]],Organisation:r[1],Title:r[2],Summary:r[3],Link:r[4]}))));
+
+/* Discovery tools: [paid, name, licence, sees, use when, watch out, url] */
+const TL=[
+ [0,'CBOMkit','Apache 2.0',['Code','Files','Containers'],'Your developers want a CBOM from source code, folders or container images, including in a build pipeline.','No live network scan. Language and library coverage is limited, and the unified command line is in beta.','https://github.com/cbomkit/cbomkit'],
+ [0,'cdxgen','Apache 2.0',['Code','Files'],'You already produce SBOMs and want cryptography added to the same CycloneDX output.','Broad SBOM tool, so expect to tune it for cryptography.','https://github.com/CycloneDX/cdxgen'],
+ [0,'CodeQL','Free for public repositories',['Code'],'You use GitHub and want precise queries for how your own code calls cryptography.','Private repositories normally need a paid GitHub licence. Queries need tuning by language.','https://codeql.github.com'],
+ [0,'CryptoLyzer','MPL 2.0',['Network'],'You need TLS, SSH and IKE (VPN) endpoints checked with one tool.','Active scanning, one endpoint at a time unless you script it.','https://pypi.org/project/cryptolyzer/'],
+ [0,'CryptoMon','GPL 3.0',['Network'],'You want to know what share of real TLS and SSH traffic is already quantum-safe.','Linux and eBPF skills needed. Sees handshakes only.','https://github.com/Santandersecurityresearch/CryptoMon'],
+ [0,'ssh-audit','MIT',['Network'],'You are hardening SSH servers or clients and need weak key exchange and ciphers listed.','SSH only.','https://github.com/jtesta/ssh-audit'],
+ [0,'SSLyze','AGPL 3.0',['Network'],'You want TLS checks, including post-quantum key exchange, automated from Python or CI.','TLS only. Check the AGPL terms before building it into a product.','https://github.com/nabla-c0d3/sslyze'],
+ [0,'testssl.sh','GPL 2.0',['Network'],'You need a detailed one-off TLS report on a server: protocols, ciphers, certificate and post-quantum groups.','TLS only, and slow across large ranges.','https://github.com/testssl/testssl.sh'],
+ [0,'Zeek','BSD',['Network'],'You already monitor network traffic and want passive logs of TLS versions, ciphers and certificates.','Needs a traffic tap and engineers who can script it.','https://zeek.org'],
+ [1,'AQtive Guard (SandboxAQ)','Commercial',['Code','Files','Network','Cloud'],'A large, mixed estate needs code, runtime and network findings correlated, with owners and dependencies.','Broad scope means a bigger deployment. Pricing through sales.','https://www.aqtiveguard.com/'],
+ [1,'COMPASS (CryptoNext)','Commercial',['Network'],'OT, IoT or other sites where active scanning is not acceptable.','Sees traffic only, not cryptography on disk or in code.','https://postquantum.com/post-quantum/cryptographic-inventory-vendors/'],
+ [1,'Crypto Discovery Tool (QuantumGate)','Commercial',['Files','Network','Cloud'],'UAE organisations that need sovereign tooling and reports aligned to Cyber Security Council requirements.','Quote only. No public trial or independent test found.','https://aws.amazon.com/marketplace/pp/prodview-jl2lzqyfnew5q'],
+ [1,'Guardium Cryptography Manager (IBM)','Commercial',['Files','Network'],'You want a continuously updated inventory with ownership, dependencies and policy, especially if you run IBM tooling.','Confirm the current product name, sensors and packaging with IBM.','https://www.ibm.com/products/guardium-quantum-safe'],
+ [1,'Keyfactor AgileSec','Commercial',['Code','Files','Network','Cloud'],'You want discovery tied to certificate replacement and PKI, or want to deploy through an EDR agent you already run. Imports CBOMs.','Host coverage depends on where sensors or agents can run.','https://www.keyfactor.com/products/cryptographic-discovery-inventory/'],
+ [1,'Quantum Safe Explorer (IBM)','Commercial',['Code'],'You have a large portfolio of in-house applications and need source and object code scanned into a CBOM.','Static analysis can miss algorithms chosen at run time.','https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x'],
+ [1,'Quantum-Safe Security (Palo Alto Networks)','Commercial',['Network'],'You already run Palo Alto firewalls or Prisma Access and want an inventory from existing telemetry, without new agents.','Best where traffic passes your Palo Alto estate.','https://www.paloaltonetworks.com/network-security/quantum-safe-security'],
+ [1,'Quantum Command (Tychon)','Commercial',['Files','Network'],'US federal bodies and regulated firms that need endpoint and passive network discovery with audit-ready reports.','Mainly aimed at US mandates.','https://tychon.io/products/tychon/pqc-management-module/'],
+ [1,'Wiz for PQC Readiness','Commercial',['Code','Containers','Network','Cloud'],'Your estate is mostly cloud and you already use Wiz. Ranks findings by exposure and data sensitivity.','Deeper code and runtime views use additional Wiz modules. Not aimed at on-premises HSM or OT discovery.','https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility']
+];
+const TF=['All','Free','Paid','Code','Files','Containers','Network','Cloud'],tb=document.querySelector('#tools .filt');let tf='All';
+tb.innerHTML=TF.map(f=>'<button id="t-'+f.toLowerCase()+'">'+f+'</button>').join('');
+function tools(){
+ const r=TL.filter(t=>tf==='All'||(tf==='Free'&&!t[0])||(tf==='Paid'&&t[0])||t[3].includes(tf));
+ $('toollist').innerHTML=r.map(t=>'<article class="tool"><header><h3>'+esc(t[1])+'</h3><span class="tag '+(t[0]?'p3">Paid':'p2">Free')+'</span></header><div class="sees" aria-label="Looks in">'+t[3].map(a=>'<span>'+a+'</span>').join('')+'</div><p><b>Use it when:</b> '+esc(t[4])+'</p><p class="w"><b>Watch out:</b> '+esc(t[5])+(t[0]?'':' Licence: '+esc(t[2])+'.')+'</p><a href="'+esc(t[6])+'" target="_blank" rel="noopener">'+(t[6].includes('postquantum.com')?'Read independent profile':'Open tool page')+'</a></article>').join('');
+ $('toolcount').textContent=r.length+' of '+TL.length+' tools shown';
+ tb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===tf)));
+}
+tb.addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){tf=e.target.textContent;tools();}});tools();
 
 /* Copy buttons */
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='Copied';}catch(e){b.textContent='Select text';}setTimeout(()=>b.textContent='Copy',1600);}));
