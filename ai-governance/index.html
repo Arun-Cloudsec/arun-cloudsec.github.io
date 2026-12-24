@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Governance Atlas: one baseline of controls, every regulator</title>
-<meta name="claude:search" content="Responsible AI governance framework as of December 2026: a baseline of 31 AI controls mapped to ISO/IEC 42001 Annex A, NIST AI RMF, the EU AI Act after the Digital Omnibus, Hong Kong HKMA ART framework and PCPD Model Framework, Singapore MAS AI Risk Management Guidelines, Australia Guidance for AI Adoption and APRA, New Zealand Responsible AI Guidance, and UAE DIFC Regulation 10 and CBUAE guidance. Includes an operating model and team design, an animated AI lifecycle with gates, a risk tiering tool, a maturity self-assessment, how AWS, Microsoft, Google, Anthropic and OpenAI govern AI, and a 90-day plan. Like an AI compliance crosswalk or AI governance playbook.">
+<meta name="claude:search" content="Responsible AI governance framework: 31 baseline controls mapped to ISO/IEC 42001, NIST AI RMF, the EU AI Act, HKMA, MAS, Australia, New Zealand and UAE rules, plus a global watchlist (Korea, Japan, China, US states), EU AI Act value-chain roles and a standards library. Includes an operating model, animated lifecycle, risk tiering tool, maturity check and 90-day plan. Like an AI compliance crosswalk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -152,7 +152,7 @@ footer{padding:28px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 </div></header>
 
 <nav class="sec" aria-label="Sections"><div class="w scroll" style="display:flex;gap:6px;padding:10px clamp(16px,3vw,32px)">
-<a href="#rai">Responsible AI</a><a href="#map">Regulation map</a><a href="#time">Timeline</a><a href="#controls">Control matrix</a><a href="#cover">Coverage</a><a href="#life">Lifecycle flow</a><a href="#ops">Operating model</a><a href="#tier">Risk tiering</a><a href="#leaders">How leaders govern</a><a href="#mature">Maturity check</a><a href="#dash">Dashboard</a><a href="#plan">90-day plan</a><a href="#sources">Sources</a>
+<a href="#rai">Responsible AI</a><a href="#map">Regulation map</a><a href="#time">Timeline</a><a href="#world">Global watchlist</a><a href="#roles">Value-chain roles</a><a href="#library">Standards library</a><a href="#controls">Control matrix</a><a href="#cover">Coverage</a><a href="#life">Lifecycle flow</a><a href="#ops">Operating model</a><a href="#tier">Risk tiering</a><a href="#leaders">How leaders govern</a><a href="#mature">Maturity check</a><a href="#dash">Dashboard</a><a href="#plan">90-day plan</a><a href="#sources">Sources</a>
 </div></nav>
 
 <section id="rai"><div class="w">
@@ -173,6 +173,28 @@ footer{padding:28px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 <h2>Dates that matter</h2>
 <p class="lede">Dashed cards are future dates. Scroll sideways.</p>
 <div class="tl" id="tl"></div>
+</div></section>
+
+
+<section id="world"><div class="w">
+<h2>The wider legal map: what else touches your AI</h2>
+<p class="lede">The eight regimes above are the core. Around them sits a second ring of rules that shape the same systems: AI laws in other markets, privacy laws, sector rules and cyber-resilience laws. You don't need a separate programme for these. Each one lands on controls you already run, so keep a watchlist and map it to the baseline.</p>
+<div class="legend"><span><span class="pill b">Binding</span> law in force</span><span><span class="pill s">Coming</span> passed, not yet applying</span><span><span class="pill v">Soft</span> voluntary or light-touch</span></div>
+<div class="grid g2" id="wl"></div>
+<div class="callout" style="margin-top:18px"><b>How to use this ring:</b> most extra duties fall on four baseline domains: impact assessment (IMP), transparency (TRN), monitoring and incidents (MON) and third parties (TPR). When a new law lands, check those first before writing anything new.</div>
+</div></section>
+
+<section id="roles"><div class="w">
+<h2>Know your role before you list your duties</h2>
+<p class="lede">The EU AI Act assigns obligations by the part you play in the value chain, not by how large you are. Korea's AI Basic Act and Colorado's law use a similar builder-versus-user split. Record each system's role in the inventory, because the same organisation can hold different roles for different systems.</p>
+<div class="grid g3" id="oproles"></div>
+<div class="callout" style="margin-top:18px"><b>Watch the role switch.</b> A user becomes a builder in the eyes of the EU AI Act if it puts its own name or brand on a high-risk system, changes it substantially, or repurposes a general tool for a high-risk use. Example: a bank that licenses a credit-scoring model is a <i>deployer</i>; if it retrains the model and offers it to subsidiaries under its own name, it takes on <i>provider</i> duties.</div>
+</div></section>
+
+<section id="library"><div class="w">
+<h2>Reference library: standards, principles and security catalogues</h2>
+<p class="lede">Laws tell you what outcome is expected; these references tell you how to get there. Each one plugs into specific baseline controls, so teams know which document to open for which job.</p>
+<div class="scroll"><table id="libt"></table></div>
 </div></section>
 
 <section id="controls"><div class="w">
@@ -213,6 +235,7 @@ footer{padding:28px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 <div class="tier"><div class="lab">Board</div><div class="bx"><div><b>Board or Board Risk Committee</b><br>Approves AI policy and risk appetite. Receives a quarterly AI risk report. Signs off prohibited-use list.</div></div></div>
 <div class="tier"><div class="lab">Executive</div><div class="bx"><div><b>AI Risk &amp; Ethics Council</b> (existing ExCo/ERC with AI standing agenda)<br>Chaired by the accountable executive. Approves Tier 1 use cases, exceptions and risk acceptances. Monthly.</div><div><b>Accountable executive</b><br>CRO, CDO or Chief AI Officer. One name owns the AI programme; HKMA and MAS both expect named ownership.</div></div></div>
 <div class="tier"><div class="lab">Hub</div><div class="bx"><div><b>AI Governance Office</b> (2–6 people)<br>Runs the inventory, intake, tiering, templates, reporting and training. Owns the AIMS if you certify to ISO 42001.</div><div><b>AI Review Board</b> (working level)<br>Risk, privacy, security, legal, data, model validation. Reviews Tier 1–2 impact assessments weekly.</div></div></div>
+<div class="tier"><div class="lab">Specialists</div><div class="bx"><div><b>CISO</b><br>Owns AI security: threat models, red teaming, guardrails and agent identity and access. Feeds AI incidents into the security operations process.</div><div><b>Data Protection Officer</b><br>Owns privacy impact assessments, lawful basis, data-subject rights and breach notification for AI that touches personal data.</div><div><b>Legal and compliance</b><br>Tracks the regulatory watchlist, classifies systems and value-chain roles, and owns AI clauses in contracts.</div></div></div>
 <div class="tier"><div class="lab">Spokes</div><div class="bx"><div><b>Use-case owners</b><br>Business owner for each AI system. Accountable for intended use and outcomes.</div><div><b>AI champions</b><br>One per business unit or product group. First reviewers and the link to the hub, like Microsoft's Responsible AI Champs.</div><div><b>Builders and buyers</b><br>Engineering, data science, procurement. Apply controls and produce evidence.</div></div></div>
 <div class="tier"><div class="lab">Assurance</div><div class="bx"><div><b>2nd line: risk, compliance, model risk</b><br>Independent challenge, validation of Tier 1 models, monitoring KRIs.</div><div><b>3rd line: internal audit</b><br>Audits the AI programme annually. External ISO 42001 audit if certified.</div></div></div>
 </div>
@@ -382,8 +405,8 @@ std:{n:'Standards: ISO & NIST',s:'Voluntary, certifiable',st:'v',sum:'ISO/IEC 42
  inst:[['ISO/IEC 42001:2023','Management system (clauses 4–10) plus Annex A controls, selected through risk assessment and a Statement of Applicability. Certification does not give a presumption of conformity with the EU AI Act.'],['NIST AI RMF 1.0 + GenAI profile (AI 600-1)','Four functions: Govern, Map, Measure, Manage. The GenAI profile adds risks such as confabulation and harmful content.'],['NIST SI RMF 2.0 (draft)','Keeps the four functions and 72 subcategories; treats testing as continuous across the lifecycle.']],
  exp:['Use ISO 42001 as the management system that holds the baseline','Use NIST to structure risk work','Certify when customers or regulators ask for proof'],
  src:['https://riskprofs.com/iso-42001-annex-a-controls-list/','https://www.nist.gov/node/1914251','https://cepa.org/article/what-counts-as-safe-ai/']}};
-const TL=[['2 Feb 2025','EU: prohibited practices and AI literacy apply'],['2 Aug 2025','EU: general-purpose AI obligations apply'],['8 Jul 2025','NZ: first AI strategy and Responsible AI Guidance'],['21 Oct 2025','Australia: Guidance for AI Adoption (6 practices)'],['2 Dec 2025','Australia: National AI Plan, no mandatory guardrails'],['1 Jan 2026','UAE: DIFC Regulation 10 fully enforced'],['Feb 2026','UAE: CBUAE AI/ML guidance note'],['30 Apr 2026','Australia: APRA letter on AI to all regulated entities'],['27 Jul 2026','EU: Digital Omnibus in force'],['2 Aug 2026','EU: Article 50 transparency duties apply'],['7 Oct 2026','Singapore: MAS final AI Risk Management Guidelines'],['15 Oct 2026','Hong Kong: HKMA ART framework'],['2 Dec 2026','EU: new intimate-image ban; marking grace ends'],['8 Dec 2026','UAE: federal decree-law on AI in federal entities'],['9 Dec 2026','US: NIST SI RMF 2.0 draft'],
-['8 Feb 2027','NIST draft comments close',1],['7 Oct 2027','Singapore: MAS guidelines apply (phase 1)',1],['2 Dec 2027','EU: high-risk (Annex III) obligations apply',1],['2 Aug 2028','EU: high-risk in regulated products (Annex I)',1],['Oct 2028','Singapore: full life-cycle controls expected',1]];
+const TL=[['2 Feb 2025','EU: prohibited practices and AI literacy apply'],['2 Aug 2025','EU: general-purpose AI obligations apply'],['8 Jul 2025','NZ: first AI strategy and Responsible AI Guidance'],['1 Sep 2025','China: AI-content labelling rules apply; Japan: AI Promotion Act fully in force'],['23 Dec 2025','Japan: first national AI Basic Plan approved'],['22 Jan 2026','South Korea: AI Basic Act in force'],['21 Oct 2025','Australia: Guidance for AI Adoption (6 practices)'],['2 Dec 2025','Australia: National AI Plan, no mandatory guardrails'],['1 Jan 2026','UAE: DIFC Regulation 10 fully enforced'],['Feb 2026','UAE: CBUAE AI/ML guidance note'],['30 Apr 2026','Australia: APRA letter on AI to all regulated entities'],['27 Jul 2026','EU: Digital Omnibus in force'],['2 Aug 2026','EU: Article 50 transparency duties apply'],['7 Oct 2026','Singapore: MAS final AI Risk Management Guidelines'],['15 Oct 2026','Hong Kong: HKMA ART framework'],['2 Dec 2026','EU: new intimate-image ban; marking grace ends'],['8 Dec 2026','UAE: federal decree-law on AI in federal entities'],['9 Dec 2026','US: NIST SI RMF 2.0 draft'],
+['1 Jan 2027','US: Colorado automated decision-making law takes effect',1],['8 Feb 2027','NIST draft comments close',1],['13 May 2027','India: DPDP Rules fully apply',1],['7 Oct 2027','Singapore: MAS guidelines apply (phase 1)',1],['2 Dec 2027','EU: high-risk (Annex III) obligations apply',1],['2 Aug 2028','EU: high-risk in regulated products (Annex I)',1],['Oct 2028','Singapore: full life-cycle controls expected',1]];
 const LIFE=[
 ['Intake','Anyone proposing AI (build, buy or a new SaaS AI feature) registers it. Shadow AI found by discovery tools is routed here too.',['INV-01','GOV-02'],'Inventory entry'],
 ['Triage & tier','Screen against prohibited uses, then tier by impact on people, autonomy, data and materiality.',['INV-02','GOV-03'],'Tiering record'],
@@ -412,7 +435,56 @@ const JK=['eu','hk','sg','au','nz','uae','std'];let jc='hk';
 function jr(){$('jtabs').innerHTML=JK.map(k=>`<button aria-pressed="${k===jc}" data-k="${k}">${esc(J[k].n)}</button>`).join('');const j=J[jc];
 $('jpanel').innerHTML=`<div class="jbody"><div class="card"><span class="pill ${j.st}">${esc(j.s)}</span><h3 style="margin-top:8px">${esc(j.n)}</h3><p>${esc(j.sum)}</p><h4>What they expect of you</h4><ul class="t">${j.exp.map(e=>'<li>'+esc(e)+'</li>').join('')}</ul><p class="small">Read more: ${j.src.map((s,i)=>`<a href="${s}" target="_blank" rel="noopener">source ${i+1}</a>`).join(' · ')}</p></div><div class="card z"><h4>Key instruments</h4>${j.inst.map(i=>`<div class="inst"><b>${esc(i[0])}</b><br><span class="small">${esc(i[1])}</span></div>`).join('')}</div></div>`}
 $('jtabs').onclick=e=>{const b=e.target.closest('button');if(b){jc=b.dataset.k;jr()}};jr();
+const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};const pd=t=>{const p=t.split(' ');return p.length===3?new Date(+p[2],MO[p[1]],+p[0]):new Date(+p[1],MO[p[0]],15)};TL.sort((a,b)=>pd(a[0])-pd(b[0]));
 $('tl').innerHTML=TL.map(t=>`<div class="ev${t[2]?' f':''}"><b>${esc(t[0])}</b><div class="small">${esc(t[1])}</div></div>`).join('');
+
+const WL=[
+['AI-specific laws beyond the core',[
+['South Korea · AI Basic Act','b','Binding since 22 Jan 2026','Three tracks: transparency for generative AI, safety duties for the most powerful models, and governance duties for "high-impact" uses such as hiring, healthcare and energy. Applies to foreign firms whose AI affects the Korean market.'],
+['Japan · AI Promotion Act','v','Fully in force Sept 2025','A pro-innovation framework law with no fines. Government can investigate misuse and publicly name companies; a national AI Basic Plan was approved in December 2025.'],
+['China · Generative AI measures and labelling rules','b','Labelling in force 1 Sept 2025','Providers must add visible labels and hidden metadata to AI-generated content, and platforms must check for them, building traceability from creation to distribution.'],
+['United States · State AI laws','s','Colorado: 1 Jan 2027','Colorado rewrote its AI Act as an automated decision-making law, enforced as consumer protection. With other state laws and federal moves to limit them, track the US state by state.'],
+['Council of Europe · Framework Convention on AI','s','Treaty, not yet in force','The first legally binding international AI treaty, anchored in human rights, democracy and the rule of law. The EU concluded it in April 2026; signatories keep growing.']]],
+['Privacy and data protection',[
+['EU and UK GDPR','b','In force','Lawful basis, data-protection impact assessments and rights around solely automated decisions with significant effects.'],
+['California CCPA / CPRA','b','In force','Consumer privacy rights that extend to how businesses use automated decision-making.'],
+['India · DPDP Act and Rules','s','Phased to May 2027','Rules notified in November 2025 with an 18-month rollout: consent, notices, children\'s data and breach duties for AI that uses Indians\' personal data.'],
+['Brazil · LGPD','b','In force','Gives people the right to ask for review of decisions made solely by automated processing.'],
+['Regional laws already in the core','b','In force','Hong Kong PDPO, Singapore PDPA, Australia Privacy Act, New Zealand Privacy Act 2020 and UAE PDPL.']]],
+['Sector rules',[
+['Banking · model risk management','b','Supervisory','Supervisors expect AI models to sit inside model risk frameworks (for example US SR 11-7, UK PRA SS1/23): inventory, independent validation and ongoing performance checks.'],
+['Health · medical-device rules','b','Binding','Software that diagnoses or guides treatment can be a regulated medical device, with clinical evidence and post-market surveillance.'],
+['Employment · hiring tools','b','Binding','Recruitment AI is high-risk under the EU AI Act and high-impact in Korea; New York City requires bias audits of automated hiring tools.'],
+['Consumer protection and fair lending','b','Binding','Existing laws on misleading claims, unfair treatment and discrimination apply in full when the decision comes from a model.']]],
+['Cyber and operational resilience',[
+['EU · NIS2','b','Applies since Oct 2024','Security measures and incident reporting for essential and important entities, including the AI systems inside their scope.'],
+['EU · DORA','b','Applies since 17 Jan 2025','ICT risk, incident reporting, resilience testing and oversight of ICT third parties for financial entities, which covers AI and cloud providers.'],
+['EU · Cyber Resilience Act','s','Reporting Sept 2026; full Dec 2027','Security by design and vulnerability handling for products with digital elements, including AI-enabled software.'],
+['Regional equivalents','b','In force','HKMA TM-G-1 and C-RAF, MAS Technology Risk Management Guidelines, APRA CPS 230 and CPS 234: AI is treated as technology and operational risk.']]]];
+$('wl').innerHTML=WL.map(g=>`<div class="card"><h3>${esc(g[0])}</h3>${g[1].map(i=>`<div class="inst"><b>${esc(i[0])}</b> <span class="pill ${i[1]}">${esc(i[2])}</span><br><span class="small">${esc(i[3])}</span></div>`).join('')}</div>`).join('');
+const OPR=[
+['Provider','Builds an AI system or model, or has one built, and offers it under its own name.','Heaviest load: risk management, data governance, technical documentation, conformity assessment, registration, post-market monitoring.'],
+['Deployer','Uses an AI system under its own authority in its business.','Use as instructed, assign trained human oversight, monitor and keep logs, tell affected people, and for some public-facing uses assess fundamental-rights impact.'],
+['Importer','Brings a system from a provider outside the EU onto the EU market.','Check the provider did the conformity work and the documentation and marking are in place before selling.'],
+['Distributor','Passes a system along the supply chain without being provider or importer.','Verify marking and documentation, and stop supply if the system appears non-compliant.'],
+['Authorised representative','EU-based party mandated by a non-EU provider.','Holds documentation, answers regulators and acts as the provider\'s legal contact in the EU.'],
+['Product manufacturer','Places a product on the market with AI as a safety component, under its own name.','Treated as the provider of that AI system, on top of existing product-safety duties.']];
+$('oproles').innerHTML=OPR.map(r=>`<div class="card prin"><h3>${esc(r[0])}</h3><p class="small"><b>Who:</b> ${esc(r[1])}</p><p class="small muted"><b>Main duties:</b> ${esc(r[2])}</p></div>`).join('');
+const LIB=[
+['Management and risk','ISO/IEC 42001','The certifiable management system that holds the whole programme together.','All domains'],
+['Management and risk','ISO/IEC 23894','Guidance for applying risk management (ISO 31000 style) to AI.','GOV-03, INV-02'],
+['Management and risk','ISO/IEC 42005','How to run and document an AI system impact assessment.','IMP-01'],
+['Management and risk','ISO/IEC 22989','Shared vocabulary and concepts, so legal, risk and engineering mean the same thing.','GOV-01, GOV-04'],
+['Management and risk','ISO/IEC 42006','Rules for the bodies that audit and certify against 42001.','MON-03'],
+['Management and risk','NIST AI RMF 1.0 and GenAI Profile (AI 600-1)','Govern, Map, Measure, Manage, plus generative-AI risks such as confabulation.','GOV-03, LIF-02, SEC-02'],
+['Principles and codes','OECD AI Principles','The baseline values most national strategies borrow from.','GOV-01'],
+['Principles and codes','UNESCO Recommendation on the Ethics of AI','Global ethics standard covering rights, fairness, environment and oversight.','GOV-01, IMP-01'],
+['Principles and codes','G7 Hiroshima Process Code of Conduct','Expectations for organisations building advanced AI: testing, transparency, incident sharing.','LIF-02, TRN-03, MON-02'],
+['AI security','OWASP Top 10 for LLM Applications','The most common ways LLM apps fail, from prompt injection to data leakage.','SEC-01, SEC-02'],
+['AI security','OWASP guidance for agentic AI','Threats specific to agents and tool use: goal hijack, tool misuse, privilege abuse.','SEC-03, HUM-02'],
+['AI security','MITRE ATLAS','A knowledge base of real attacker techniques against AI systems, for threat modelling and red teams.','SEC-01, SEC-04']];
+$('libt').innerHTML=`<thead><tr><th>Family</th><th>Reference</th><th>What it gives you</th><th>Plugs into</th></tr></thead><tbody>${LIB.map(l=>`<tr><td class="small muted">${esc(l[0])}</td><td><b>${esc(l[1])}</b></td><td>${esc(l[2])}</td><td>${l[3].split(', ').map(id=>/^[A-Z]{3}-\d\d$/.test(id)?`<a class="pill" href="#controls" onclick="openC('${id}');return false">${id}</a>`:`<span class="pill">${esc(id)}</span>`).join('')}</td></tr>`).join('')}</tbody>`;
+
 // matrix
 const dsel=$('dom');D.forEach(d=>dsel.insertAdjacentHTML('beforeend',`<option value="${d[0]}">${d[1]}</option>`));
 let hlk='';$('hl').innerHTML=R.map(r=>`<button class="chip" aria-pressed="false" data-k="${r.k}">${esc(r.n)}</button>`).join('');
@@ -445,7 +517,7 @@ sv.innerHTML=p+g+`<circle class="tok" r="8"><animateMotion dur="14s" repeatCount
 function show(i){[...sv.querySelectorAll('.st')].forEach(e=>e.classList.toggle('on',+e.dataset.i===i));const s=LIFE[i];$('stepd').innerHTML=`<h3>${String(i+1).padStart(2,'0')} · ${esc(s[0])}</h3><p>${esc(s[1])}</p><p class="small"><b>Controls:</b> ${s[2].map(id=>`<a href="#controls" onclick="openC('${id}');return false">${id}</a>`).join(' · ')} &nbsp; <b>Evidence:</b> ${esc(s[3])}</p>`}
 sv.onclick=e=>{const t=e.target.closest('.st');if(t)show(+t.dataset.i)};sv.onkeydown=e=>{if(e.key==='Enter'){const t=e.target.closest('.st');if(t)show(+t.dataset.i)}};show(0)})();
 // RACI
-(function(){const cols=['Board','Council','Accountable exec','Gov Office','Use-case owner','Builders','Risk (2LoD)','Audit (3LoD)'];const rows=[['AI policy & appetite','A','R','R','C','','','C','I'],['Inventory','I','I','A','R','R','C','C',''],['Tiering','','I','A','R','R','C','C',''],['Tier 1 approval','I','A','R','C','R','C','C',''],['Impact assessment','','I','A','C','R','C','C',''],['Testing & red team','','','I','C','A','R','C',''],['Monitoring & incidents','I','I','A','C','R','R','C',''],['Programme audit','I','I','I','C','','','C','A/R']];
+(function(){const cols=['Board','Council','Accountable exec','Gov Office','Use-case owner','Builders','CISO','DPO','Risk (2LoD)','Audit (3LoD)'];const rows=[['AI policy & appetite','A','R','R','C','','','C','C','C','I'],['Inventory & value-chain role','I','I','A','R','R','C','C','C','C',''],['Tiering','','I','A','R','R','C','C','C','C',''],['Tier 1 approval','I','A','R','C','R','C','C','C','C',''],['Impact & privacy assessment','','I','A','C','R','C','C','R','C',''],['Testing & red team','','','I','C','A','R','R','','C',''],['Monitoring & incidents','I','I','A','C','R','R','R','C','C',''],['Programme audit','I','I','I','C','','','I','I','C','A/R']];
 $('raci').innerHTML=`<thead><tr><th>Activity</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="${v[0]||''}">${v}</td>`).join('')}</tr>`).join('')}</tbody>`})();
 // wizard
 const QZ=[['p','Is it on a prohibited list? (e.g. social scoring, manipulative techniques, emotion recognition at work, untargeted face scraping, non-consensual intimate images)',99],['d','Does it make or shape decisions about people: credit, insurance, hiring, access to services, claims?',3],['a','Can it take actions through tools or APIs without a human approving each step (agentic)?',2],['m','Would a failure have material financial, operational or reputational impact?',2],['c','Is it customer-facing or does it generate content people will see?',1],['s','Does it use personal or sensitive data?',1],['v','Does it rely on a third-party or foundation model?',1]];
