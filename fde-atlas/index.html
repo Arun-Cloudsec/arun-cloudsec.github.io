@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FDE Atlas</title>
 <meta name="description" content="A field guide and job board for the Forward Deployed Engineer (FDE) role: what FDEs do, a readiness self-check, open roles across APAC, the Middle East, Europe and the US, free training and student programmes.">
@@ -582,7 +584,7 @@ const draw=()=>{
  const q=document.getElementById('q').value.trim().toLowerCase();
  const list=live.filter(j=>ago(j[4])<=MAXD).filter(j=>(region==='all'||j[0]===region)&&(!q||(j[1]+' '+j[3]+' '+j[2]).toLowerCase().includes(q))).sort((a,b)=>b[4].localeCompare(a[4]));
  document.getElementById('cnt').textContent=list.length;
- document.getElementById('jl').innerHTML=list.map(([r,c,t,l,d,u])=>{const n=ago(d);return `<div class="job"><span class="tag">${esc(r)}</span><span class="co">${esc(c)}</span><span>${esc(t)}</span><span class="loc">${esc(l)}</span><span class="loc">Posted ${esc(fmt(d))} · ${n<=0?'today':n===1?'1 day ago':n+' days ago'}</span><a class="go" href="${esc(u)}">View and apply →</a></div>`}).join('')||'<p class="mute">No roles in this region were posted in the last 7 days. Try the live LinkedIn search below.</p>';
+ document.getElementById('jl').innerHTML=list.map(([r,c,t,l,d,u])=>{const n=ago(d);return `<div class="job"><span class="tag">${esc(r)}</span><span class="co">${esc(c)}</span><span>${esc(t)}</span><span class="loc">${esc(l)}</span><span class="loc">Posted ${esc(fmt(d))} · ${n<=0?'today':n===1?'1 day ago':n+' days ago'}</span><a class="go" href="${/^https:\/\//i.test(u)?esc(u):'#'}" rel="noopener noreferrer">View and apply →</a></div>`}).join('')||'<p class="mute">No roles in this region were posted in the last 7 days. Try the live LinkedIn search below.</p>';
  document.querySelectorAll('.tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===region));
  try{localStorage.setItem('fde-r',region)}catch(e){}
 };
