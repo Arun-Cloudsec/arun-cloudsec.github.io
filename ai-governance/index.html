@@ -152,8 +152,50 @@ footer{padding:28px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 </div></header>
 
 <nav class="sec" aria-label="Sections"><div class="w scroll" style="display:flex;gap:6px;padding:10px clamp(16px,3vw,32px)">
-<a href="#rai">Responsible AI</a><a href="#map">Regulation map</a><a href="#time">Timeline</a><a href="#world">Global watchlist</a><a href="#roles">Value-chain roles</a><a href="#library">Standards library</a><a href="#controls">Control matrix</a><a href="#cover">Coverage</a><a href="#life">Lifecycle flow</a><a href="#ops">Operating model</a><a href="#tier">Risk tiering</a><a href="#leaders">How leaders govern</a><a href="#mature">Maturity check</a><a href="#dash">Dashboard</a><a href="#plan">90-day plan</a><a href="#sources">Sources</a>
+<a href="#orbit">Framework map</a><a href="#rai">Responsible AI</a><a href="#map">Regulation map</a><a href="#time">Timeline</a><a href="#world">Global watchlist</a><a href="#roles">Value-chain roles</a><a href="#library">Standards library</a><a href="#controls">Control matrix</a><a href="#cover">Coverage</a><a href="#life">Lifecycle flow</a><a href="#ops">Operating model</a><a href="#tier">Risk tiering</a><a href="#leaders">How leaders govern</a><a href="#mature">Maturity check</a><a href="#dash">Dashboard</a><a href="#plan">90-day plan</a><a href="#sources">Sources</a>
 </div></nav>
+
+
+<section id="orbit" style="border-top:0;background:radial-gradient(900px 520px at 30% 40%,color-mix(in oklab,var(--acc2) 10%,transparent),transparent 70%)"><div class="w">
+<style>
+.ogrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+#om{width:100%;height:auto;display:block;margin:auto;touch-action:manipulation}
+#om .lk{fill:none;stroke:var(--line);stroke-width:1.4}
+#om .lk.hot{stroke:var(--c);stroke-width:2.4;stroke-dasharray:6 5;animation:dash 1.2s linear infinite}
+#om .pl circle{stroke:var(--bg);stroke-width:3;cursor:pointer;transition:transform .2s}
+#om .pl text{fill:#fff;font:700 20px "Space Grotesk",sans-serif;text-anchor:middle;pointer-events:none}
+#om .pl .sub{font:500 13px Inter,sans-serif;fill:rgba(255,255,255,.85)}
+#om .lf{cursor:pointer;opacity:0;pointer-events:none;transition:opacity .35s}
+#om .lf.show{opacity:1;pointer-events:auto}
+#om .lfl{opacity:0;transition:opacity .35s}
+#om .lfl.show{opacity:1;stroke:var(--c);stroke-width:2}
+.olegend button[aria-pressed=true]{border-color:var(--acc2);background:color-mix(in oklab,var(--acc2) 18%,transparent)}
+#om .lf circle{fill:var(--card);stroke:var(--c);stroke-width:2.2;transition:r .15s}
+#om .lf:hover circle,#om .lf.on circle{fill:var(--c)}
+#om .lf text{fill:var(--ink);font:600 21px Inter,sans-serif}
+#om .lf .hit{fill:transparent;stroke:none}
+#om .halo{fill:none;stroke-width:2.5;stroke-dasharray:5 6}
+#om .lf .nw{fill:var(--c);font:700 9.5px Inter,sans-serif}
+#om .core{cursor:pointer}
+#om .dim{opacity:.22;transition:opacity .2s}
+#om .ring{fill:none;stroke:var(--line);stroke-dasharray:2 7}
+#om .sat{fill:var(--acc2)}
+.opanel{position:sticky;top:76px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:18px;border-top:6px solid var(--pc,var(--acc2))}
+.opanel h3{font-size:22px;margin-bottom:6px}.opanel .k{font:700 12.5px Inter,sans-serif;color:var(--pc,var(--acc))}
+.opanel .go{display:inline-block;margin-top:10px;background:var(--pc,var(--acc2));color:#04201d;font-weight:700;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none}
+.olegend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.olegend button{border:1px solid var(--line);background:var(--zone);border-radius:999px;padding:6px 11px;font-weight:600;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.olegend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+</style>
+<h2>The Governance Orbit: our framework on one page</h2>
+<p class="lede">Most AI governance maps stop at four boxes: laws, standards, roles and controls. That tells you <i>what</i> exists, not how governance actually runs. The Orbit adds the two missing pillars: <b>Lifecycle</b> (when each control bites) and <b>Proof</b> (how you show a regulator it works). Six pillars circle one purpose: trustworthy AI. Pick a pillar to fan out its parts, then click any part for a short explanation and a jump straight to the detail.</p>
+<div class="ogrid">
+<div><svg id="om" viewBox="-720 -520 1440 1040" role="img" aria-label="Governance Orbit: six pillars, Rules, Standards, People, Controls, Lifecycle and Proof, around a Trust core"></svg>
+<div class="olegend" id="oleg" aria-label="Focus a pillar"></div><p class="small muted" style="margin-top:8px">Dashed rings mark what most governance maps leave out: the Lifecycle and Proof pillars, horizon scanning and the single crosswalk.</p></div>
+<aside class="opanel" id="opanel" aria-live="polite"></aside>
+</div>
+</div></section>
 
 <section id="rai"><div class="w">
 <h2>What responsible AI actually means</h2>
@@ -558,6 +600,89 @@ $('dashk').innerHTML=DASH.map(d=>`<div class="card"><div class="small muted">${e
 // sources
 const SRC=[['EU AI Act Omnibus agreement (Gibson Dunn)','https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/'],['Digital Omnibus adopted, dates (Fontvera)','https://fontvera.eu/intelligence/ai-act-omnibus-delay-failed'],['EU AI Act delay: what still applies (Evarnix)','https://evarnix.net/insights/blog/eu-ai-act-digital-omnibus-delay-high-risk-2027/'],['HKMA: Opening remarks, Finance + A.I. Forum (Oct 2026)','https://www.hkma.gov.hk/eng/news-and-media/speeches/2026/10/20261016-1/'],['HKMA ART framework (Hubbis)','https://www.hubbis.com/news/hkma-launches-art-framework-for-responsible-ai-adoption-in-banking'],['Hong Kong AI governance checklist (AW Lawyers)','https://www.awlawyers.co/blog/ai-governance-hong-kong-compliance-checklist'],['Hong Kong AI regulation (CMS)','https://cms.law/en/int/expert-guides/ai-regulation-scanner/hong-kong'],['MAS AI Risk Management Guidelines (PwC Singapore)','https://www.pwc.com/sg/en/services/risk/straightaways/mas-ai-risk-management-guidelines.html'],['MAS guidelines dates (RegReporting Desk)','https://regreportingdesk.com/mas-ai-risk-management-guidelines-financial-institutions/'],['APRA and ASIC expectations (Lexology)','https://www.lexology.com/library/detail.aspx?g=061d9301-dfd6-4769-94b1-7bc4141b6a6f'],['Australian AI rules for financial services (Blits)','https://www.blits.ai/ai-use-cases/regulations/au-ai-rules'],['Is there an AI Act in Australia? (AW Labs)','https://www.awlabs.com.au/guides/is-there-an-ai-act-in-australia'],['NZ Responsible AI Guidance for Businesses (MBIE)','https://www.mbie.govt.nz/business-and-employment/business/support-for-business/responsible-ai-guidance-for-businesses'],['NZ AI strategy (MBIE)','https://www.mbie.govt.nz/business-and-employment/economic-growth/digital-policy/new-zealands-ai-strategy-investing-with-confidence/addressing-barriers-to-ai-uptake-in-new-zealand'],['UAE: DIFC Regulation 10 and CBUAE (Nabeel Khan)','https://nabeelkhan.com/ai-governance/uae'],['Middle East AI compliance guide (Modulos)','https://www.modulos.ai/middle-east-ai-regulations/'],['AI regulation in the UAE (Ahli Law)','https://ahlilaw.com/blog/ai-regulation-uae-laws-authorities.html'],['ISO/IEC 42001 Annex A controls list (RiskProfs)','https://riskprofs.com/iso-42001-annex-a-controls-list/'],['NIST AI RMF','https://www.nist.gov/itl/ai-risk-management-framework'],['NIST SI RMF 2.0 draft','https://www.nist.gov/node/1914251'],['What counts as safe AI: ISO 42001 certifications (CEPA)','https://cepa.org/article/what-counts-as-safe-ai/'],['AWS second ISO 42001 surveillance audit','https://aws.amazon.com/blogs/security/aws-completed-its-second-iso-iec-420012023-surveillance-audit/'],['Google Cloud ISO/IEC 42001','https://cloud.google.com/security/compliance/iso-42001'],['Anthropic ISO 42001 certification','https://www.anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai'],['Anthropic Responsible Scaling Policy','https://www.anthropic.com/responsible-scaling-policy/rsp-v3-0'],['Frontier AI framework versions (Vorp Labs)','https://vorplabs.com/ai-regulatory-updates/frontier-ai-frameworks'],['Microsoft responsible AI governance structure','https://learn.microsoft.com/training/modules/embrace-responsible-ai-principles-practices/6-discuss-practices-responsible-ai-microsoft'],['Microsoft Responsible AI Transparency Report','https://www.microsoft.com/en-gb/corporate-responsibility/responsible-ai-transparency-report']];
 $('src').innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+
+// ===== Governance Orbit =====
+const OP=[
+{n:'Rules',sub:'what you must obey',c:'#0d9488',d:'The laws and supervisory expectations your AI must meet, from AI-specific acts to privacy, sector and cyber-resilience laws.',L:[
+['EU AI Act','Risk-based law: banned uses, high-risk duties, transparency and general-purpose model rules, with dates moved by the Digital Omnibus.','map:eu'],
+['Asia-Pacific supervisors','HKMA ART framework, MAS AI risk guidelines and APRA expectations: inventory, ownership, oversight and agent controls.','map:hk'],
+['Middle East','DIFC Regulation 10, CBUAE guidance and the UAE PDPL and AI Charter.','map:uae'],
+['AI laws elsewhere','South Korea, Japan, China, US states and the Council of Europe treaty.','#world'],
+['Privacy laws','GDPR, CCPA, India DPDP, Brazil LGPD and regional privacy laws applied to AI.','#world'],
+['Sector and cyber','Model risk, medical devices, hiring, consumer protection, NIS2, DORA and the Cyber Resilience Act.','#world'],
+['Horizon scanning','A standing watch on upcoming deadlines so nothing arrives as a surprise.','#time',1]]},
+{n:'Standards',sub:'how to do it well',c:'#2563eb',d:'The references that turn legal outcomes into repeatable practice: management systems, risk frameworks, ethics principles and security catalogues.',L:[
+['ISO/IEC 42001 family','42001 management system plus 23894 risk, 42005 impact assessment, 22989 vocabulary and 42006 certification.','#library'],
+['NIST AI RMF','Govern, Map, Measure, Manage, plus the generative AI profile and the draft 2.0.','#library'],
+['Ethics principles','OECD AI Principles, UNESCO Recommendation and the G7 Hiroshima Code.','#library'],
+['AI security catalogues','OWASP LLM and agentic guidance and MITRE ATLAS for threat modelling and red teams.','#library'],
+['One crosswalk','Every standard and law mapped onto one set of 31 controls, so evidence is collected once.','#controls',1]]},
+{n:'People',sub:'who decides',c:'#7c3aed',d:'Named accountability: the bodies, roles and value-chain positions that make decisions and own outcomes.',L:[
+['Board and council','Board sets appetite; an existing executive or risk committee runs AI as a standing item.','#ops'],
+['Accountable executive','One named owner of the programme, often a Chief AI Officer or CRO.','#ops'],
+['CISO, DPO and legal','Specialists for AI security, privacy and regulatory classification.','#ops'],
+['Owners and champions','A business owner per AI system and a champion in each unit.','#ops'],
+['Three lines','Builders, independent risk challenge and internal audit.','#ops'],
+['Value-chain roles','Provider, deployer, importer, distributor and the role switch to watch.','#roles'],
+['RACI','Who is responsible, accountable, consulted and informed for each activity.','#raci']]},
+{n:'Controls',sub:'what you do',c:'#db2777',d:'The 31 baseline controls in ten domains. Click a node to open the control with its evidence and owner.',L:[
+['Inventory and tiering','One register of every AI system and agent, each screened and tiered.','c:INV-01'],
+['Impact and privacy','Assess effects on people and society before build or purchase.','c:IMP-01'],
+['Data controls','Classification, quality, lineage, retention and confidential-data protection.','c:DAT-01'],
+['Model assurance','Evaluations, bias testing, independent validation and red teaming.','c:LIF-02'],
+['Agents and access','Agent identity, least privilege, tool allow-lists and spending limits.','c:SEC-03'],
+['Human oversight','In-the-loop or on-the-loop by design, with override and a kill switch.','c:HUM-01'],
+['Transparency','Disclose AI use, label generated content and explain decisions.','c:TRN-01'],
+['Monitoring and incidents','Logs, drift, audit trail, incident response and regulator reporting.','c:MON-02'],
+['Third parties','Vendor due diligence, contract clauses, concentration and exit.','c:TPR-01']]},
+{n:'Lifecycle',sub:'when it applies',c:'#ea580c',d:'Governance as a flow, not a policy binder: ten stages and three gates that decide when each control is required.',L:[
+['Intake','Every idea, purchase or SaaS AI feature is registered.','l:0',1],
+['Triage and tier','Prohibited-use screen, then a risk tier.','l:1',1],
+['Gate 1: build','Approval to build or buy, with conditions.','l:3',1],
+['Build and test','Testing, red teaming and validation.','l:5',1],
+['Gate 2: go-live','Evidence check before anything reaches customers.','l:6',1],
+['Operate and monitor','Guardrails, monitoring and change control.','l:7',1],
+['Gate 3: review and retire','Periodic re-approval and clean decommissioning.','l:8',1]]},
+{n:'Proof',sub:'how you show it',c:'#ca8a04',d:'What turns governance from documentation into evidence: metrics, maturity, assurance and certification.',L:[
+['Risk tiering tool','Tier any use case in 30 seconds and see its required controls.','#tier',1],
+['Evidence per control','Every control names the evidence an auditor will ask for.','#controls',1],
+['Board dashboard','Ten measures for the board, regulator and auditor.','#dash',1],
+['Maturity score','Score ten domains against a 0 to 5 rubric and see the gaps.','#mature',1],
+['Assurance and certification','Internal audit, external review and ISO/IEC 42001 certification.','#library',1],
+['Leaders\' playbook','How AWS, Microsoft, Google, Anthropic and OpenAI prove their governance.','#leaders',1]]}];
+{const o=['Standards','Rules','Controls','Proof','Lifecycle','People'];OP.sort((a,b)=>o.indexOf(a.n)-o.indexOf(b.n))}
+(function(){
+const sv=$('om'),N=OP.length,P=[];let cur=-1,auto=true,timer;
+let h='<circle class="ring" r="250"/><circle class="ring" r="420"/>';
+for(let k=0;k<3;k++){const R=k%2?420:250;h+=`<circle class="sat" r="${5-k}"><animateMotion dur="${26+k*9}s" repeatCount="indefinite" path="M0,-${R} A${R},${R} 0 1 1 -0.1,-${R}" begin="${-k*5}s"/></circle>`}
+let links='',leaves='',pills='';
+OP.forEach((p,i)=>{const a=-Math.PI/2+i*2*Math.PI/N,px=250*Math.cos(a),py=250*Math.sin(a);P.push([px,py]);
+links+=`<path class="lk core-l" data-p="${i}" style="--c:${p.c}" d="M0,0 L${px.toFixed(1)},${py.toFixed(1)}"/>`;
+const m=p.L.length,span=Math.min(2.7,0.36*m);
+p.L.forEach((l,j)=>{const b=a-span/2+span*(m===1?.5:j/(m-1)),r=420,x=r*Math.cos(b),y=r*Math.sin(b);
+const right=Math.cos(b)>0.2,left=Math.cos(b)<-0.2,anc=right?'start':left?'end':'middle',tx=x+(right?24:left?-24:0),ty=y+(right||left?6:(Math.sin(b)>0?38:-24));
+links+=`<path class="lk lfl" data-p="${i}" style="--c:${p.c}" d="M${px.toFixed(1)},${py.toFixed(1)} Q${(px*.35+x*.65).toFixed(1)},${(py*.35+y*.65).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}"/>`;
+leaves+=`<g class="lf" data-p="${i}" data-l="${j}" style="--c:${p.c};transition-delay:${j*45}ms" tabindex="-1" role="button" aria-label="${esc(l[0])}"><circle class="hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="26"/>${l[3]?`<circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" stroke="${p.c}"/>`:''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anc}">${esc(l[0])}</text></g>`});
+pills+=`<g class="pl" data-p="${i}" tabindex="0" role="button" aria-label="${p.n} pillar">${(p.n==='Lifecycle'||p.n==='Proof')?`<circle class="halo" cx="${px}" cy="${py}" r="80" stroke="${p.c}"/>`:''}<circle cx="${px}" cy="${py}" r="66" fill="${p.c}"/><text x="${px}" y="${py+3}">${p.n}</text><text class="sub" x="${px}" y="${py+22}">${p.sub}</text></g>`});
+h+=links+`<g class="core" tabindex="0" role="button" aria-label="Trust core"><circle r="100" fill="var(--hd)" stroke="var(--acc2)" stroke-width="3"/><circle r="100" fill="none" stroke="var(--acc2)"><animate attributeName="r" values="100;140" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.8s" repeatCount="indefinite"/></circle><text y="-6" text-anchor="middle" fill="#fff" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="30">Trust</text><text y="20" text-anchor="middle" fill="#99f6e4" font-family="Inter,sans-serif" font-size="14">8 principles</text><text y="38" text-anchor="middle" fill="#99f6e4" font-family="Inter,sans-serif" font-size="14">at the centre</text></g>`+leaves+pills;
+sv.innerHTML=h;
+$('oleg').innerHTML=OP.map((p,i)=>`<button data-p="${i}" aria-pressed="false"><i style="background:${p.c}"></i>${p.n}</button>`).join('');
+const pan=$('opanel');
+function focus(i){cur=i;sv.querySelectorAll('.pl').forEach(e=>e.classList.toggle('dim',i>=0&&+e.dataset.p!==i));sv.querySelectorAll('.lf').forEach(e=>{const on=+e.dataset.p===i;e.classList.toggle('show',on);e.tabIndex=on?0:-1});sv.querySelectorAll('.lfl').forEach(e=>e.classList.toggle('show',+e.dataset.p===i));sv.querySelectorAll('.core-l').forEach(e=>e.classList.toggle('hot',+e.dataset.p===i));[...$('oleg').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===i))}
+function stop(){auto=false;clearInterval(timer)}
+function go(t){if(t.startsWith('c:')){openC(t.slice(2));return}if(t.startsWith('map:')){jc=t.slice(4);jr();t='#map'}if(t.startsWith('l:')){const k=+t.slice(2);document.querySelector(`#flow .st[data-i="${k}"]`)?.dispatchEvent(new MouseEvent('click',{bubbles:true}));t='#life'}document.querySelector(t)?.scrollIntoView({behavior:'smooth'})}
+function showP(i){const p=OP[i];focus(i);sv.querySelectorAll('.lf').forEach(e=>e.classList.remove('on'));pan.style.setProperty('--pc',p.c);pan.innerHTML=`<div class="k">PILLAR · ${esc(p.sub.toUpperCase())}</div><h3>${p.n}</h3><p>${esc(p.d)}</p><ul class="t small">${p.L.map((l,j)=>`<li><a href="#" data-p="${i}" data-l="${j}" class="olink">${esc(l[0])}</a>${l[3]?' <span class="pill">beyond the usual map</span>':''}</li>`).join('')}</ul>`}
+function showL(i,j){const p=OP[i],l=p.L[j];focus(i);sv.querySelectorAll('.lf').forEach(e=>e.classList.toggle('on',+e.dataset.p===i&&+e.dataset.l===j));pan.style.setProperty('--pc',p.c);pan.innerHTML=`<div class="k">${esc(p.n.toUpperCase())} · ${esc(p.sub)}</div><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p>${l[3]?'<p class="small muted">Most published governance maps leave this out. It is part of what makes this framework operational.</p>':''}<button class="go" data-t="${l[2]}">Open the detail →</button> <button class="chip" data-back="${i}" style="margin-left:6px">All of ${p.n}</button>`}
+function showCore(){focus(-1);pan.style.setProperty('--pc','var(--acc2)');pan.innerHTML=`<div class="k">THE CENTRE</div><h3>Trust</h3><p>Everything in the Orbit serves eight commitments: accountability, fairness, transparency, human oversight, safety and security, privacy, reliability and societal benefit.</p><p class="small muted">Pick a pillar on the map or below it. Its items fan out; each one opens a short explanation and a link into the detail.</p><button class="go" data-t="#rai">See the 8 principles →</button>`}
+sv.addEventListener('click',e=>{const lf=e.target.closest('.lf.show'),pl=e.target.closest('.pl');stop();if(lf)showL(+lf.dataset.p,+lf.dataset.l);else if(pl)showP(+pl.dataset.p);else if(e.target.closest('.core'))showCore()});
+sv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('oleg').onclick=e=>{const b=e.target.closest('button');if(b){stop();showP(+b.dataset.p)}};
+pan.addEventListener('click',e=>{const g=e.target.closest('.go'),bk=e.target.closest('[data-back]'),ol=e.target.closest('.olink');stop();if(g)go(g.dataset.t);if(bk)showP(+bk.dataset.back);if(ol){e.preventDefault();showL(+ol.dataset.p,+ol.dataset.l)}});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){let k=0;timer=setInterval(()=>{if(!auto)return;focus(k%N);k++},3200)}
+showCore();
+const hs=location.hash.match(/^#orbit-(\w+)/);if(hs){const i=OP.findIndex(p=>p.n.toLowerCase()===hs[1]);if(i>=0)showP(i)}
+})();
 </script>
 </body>
 </html>
