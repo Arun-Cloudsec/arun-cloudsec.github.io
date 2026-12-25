@@ -6,8 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic AI Platform Architecture Playbook: how to design it, and how to answer it</title>
-<meta name="description" content="A 360-degree playbook for designing an enterprise agentic AI platform: a step-by-step answer method, TOGAF and SABSA, design principles, every layer from business to infrastructure, landing zone and Kubernetes controls, cost, latency and availability, guardrails and red teaming, an animated reference architecture, and plain-language answers to 12 Forward Deployed Engineer interview challenges.">
-<meta name="claude:search" content="Agentic AI platform architecture playbook: 10-step method for system design interviews, TOGAF ADM phases and SABSA layers applied to AI agents, 12 architecture principles, business/application/data/model/infrastructure/security/operations considerations, Azure and AWS landing zone and Kubernetes (AKS/EKS/GKE) cluster controls, GPU serving, cost/latency/availability targets, guardrails and red teaming, animated reference architecture walkthrough for a bank, and plain-language answers to 12 OpenAI Forward Deployed Engineer style challenges (multi-tenant RAG, tool calling idempotency, wrong tool debugging, inference cost, human approval, evals, prompt injection, streaming failures, document pipelines, latency spikes, ambiguous requirements, trade-off presentations).">
+<meta name="description" content="A 360-degree playbook for designing an enterprise agentic AI platform: a step-by-step answer method, TOGAF and SABSA, design principles, every layer from business to infrastructure, landing zone and Kubernetes controls, cost, latency and availability, guardrails and red teaming, an animated reference architecture, and plain-language answers to 12 interview-style scenario questions.">
+<meta name="claude:search" content="Agentic AI platform architecture playbook: 10-step method for system design interviews, TOGAF ADM phases and SABSA layers applied to AI agents, 12 architecture principles, business/application/data/model/infrastructure/security/operations considerations, Azure and AWS landing zone and Kubernetes (AKS/EKS/GKE) cluster controls, GPU serving, cost/latency/availability targets, guardrails and red teaming, animated reference architecture walkthrough for a bank, and plain-language answers to 12 original scenario questions of the kind asked in Forward Deployed Engineer and architect interviews (data isolation in shared RAG, safe retries for agent actions, wrong-tool debugging, cutting model cost, human approval, proving answer quality, hidden-instruction attacks, streams that stop halfway, high-volume document processing, slow-response investigations, vague customer asks, explaining design options to executives).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -96,12 +96,12 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
 </head>
 <body>
 <nav class="xbar" aria-label="Portal"><div class="w"><a href="https://arun-cloudsec.github.io/">← Hub</a><span>Arun Ponniah · Cloud, AI &amp; security portal</span>
-<nav aria-label="Page"><a href="#method">Answer method</a><a href="#walk">Reference architecture</a><a href="#frameworks">TOGAF &amp; SABSA</a><a href="#layers">Layers</a><a href="#platform">Landing zone &amp; K8s</a><a href="#nfr">Cost, latency, availability</a><a href="#challenges">12 challenges</a></nav></div></nav>
+<nav aria-label="Page"><a href="#method">Answer method</a><a href="#walk">Reference architecture</a><a href="#frameworks">TOGAF &amp; SABSA</a><a href="#layers">Layers</a><a href="#platform">Landing zone &amp; K8s</a><a href="#nfr">Cost, latency, availability</a><a href="#challenges">12 scenarios</a></nav></div></nav>
 
 <header class="hero"><div class="w">
 <h1>Agentic AI Platform Architecture: <em>how to design it, and how to answer it</em></h1>
-<p class="sub">A 360-degree playbook for anyone asked "how would you design an enterprise AI agent platform?", whether in a design review, a customer workshop or an interview at a cloud provider, a bank or a consultancy. It covers one method, two frameworks (TOGAF and SABSA), seven layers, the platform controls, and plain-language answers to 12 common Forward Deployed Engineer challenges.</p>
-<div class="kpis"><div><b>10</b><span>step answer method</span></div><div><b>7</b><span>architecture layers</span></div><div><b>12</b><span>design principles</span></div><div><b>12</b><span>challenges answered</span></div><div><b>11</b><span>step animated walkthrough</span></div></div>
+<p class="sub">A 360-degree playbook for anyone asked "how would you design an enterprise AI agent platform?", whether in a design review, a customer workshop or an interview at a cloud provider, a bank or a consultancy. It covers one method, two frameworks (TOGAF and SABSA), seven layers, the platform controls, and plain-language answers to 12 interview-style scenario questions.</p>
+<div class="kpis"><div><b>10</b><span>step answer method</span></div><div><b>7</b><span>architecture layers</span></div><div><b>12</b><span>design principles</span></div><div><b>12</b><span>scenarios answered</span></div><div><b>11</b><span>step animated walkthrough</span></div></div>
 </div></header>
 
 <main>
@@ -190,8 +190,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid 
 
 <!-- CHALLENGES -->
 <section id="challenges"><div class="w">
-<h2>12 Forward Deployed Engineer challenges, answered in plain language</h2>
-<p class="lede">Each answer starts with a one-line version you could say to a non-technical person, then the steps to talk through, the trade-off to mention, and the mistake to avoid. Each is mapped to the layers above and to the qualities it affects.</p>
+<h2>12 scenario questions, answered in plain language</h2>
+<p class="lede">These are our own scenario questions of the kind asked in Forward Deployed Engineer and architect interviews. Each answer starts with a one-line version you could say to a non-technical person, then the steps to talk through, the trade-off to mention, and the mistake to avoid. Each is mapped to the layers above and to the qualities it affects.</p>
 <div class="filter" id="qfilter" aria-label="Filter challenges by layer"></div>
 <div id="qs"></div>
 </div></section>
@@ -363,62 +363,62 @@ $('#tests').innerHTML=[
 
 /* ===================== 12 CHALLENGES ===================== */
 const QS=[
-{n:1,t:'Design a secure, multi-tenant enterprise RAG system',lay:['data','sec','app'],q:['sec','cost','lat','scale'],
+{n:1,t:'Several client companies share one AI knowledge assistant. How do you keep each company\'s documents separate and safe?',lay:['data','sec','app'],q:['sec','cost','lat','scale'],
  plain:'Think of a library shared by many companies, where every reader can only ever see their own company\'s shelves, and every answer shows which book it came from.',
  steps:['Clarify: how many tenants, how much data, how sensitive, which regions, how fresh must answers be.','Ingestion: connectors pull documents, parse and chunk them, scan for malware, PII and hidden instructions, then embed them. Copy each document\'s permissions into its metadata.','Storage: a separate namespace or index per tenant (a separate index or account for large or regulated tenants), encrypted with that tenant\'s key.','Query: identify the user, get their tenant and groups, run hybrid search (vector plus keyword) filtered by tenant and permissions, rerank, and send only the top passages to the model.','Answer with citations; output checks for other tenants\' data; log everything.','Prove it: test with a user who should see nothing, and run evals for groundedness.'],
  trade:'Index per tenant gives the strongest isolation but costs more and is harder to manage at thousands of tenants. A shared index with namespaces and filters is cheaper, but one filter bug leaks data, so test it hard.',
  avoid:'Relying on the prompt ("do not show other tenants\' data") instead of filtering before the model sees anything.'},
-{n:2,t:'Implement reliable tool calling with retries and idempotency',lay:['app'],q:['rel','avail'],
+{n:2,t:'An agent\'s call to a business system times out halfway. How do you retry safely without doing the action twice?',lay:['app'],q:['rel','avail'],
  plain:'If you press "pay" twice because the screen froze, you should still only pay once.',
  steps:['Validate every tool call against a JSON schema before running it.','Set a timeout on every call.','Retry only errors that are temporary (timeouts, rate limits, 503s), with exponential back-off and jitter. Never retry validation errors.','Give each action an idempotency key (for example conversation id plus step number). The tool stores it, and returns the first result if it sees the key again.','Add a circuit breaker so a failing system is not hammered, and a dead-letter queue plus human escalation when retries run out.','Use an outbox pattern for side effects, and trace every attempt with one correlation id.'],
  trade:'More retries raise success rates but add latency and cost. Exactly-once delivery is very hard; at-least-once plus idempotency is the practical answer.',
  avoid:'Retrying a payment or email without an idempotency key.'},
-{n:3,t:'Debug an agent that repeatedly invokes the wrong tool',lay:['model','app','ops'],q:['qual','rel'],
+{n:3,t:'Your agent keeps picking the wrong tool for the job. How do you find out why and fix it for good?',lay:['model','app','ops'],q:['qual','rel'],
  plain:'Like a new staff member who keeps grabbing the wrong form because two forms have almost the same name.',
  steps:['Reproduce it from traces: which inputs, which tool chosen, what the model "thought".','Check the tool definitions: overlapping names or vague descriptions are the usual cause. Too many tools at once is the next.','Check the context: were instructions cut off by a long conversation? Did a tool error send it into a loop? Did tool output contain text that steered it (injection)?','Fix: clear, distinct names; descriptions that say when to use and when not to; fewer tools per step through routing; a few examples; force a tool where the choice is known.','Add guards: loop detection and a step limit.','Build a tool-selection eval set from the failures, and run it before every release.'],
  trade:'Tighter routing and fewer tools improve accuracy but reduce flexibility. Fine-tuning helps at scale but slows iteration.',
  avoid:'Only rewriting the system prompt and hoping, without an eval to prove the fix.'},
-{n:4,t:'Reduce inference costs without compromising response quality',lay:['model','ops'],q:['cost','qual','lat'],
+{n:4,t:'The model bill has tripled. How do you bring it down without users noticing worse answers?',lay:['model','ops'],q:['cost','qual','lat'],
  plain:'Do not send every question to the most expensive expert. Most questions can be answered by a junior colleague, and the same question asked twice does not need to be answered twice.',
  steps:['Measure first: cost per task, and where the tokens go (system prompt, retrieved text, history, output).','Build an eval set so quality is checked after every change.','Route: a small model for simple and classification steps, a large model only for hard reasoning.','Cache: prompt caching for long fixed instructions, and response caching for repeated questions.','Trim: better retrieval (fewer, better chunks), summarised history, capped output length.','Use batch processing for work that is not urgent; consider fine-tuning or distilling a smaller model, or self-hosting at steady high volume.','Roll out each change with an A/B test against the evals.'],
  trade:'Smaller models and shorter context are cheaper and faster but can lose quality on hard cases; routing keeps the big model for those.',
  avoid:'Cutting cost without an eval, then discovering quality dropped from customer complaints.'},
-{n:5,t:'Design an agentic workflow with human approval',lay:['app','sec','biz'],q:['gov','sec','rel'],
+{n:5,t:'An agent can send payments and emails. Where do you put a person in the loop, and how does that work in practice?',lay:['app','sec','biz'],q:['gov','sec','rel'],
  plain:'The agent prepares the paperwork; a person signs before anything that cannot be undone.',
  steps:['Sort actions into risk tiers: read only, reversible change, and irreversible, external or financial.','Require approval only for the high tier, so people do not get approval fatigue.','Use a durable workflow engine: the agent pauses, saves its state, and resumes when approved, even hours later.','Show the approver the exact action, the evidence and the agent\'s reasoning, in the tool they already use.','Apply separation of duties for high-value actions, timeouts and escalation to a backup approver.','Log every request and decision; allow rollback where possible.'],
  trade:'More approvals mean more safety but slower work and rubber-stamping. Risk tiers keep approvals meaningful.',
  avoid:'An approval screen that shows "Approve action?" without the real recipient, amount or content.'},
-{n:6,t:'Build an evaluation pipeline for LLM-generated responses',lay:['ops','model'],q:['qual','gov'],
+{n:6,t:'How do you prove the AI\'s answers are good enough to ship, and spot when they get worse?',lay:['ops','model'],q:['qual','gov'],
  plain:'Like exam papers with an answer key that you rerun every time you change the recipe, so you know straight away if things got worse.',
  steps:['Agree with the business what good means: correct, grounded in sources, complete, right tone, safe, task done.','Build a golden dataset from real questions, edge cases and attack prompts, with expected answers or grading rules.','Graders: exact checks where possible, code checks for format, and an LLM judge for open answers, calibrated against human reviewers.','Run it in CI on every prompt, model or tool change, with thresholds that block a release.','In production, sample live traffic, collect user feedback, and watch for drift.','Show it on a dashboard per use case and per model version.'],
  trade:'LLM judges are cheap and fast but can be biased; human review is accurate but slow. Use humans to calibrate the judge.',
  avoid:'Judging quality by trying a few prompts by hand before launch.'},
-{n:7,t:'Prevent prompt injection in enterprise AI applications',lay:['sec','app'],q:['sec'],
+{n:7,t:'Hidden text in an email or web page could take over your assistant. How do you stop it doing damage?',lay:['sec','app'],q:['sec'],
  plain:'The model cannot reliably tell instructions from data, so assume it will sometimes be fooled, and make sure a fooled model cannot do much damage.',
  steps:['Explain the two kinds: direct (typed by the user) and indirect (hidden in emails, web pages, documents or tool results).','Shrink the blast radius: least-privilege tools, on-behalf-of tokens, no secrets in prompts.','Mark untrusted content as data (spotlighting), and strip any delimiters it contains.','Add input classifiers and output checks (DLP, groundedness).','Put allow-lists on tools and network egress, and human approval for risky actions.','Test continuously with red teaming and automated attack suites; monitor guardrail blocks.'],
  trade:'Stricter filters block more attacks but also more legitimate requests. Architecture controls (least privilege, approvals) give protection without hurting usability.',
  avoid:'Claiming a better system prompt or a word filter "solves" prompt injection.'},
-{n:8,t:'Debug intermittent failures in streaming API responses',lay:['infra','app','ops'],q:['rel','lat'],
+{n:8,t:'Users say answers sometimes stop halfway while typing out. Where do you look first?',lay:['infra','app','ops'],q:['rel','lat'],
  plain:'Like a phone call that drops now and then: check the line, the towers and the phones before blaming the person speaking.',
  steps:['Collect the pattern: when, which clients and regions, what fails (timeouts, cut-off streams, 429s, 5xx), and how often.','Follow one failed request end to end with its trace id.','Usual suspects: load balancer or proxy idle timeouts and buffering (streaming needs buffering off and keep-alive heartbeats), gateway time limits, HTTP/2 versus HTTP/1.1 issues, client code that mishandles partial chunks.','Also check: provider rate limits or errors upstream, and pods being killed mid-stream during scale-in or deploys (add graceful shutdown and connection draining).','Fix: align timeouts across layers, send heartbeats, make clients resume or retry with a request id, handle partial events.','Add synthetic tests that stream from each region and alert on cut-offs.'],
  trade:'Longer timeouts reduce cut-offs but hold more connections open and cost capacity.',
  avoid:'Raising every timeout without finding which layer actually drops the connection.'},
-{n:9,t:'Design a scalable enterprise document-processing pipeline',lay:['data','infra','app'],q:['scale','cost','rel'],
+{n:9,t:'Thousands of contracts and forms arrive every day. How do you read, check and file them reliably with AI?',lay:['data','infra','app'],q:['scale','cost','rel'],
  plain:'A factory line: receive, sort, read, check and file. If one station gets busy, you add workers to that station only.',
  steps:['Intake from uploads, email and connectors into object storage; scan for malware.','Put an event on a queue for each document.','Stateless workers per stage: OCR and layout, classify, extract fields with an LLM into a fixed schema, validate, redact PII.','Send low-confidence results to a human review queue; their corrections improve the system.','Make each stage idempotent with retries and a dead-letter queue; autoscale each stage on queue depth.','Store results with lineage (which model, prompt and version); use batch APIs for cost; track cost and accuracy per page.'],
  trade:'Higher accuracy (bigger models, two-pass checks, human review) costs more per page. Real-time processing costs more than overnight batch.',
  avoid:'One big script that processes documents in sequence and cannot recover from a failure halfway.'},
-{n:10,t:'Investigate a production AI system experiencing latency spikes',lay:['ops','infra','model'],q:['lat','avail'],
+{n:10,t:'The assistant is suddenly slow at certain times of day. How do you track down the cause?',lay:['ops','infra','model'],q:['lat','avail'],
  plain:'Find out where the time is going before you fix anything.',
  steps:['Define the symptom: time to first token or total time, p95 or p99, which users, since when.','Line it up with events: deploys, traffic peaks, model or prompt changes, provider status.','Break one slow request down with tracing: gateway, guardrails, retrieval, model, tools.','Common causes: provider throttling or queueing, prompts growing longer, cold starts during scale-out, GPU saturation, a slow vector store or tool, retry storms.','Fix the actual cause: stream responses, cache, run tool calls in parallel, provisioned throughput, scale out earlier, tighter timeouts, regional routing.','Set latency SLOs and alerts so you see the next spike before users do.'],
  trade:'Provisioned capacity gives steady latency but costs money even when idle; on-demand is cheaper but varies.',
  avoid:'Upgrading to a bigger model or more servers before you know where the delay is.'},
-{n:11,t:'Transform ambiguous customer requirements into a technical solution',lay:['biz'],q:['gov','cost'],
+{n:11,t:'A customer says only "we want AI". How do you turn that into something worth building?',lay:['biz'],q:['gov','cost'],
  plain:'Find the real problem before building anything. "We want an AI chatbot" usually means "our staff waste hours finding answers".',
  steps:['Ask about outcomes: what changes for the business, and how will we measure it?','Understand users, the current process, the data available and the constraints (regulation, budget, timeline, risk appetite).','Write a one-page problem statement with success criteria, and agree it with the customer.','Map options from simplest to most complex: better search, RAG assistant, workflow automation, autonomous agent. Pick the simplest that meets the goal.','Build a thin slice with real data in days, measure it with evals and real users, and iterate.','Record decisions (architecture decision records) and plan the path to production: security, operations, cost.'],
  trade:'Moving fast with a prototype builds trust but can skip security and operations thinking; plan both from the start.',
  avoid:'Building the most impressive agent instead of the simplest thing that solves the problem.'},
-{n:12,t:'Present architectural trade-offs to enterprise stakeholders',lay:['biz'],q:['gov','cost','sec'],
+{n:12,t:'You have three design options. How do you explain the trade-offs to executives and get a decision?',lay:['biz'],q:['gov','cost','sec'],
  plain:'Explain it like choosing a car: price, safety, speed and running cost. Give your recommendation first, then show the options.',
  steps:['Start with the decision needed and your recommendation, in one sentence (answer first).','Show two or three options in a simple table against the criteria they care about: cost, risk, time to deliver, quality, lock-in.','Explain why you recommend one, and what would change your mind.','Name the risks and how you will reduce them.','Adjust the depth to the audience: the CFO wants cost and benefit, the CISO wants risk and controls, the CIO wants fit and roadmap.','Use one clear diagram and real numbers.'],
  trade:'Too much detail loses executives; too little loses engineers. Prepare a backup slide for each deep question.',
