@@ -50,7 +50,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .spin{animation:spin 80s linear infinite;transform-origin:230px 230px}.spin .nd{animation:spin 80s linear infinite reverse;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 nav.sec{background:var(--bg);border-bottom:1px solid var(--line)}
-nav.sec a{color:var(--ink);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;background:var(--zone);white-space:nowrap}
+nav.sec .w{overflow-x:auto;scrollbar-width:thin}nav.sec a{flex:0 0 auto;color:var(--ink);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;background:var(--zone);white-space:nowrap}
 @media(min-width:900px){nav.sec{position:sticky;top:0;z-index:6}}
 .grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -154,7 +154,7 @@ footer{padding:28px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 </div></header>
 
 <nav class="sec" aria-label="Sections"><div class="w scroll" style="display:flex;gap:6px;padding:10px clamp(16px,3vw,32px)">
-<a href="#orbit">Framework map</a><a href="#rai">Responsible AI</a><a href="#map">Regulation map</a><a href="#time">Timeline</a><a href="#world">Global watchlist</a><a href="#roles">Value-chain roles</a><a href="#library">Standards library</a><a href="#controls">Control matrix</a><a href="#cover">Coverage</a><a href="#life">Lifecycle flow</a><a href="#registry">Evidence registry</a><a href="#ops">Operating model</a><a href="#tier">Risk tiering</a><a href="#leaders">How leaders govern</a><a href="#mature">Maturity check</a><a href="#dash">Dashboard</a><a href="#plan">90-day plan</a><a href="#sources">Sources</a>
+<a href="#orbit">Framework map</a><a href="#rai">Responsible AI</a><a href="#map">Regulation map</a><a href="#time">Timeline</a><a href="#world">Global watchlist</a><a href="#roles">Value-chain roles</a><a href="#library">Standards library</a><a href="#controls">Control matrix</a><a href="#cover">Coverage</a><a href="#life">Lifecycle flow</a><a href="#evidence">Can you show it?</a><a href="#blind">Blind spots</a><a href="#ops">Operating model</a><a href="#tier">Risk tiering</a><a href="#leaders">How leaders govern</a><a href="#mature">Maturity check</a><a href="#dash">Dashboard</a><a href="#plan">90-day plan</a><a href="#sources">Sources</a>
 </div></nav>
 
 
@@ -273,107 +273,82 @@ footer{padding:28px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 </div></section>
 
 <style>
-.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:18px}
-@media(max-width:900px){.rg{grid-template-columns:minmax(0,1fr)}}
-.rtree{background:#070a14;color:#d7dcea;border-radius:14px;padding:14px 10px;font:13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;max-height:640px;overflow:auto}
-.rtree button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:3px 8px;border-radius:7px;cursor:pointer;white-space:nowrap}
-.rtree button:hover{background:#151b2e}.rtree button[aria-pressed=true]{background:#123b37;color:#7ff0e0}
-.rtree .f{color:#fcd34d}.rtree .x{color:#93c5fd}.rtree .new{font:600 10.5px Inter,sans-serif;color:#5eead4;border:1px dashed #5eead4;border-radius:999px;padding:0 6px;margin-left:6px}
-.rdet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;align-self:start;position:sticky;top:12px}
-.rdet h3{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:16px;margin-bottom:6px}
-.rdet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:14.5px}.rdet dt{font-weight:700;color:var(--mut)}.rdet dd{margin:0}
-.rdet .cid{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 9px;font:600 12.5px Inter,sans-serif;margin:0 4px 4px 0;background:none;cursor:pointer}
-.rwalk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
-@media(max-width:900px){.rwalk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.rwalk div{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}.rwalk b{display:block;font-family:"Space Grotesk";font-size:15px;margin-bottom:4px}
-.rcode{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
-.rcode div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
-.rbtn{border:1px solid var(--line);background:var(--zone);border-radius:10px;padding:7px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:18px}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.qc .qn{font:700 13px "JetBrains Mono",ui-monospace,monospace;color:var(--acc)}
+.qc h3{font-size:17px;margin:0}
+.qc ul{margin:0;padding-left:18px;font-size:14.5px}.qc li{margin:2px 0}
+.qc .rf{font-size:13.5px;background:light-dark(#fef2f2,#2a1215);border-radius:10px;padding:7px 10px}
+.qc .ids{display:flex;flex-wrap:wrap;gap:4px}
+.qc .ids button{border:1px solid var(--acc);color:var(--acc);background:none;border-radius:999px;padding:1px 9px;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.qc .ans{display:flex;gap:6px;margin-top:auto}
+.qc .ans button{flex:1;border:1px solid var(--line);background:var(--zone);border-radius:9px;padding:6px 0;font-weight:600;font-size:13.5px;cursor:pointer}
+.qc .ans button[aria-pressed=true][data-v="2"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.qc .ans button[aria-pressed=true][data-v="1"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.qc .ans button[aria-pressed=true][data-v="0"]{background:var(--bad);border-color:var(--bad);color:#fff}
+.qscore{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px;background:var(--zone);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qscore .bar{flex:1 1 260px;height:14px;border-radius:7px;background:var(--line);overflow:hidden}.qscore .bar i{display:block;height:100%;background:var(--acc2);transition:width .4s}
+.bs{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:18px}
+.bs details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bs summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.bs summary::-webkit-details-marker{display:none}
+.bs summary b{font:700 20px "Space Grotesk";color:var(--acc);width:28px}
+.bs summary h3{margin:0;font-size:17px}.bs summary p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.bs .bb{padding:0 16px 16px 56px;font-size:14.5px}.bs .bb ul{margin:4px 0 8px;padding-left:18px}.bs .bb li{margin:3px 0}
+.ladder{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.ladder td,.ladder th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}.ladder th{background:var(--zone)}
 </style>
-<section id="registry"><div class="w">
-<h2>The evidence registry: one home for every governance artefact</h2>
-<p class="lede">Policies and controls only count if you can show them. Keep every AI governance artefact in one structured registry, ideally a version-controlled repository, so anyone can answer "show me" in minutes. Click any folder or file to see what it holds, who owns it, how often it is reviewed and which controls it proves. Items marked <span style="border:1px dashed var(--acc);color:var(--acc);border-radius:999px;padding:0 6px;font-size:12px;font-weight:600">beyond the usual</span> are often missing from registry templates.</p>
-<div class="rg"><div><div class="rtree" id="rtree" role="group" aria-label="Registry folder structure"></div>
-<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="rbtn" id="rcopy">Copy the structure</button><span id="rcopied" style="font-size:13.5px;color:var(--mut);align-self:center"></span></div></div>
-<div class="rdet" id="rdet" aria-live="polite"></div></div>
+<section id="evidence"><div class="w">
+<h2>Can you show it? Twelve questions every AI audit comes down to</h2>
+<p class="lede">Auditors, regulators and boards rarely ask for your framework. They ask questions, and they want proof. For each question below: the evidence that answers it, the warning sign that it doesn't, and the controls behind it. Rate yourself honestly; the score stays in your browser.</p>
+<div class="qgrid" id="qgrid"></div>
+<div class="qscore"><b id="qtot">Evidence readiness: not rated yet</b><div class="bar"><i id="qbar" style="width:0%"></i></div><span id="qhint" style="font-size:14px;color:var(--mut)"></span></div>
+<p style="font-size:14px;color:var(--mut);margin-top:14px">Tip: keep this evidence in one version-controlled place, organised by AI system, so the change history itself proves who approved what and when, and runtime guardrails can read the same files that document them.</p>
+</div></section>
 
-<h3 style="margin-top:30px">How an auditor or regulator walks through it</h3>
-<div class="rwalk">
-<div><b>1. Start here</b>Read how the registry works and who is accountable for what.</div>
-<div><b>2. Pick a system</b>Open its folder from the inventory list; check its risk tier and approval.</div>
-<div><b>3. Follow the evidence</b>From the approval, trace the impact assessment, tests and red-team results it relied on.</div>
-<div><b>4. Check it is live</b>Compare monitoring thresholds, incidents and changes since approval.</div>
-<div><b>5. Sample decisions</b>Pull a few high-impact decisions from the audit trail and check the human review.</div>
-</div>
-
-<h3 style="margin-top:30px">Keep it as code, not as a shared drive</h3>
-<div class="rcode">
-<div><b>Version control</b><br>Every change is a reviewed pull request, so the history itself is evidence of who approved what and when.</div>
-<div><b>Automated checks</b><br>A pipeline fails if a system folder is missing a required file, an approval has expired, or an owner has left.</div>
-<div><b>Guardrails from the same files</b><br>Runtime controls read the guardrail files directly, so what is documented is what actually runs.</div>
-<div><b>Access and retention</b><br>Read access for auditors, write access by role, and deletion only by the retention schedule.</div>
-</div>
+<section id="blind"><div class="w">
+<h2>Blind spots: ten things most AI governance programmes miss</h2>
+<p class="lede">These gaps come up again and again in 2026 surveys, regulator guidance and post-incident reviews. Open each one to see why it matters, what to do, and which controls cover it.</p>
+<div class="bs" id="bsl"></div>
 </div></section>
 
 <script>
-(()=>{const R=[
-['00-start-here/',0,'Orientation for anyone using the registry.','AI governance lead','Yearly',['MON-03']],
-['how-to-use-this-registry.md',1,'A plain-language guide for auditors, regulators and new staff: what is where and how to trace a decision.','AI governance lead','Yearly',['LIF-04','MON-03']],
-['accountability-map.md',1,'Who owns each system, who approves, and the escalation path from engineer to board, in plain words.','Accountable executive','Quarterly',['GOV-02']],
-['10-ai-inventory/',0,'One record for every AI system and agent in use, including vendor tools.','AI governance lead','Continuous',['INV-01']],
-['register.csv',1,'One row per system or agent: ID, owner, purpose, risk tier, status, next review date.','AI governance lead','Monthly',['INV-01','INV-02']],
-['{use-case-id}/',1,'A folder for each AI system or agent in production or pilot.','System owner','Per change',['INV-01']],
-['profile.yaml',2,'Owner, business purpose, users affected, risk tier, regulatory role (for example provider or deployer under the EU AI Act) and lifecycle status.','System owner','Per change',['INV-01','INV-02']],
-['model-and-data-sheet.md',2,'Models and versions used, training and grounding data sources, known limits and intended use.','Technical lead','Per change',['LIF-01','LIF-04','DAT-01']],
-['impact-assessment.md',2,'The AI impact assessment, including a privacy impact assessment and, where the law requires it, a fundamental rights impact assessment.','Risk and privacy','Yearly or on major change',['IMP-01','IMP-02']],
-['approval-record.md',2,'The gate decision: who approved, conditions attached and when approval expires.','Approver named in the accountability map','At each gate',['IMP-03']],
-['change-history.md',2,'Every change to models, prompts, tools or data, and whether it triggered re-approval.','Technical lead','Per change',['LIF-03']],
-['retirement-record.md',2,'When and how the system was switched off, data deleted or archived, and users informed.','System owner','At decommission',['LIF-05'],1],
-['20-rules/',0,'The rules every AI system must follow.','Accountable executive','Yearly',['GOV-01']],
-['ai-policy.md',1,'The board-approved AI policy: principles, scope and who may approve what. Short enough to read in five minutes.','Accountable executive','Yearly',['GOV-01']],
-['red-lines.md',1,'Uses that are never allowed, including practices banned by law, with examples.','Legal and compliance','Yearly',['GOV-01','INV-02']],
-['risk-tolerance.yaml',1,'Risk appetite expressed as numbers, for example maximum error rates, fairness gaps or autonomy levels per risk tier.','Chief risk officer','Yearly',['GOV-03']],
-['training-records/',1,'Who completed AI literacy and role-based training, and when. The EU AI Act expects AI literacy for staff.','HR and governance lead','Quarterly',['GOV-04'],1],
-['30-guardrails-as-code/',0,'Machine-readable controls that runtime systems actually load.','Security architecture','Per change',['SEC-02']],
-['data-egress-rules.yaml',1,'Data types that may never be sent to a model, tool or third party, per classification.','Data protection','Quarterly',['SEC-02','DAT-03']],
-['output-filters.yaml',1,'Output checks per system: PII masking, harmful content, groundedness and citation rules.','Security architecture','Per change',['SEC-02']],
-['human-checkpoints.yaml',1,'Which decisions and actions must be reviewed or approved by a person, by risk tier.','System owner','Per change',['HUM-01']],
-['agent-tool-permissions.yaml',1,'For each agent: allowed tools, scopes, rate limits and which actions need approval.','Security architecture','Per change',['SEC-03'],1],
-['kill-switch-runbook.md',1,'How to pause or roll back each system quickly, who can do it, and the fallback process.','Operations','Tested twice a year',['HUM-02'],1],
-['40-assurance-evidence/',0,'Proof that controls were applied before and after go-live.','AI governance lead','Continuous',['LIF-02']],
-['sign-offs/',1,'Signed decisions from the AI or risk committee, with minutes.','Committee secretary','Per decision',['IMP-03','GOV-02']],
-['evaluations/',1,'Pre-release and periodic test results: quality, robustness and fairness, with pass thresholds.','Technical lead','Per release',['LIF-02','DAT-02']],
-['red-team-reports/',1,'Adversarial test findings (prompt injection, data leakage, misuse) and how each was fixed or accepted.','Security','Before launch and yearly',['SEC-01'],1],
-['incidents-and-near-misses/',1,'What went wrong, when, impact, root cause and fix, including near misses that did no harm.','Operations','Per incident',['MON-02'],1],
-['50-live-monitoring/',0,'What "healthy" looks like in production, and the signals that it is not.','System owner','Continuous',['MON-01']],
-['drift-and-quality-thresholds.yaml',1,'The limits that count as drift or degraded quality, and who is alerted.','Technical lead','Quarterly',['MON-01']],
-['fairness-checks.json',1,'Regular checks of outcomes across protected or vulnerable groups.','Risk','Monthly',['DAT-02','MON-01']],
-['value-and-cost.csv',1,'Cost per decision or task against the benefit delivered: the number the board cares about.','Product owner','Monthly',['MON-03']],
-['feedback-and-complaints.csv',1,'User feedback, challenges to AI decisions and how they were resolved.','Customer operations','Monthly',['TRN-02'],1],
-['60-audit-trail/',0,'Records that let you reconstruct who did what.','Security operations','Continuous',['MON-01']],
-['access-records/',1,'Who viewed or changed models, prompts, data and registry files, and when.','Security operations','Continuous',['MON-01']],
-['high-impact-decisions/',1,'For high-risk uses: inputs, output, model version and the human reviewer for each decision.','System owner','Continuous',['MON-01','TRN-02']],
-['keep-and-delete-schedule.md',1,'How long each artefact and log is kept, why, and how it is deleted.','Records management','Yearly',['DAT-01','LIF-04']],
-['70-third-parties/',0,'Evidence for every AI vendor and model provider.','Vendor management','Yearly',['TPR-01']],
-['{supplier}/',1,'A folder per AI vendor, model provider or AI-enabled SaaS tool.','Vendor owner','Yearly',['TPR-01']],
-['agreement-and-ai-clauses.pdf',2,'The contract with AI-specific terms: no training on your data, residency, audit rights, model change notice.','Procurement','At renewal',['TPR-01']],
-['data-flow-map',2,'What data goes to the supplier, where it is processed and stored, and what comes back.','Vendor owner','Yearly',['TPR-01','DAT-01']],
-['incident-notice-terms.md',2,'How fast the supplier must tell you about incidents and model changes, and how.','Procurement','At renewal',['TPR-01','MON-02']],
-['model-provenance-and-ai-bom.json',2,'Which models, versions and components the supplier uses, and where they come from.','Security','Per change',['SEC-04'],1],
-['exit-plan.md',2,'How you would switch provider or bring the capability in-house, and how long it would take.','Vendor owner','Yearly',['TPR-02'],1],
-['80-reviews-and-reporting/',0,'What leadership, regulators and customers have been told.','AI governance lead','Quarterly',['MON-03'],1],
-['board-packs/',1,'Quarterly AI risk reports: inventory, incidents, key metrics and decisions needed.','AI governance lead','Quarterly',['GOV-02','MON-03'],1],
-['transparency-notices/',1,'Published notices telling people when they deal with AI and how decisions are made.','Legal and product','Per change',['TRN-01','TRN-03'],1],
-['regulator-and-customer-requests/',1,'Questions received from regulators, auditors and customers, and the answers given.','Compliance','Per request',['TRN-03'],1]];
-const tree=document.getElementById('rtree'),det=document.getElementById('rdet');
-tree.innerHTML='<div style="padding:3px 8px;color:#fcd34d">ai-assurance-registry/</div>'+R.map((r,i)=>{const dir=r[0].endsWith('/');return `<button aria-pressed="false" data-i="${i}" style="padding-left:${22+r[1]*22}px"><span class="${dir?'f':'x'}">${dir?'▸ ':'· '}${r[0].replace(/[<>&]/g,'')}</span>${r[6]?'<span class="new">beyond the usual</span>':''}</button>`}).join('');
-const show=i=>{const r=R[i];tree.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
- det.innerHTML=`<h3>${r[0].replace(/[<>&]/g,'')}</h3><p style="margin:0">${r[2]}</p><dl><dt>Owner</dt><dd>${r[3]}</dd><dt>Review</dt><dd>${r[4]}</dd><dt>Proves</dt><dd>${r[5].map(c=>`<button class="cid" data-c="${c}" title="Open control ${c}">${c}</button>`).join('')}</dd></dl>${r[6]?'<p style="margin:10px 0 0;font-size:13.5px;color:var(--mut)">Often missing from registry templates, but auditors and regulators increasingly ask for it.</p>':''}`;
- det.querySelectorAll('.cid').forEach(b=>b.onclick=()=>{if(typeof openC==='function')openC(b.dataset.c)})};
-tree.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(6);
-document.getElementById('rcopy').onclick=()=>{const txt='ai-assurance-registry/\n'+R.map(r=>'  '.repeat(r[1]+1)+r[0]).join('\n');
- const done=m=>document.getElementById('rcopied').textContent=m;
- try{navigator.clipboard.writeText(txt).then(()=>done('Copied. Paste it into a new repository README to start.'),()=>done('Copy blocked by the browser.'))}catch(e){done('Copy blocked by the browser.')}};
+(()=>{const Q=[
+['Who is accountable for each AI system, and who can switch it off?',['A named owner and approver for every system','An escalation path from engineer to board','Who holds the authority to pause or roll back'],'Ownership sits with "the AI team" or a vendor, not a named person.',['GOV-02','HUM-02']],
+['What AI do we actually run, including vendor features and staff tools?',['A single inventory of built, bought and embedded AI and agents','Results of shadow AI discovery and what was done about it'],'The list only covers projects IT knows about.',['INV-01']],
+['Was each system rated for risk and checked against banned uses?',['A risk tier with the reasoning behind it','A prohibited-use check signed off by legal or compliance'],'Everything is rated "medium" by default.',['INV-02','GOV-01']],
+['Did we assess the impact on people, privacy and rights before launch?',['An AI impact assessment','A privacy impact assessment, plus a fundamental rights assessment where the law requires one'],'Assessments were written after go-live, or copied between systems.',['IMP-01','IMP-02']],
+['Who approved it, based on what, and until when?',['The approval decision, the evidence it relied on, the conditions and the expiry date'],'Approvals never expire and are not linked to evidence.',['IMP-03']],
+['Was it tested, including attacks, before it went live?',['Quality, robustness and fairness results against agreed pass marks','Red-team findings and how each was fixed or accepted'],'Testing was a demo to the business sponsor.',['LIF-02','SEC-01','DAT-02']],
+['Are the controls on paper the ones actually running?',['Guardrail, data-egress and human-review settings as versioned configuration','Agent tool permissions and scopes'],'Controls are described in a policy but nobody can show the configuration.',['SEC-02','SEC-03','HUM-01']],
+['Is it still behaving the way it was approved?',['Monitoring thresholds for quality, drift and fairness, with alerts','A change history showing which changes triggered re-approval'],'The model or prompt changed and nobody re-assessed it.',['MON-01','LIF-03']],
+['Can we reconstruct a specific decision and put right a mistake?',['Decision records for high-impact uses: inputs, output, model version, reviewer','How people can challenge an outcome, and what happened when they did'],'Logs exist but cannot be tied to a specific customer decision.',['TRN-02','MON-01']],
+['When something went wrong, did the right people hear in time?',['An incident and near-miss log with root causes','Regulator and customer notifications, with timestamps'],'No AI incidents recorded at all, which usually means none are being caught.',['MON-02','TRN-01']],
+['Are AI suppliers held to the same standard as our own systems?',['Contracts with AI clauses, data-flow maps and model change notice','Model provenance and an exit plan for critical providers'],'A vendor switched on new AI features and nobody was told.',['TPR-01','TPR-02','SEC-04']],
+['Does leadership actually see and steer it?',['Regular board reporting on AI risk, incidents and value','Training records for staff, managers and directors'],'The board has not discussed AI risk in the last two quarters.',['GOV-04','MON-03']]];
+const KEY='aiga-evidence';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const g=document.getElementById('qgrid');
+g.innerHTML=Q.map((q,i)=>`<div class="qc"><span class="qn">Q${String(i+1).padStart(2,'0')}</span><h3>${q[0]}</h3><div><b style="font-size:13px">Show this</b><ul>${q[1].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="rf"><b>Warning sign:</b> ${q[2]}</div><div class="ids">${q[3].map(c=>`<button data-c="${c}" title="Open control ${c}">${c}</button>`).join('')}</div><div class="ans" role="group" aria-label="Rate question ${i+1}">${[['2','Yes'],['1','Partly'],['0','No']].map(([v,l])=>`<button data-q="${i}" data-v="${v}" aria-pressed="${st[i]===+v}">${l}</button>`).join('')}</div></div>`).join('');
+const paint=()=>{const vals=Object.values(st);g.querySelectorAll('.ans button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.q]===+b.dataset.v));
+ if(!vals.length){document.getElementById('qtot').textContent='Evidence readiness: not rated yet';document.getElementById('qbar').style.width='0%';document.getElementById('qhint').textContent='';return}
+ const pct=Math.round(vals.reduce((a,b)=>a+b,0)/(Q.length*2)*100);document.getElementById('qtot').textContent=`Evidence readiness: ${pct}% (${vals.length} of ${Q.length} rated)`;document.getElementById('qbar').style.width=pct+'%';
+ const gaps=Q.map((q,i)=>st[i]===0?i+1:null).filter(Boolean);document.getElementById('qhint').textContent=gaps.length?`Start with: Q${gaps.slice(0,3).join(', Q')}`:pct>=85?'Ready for an audit conversation.':'Close the "Partly" answers next.'};
+g.querySelectorAll('.ans button').forEach(b=>b.onclick=()=>{const q=+b.dataset.q,v=+b.dataset.v;if(st[q]===v)delete st[q];else st[q]=v;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}paint()});
+g.querySelectorAll('.ids button').forEach(b=>b.onclick=()=>{if(typeof openC==='function')openC(b.dataset.c)});paint();
+
+const B=[
+['Shadow AI and unmanaged agents','Staff and teams adopt AI tools and build agents faster than governance can see them.',`<p>A March 2026 Cloud Security Alliance paper found most CISOs see shadow AI as a real problem, and very few have full visibility of the AI identities running in their environment.</p><ul><li>Discover AI use from network, SaaS and browser telemetry, expense claims and app stores</li><li>Offer approved, secure alternatives; blanket bans push use underground</li><li>Govern the data flow (what may be pasted or connected), not just a list of blocked websites</li><li>Run a no-blame amnesty so teams register what they already use</li></ul>`,['INV-01','SEC-03']],
+['AI switched on inside tools you already buy','Vendors add AI features to existing software through routine updates.',`<ul><li>Require notice in contracts before new AI features or model changes are enabled</li><li>Set new AI features to "off" by default in admin consoles until reviewed</li><li>Re-check data processing terms at every renewal of an AI-enabled SaaS tool</li></ul>`,['TPR-01','INV-01']],
+['Directors and executives using AI','Board members and senior leaders handle the most sensitive information, often with personal AI tools.',`<p>Gartner noted in August 2026 that directors' AI use is outpacing governance, and most boards lack formal AI guidance.</p><ul><li>Give the board its own short AI use guidance and a secure, approved tool for board papers</li><li>Include directors in AI literacy training, focused on oversight questions</li></ul>`,['GOV-01','GOV-04']],
+['No agreed autonomy levels for agents','Teams argue case by case about how much an agent may do on its own.',`<table class="ladder"><tr><th>Level</th><th>Agent may</th><th>Minimum controls</th></tr><tr><td>0</td><td>Suggest only</td><td>Usage policy, logging</td></tr><tr><td>1</td><td>Draft actions for a person to approve</td><td>Approval step shows exact action</td></tr><tr><td>2</td><td>Act within tight limits, then notify</td><td>Allow-listed tools, user's own rights, limits per action</td></tr><tr><td>3</td><td>Act on its own within a budget</td><td>Kill switch, spend and step caps, continuous monitoring</td></tr><tr><td>4</td><td>Direct other agents</td><td>All of the above, plus authenticated agent-to-agent messages and end-to-end tracing</td></tr></table><p>Approve each agent at a level, and treat a move up a level as a new approval.</p>`,['SEC-03','HUM-01','HUM-02']],
+['The AI incident clock','Teams know cyber breach deadlines, but not AI-specific ones.',`<p>Under Article 73 of the EU AI Act, providers of high-risk AI must report a serious incident within 15 days of becoming aware, and within two days for widespread infringements or serious disruption of critical infrastructure. Commission draft guidance adds a 10-day limit where an incident may have caused a death, allows an incomplete first report, and reads the deployer's duty to tell the provider "immediately" as within 24 hours.</p><ul><li>Define AI-specific harms in your incident taxonomy</li><li>Decide quickly whether an incident is "serious", and record why</li><li>Align with NIS2, DORA and privacy reporting so one incident is not reported four different ways</li></ul>`,['MON-02']],
+['No route to independent assurance','Governance is self-assessed, so nobody outside the team has checked it.',`<ul><li>Put AI on the internal audit plan, with a first review in the next 12 months</li><li>Consider ISO/IEC 42001 certification through a body that works to ISO/IEC 42006</li><li>Use independent testing for high-risk or customer-facing systems</li></ul>`,['MON-03']],
+['People impact and a safe way to speak up','AI changes jobs, and staff who see problems may not feel safe saying so.',`<ul><li>Consult staff and, where required, works councils or unions before AI changes their work</li><li>Plan reskilling alongside automation, not after it</li><li>Give staff a protected channel to raise AI concerns; in the EU, whistleblower protection extends to reports of AI Act breaches</li></ul>`,['GOV-02','GOV-04']],
+['The environmental cost of AI','Model choice and usage drive energy and water use, which ends up in ESG reporting.',`<ul><li>Prefer the smallest model that meets the quality bar, and route simple tasks to it</li><li>Track usage and estimated energy per use case alongside cost</li><li>Ask providers for energy and location data for the models you use</li></ul>`,['GOV-03']],
+['Not talking to regulators early','Organisations wait for enforcement instead of using the engagement routes on offer.',`<ul><li>Use regulatory sandboxes and innovation hubs: the EU AI Act requires each member state to set one up, and financial regulators such as the HKMA run AI sandboxes</li><li>Brief your main supervisor on material AI use before it scales</li><li>Keep a log of regulator questions and your answers</li></ul>`,['TRN-03']],
+['Retiring AI badly','Systems are switched off but their data, access and dependencies live on, and providers retire model versions on their own timetable.',`<ul><li>A decommission checklist: data deleted or archived, credentials revoked, users told, records kept</li><li>Track provider model retirement dates and plan re-testing before forced upgrades</li></ul>`,['LIF-05','LIF-03']]];
+const bs=document.getElementById('bsl');
+bs.innerHTML=B.map((b,i)=>`<details${i<2?' open':''}><summary><b>${i+1}</b><div><h3>${b[0]}</h3><p>${b[1]}</p></div></summary><div class="bb">${b[2]}<div class="qc" style="border:0;padding:0;background:none"><div class="ids">${b[3].map(c=>`<button data-c="${c}" title="Open control ${c}">${c}</button>`).join('')}</div></div></div></details>`).join('');
+bs.querySelectorAll('.ids button').forEach(x=>x.onclick=()=>{if(typeof openC==='function')openC(x.dataset.c)});
 })();
 </script>
 <section id="ops"><div class="w">
@@ -704,7 +679,7 @@ D.forEach(d=>{const v=+$('m-'+d[0]).value;$('v-'+d[0]).textContent=v;$('t-'+d[0]
 $('mrows').oninput=radar;radar();
 $('dashk').innerHTML=DASH.map(d=>`<div class="card"><div class="small muted">${esc(d[0])}</div><div style="font:700 30px/1.1 'Space Grotesk',sans-serif;margin:4px 0">${esc(d[1])}</div><div class="small muted">${esc(d[2])}</div></div>`).join('')+`<div class="card z" style="grid-column:span 2"><h4>Also report</h4><p class="small">Top five AI risks with trend, risk acceptances due to expire, regulatory changes on the horizon (use the timeline above), and decisions the board needs to make.</p></div>`;
 // sources
-const SRC=[['EU AI Act Omnibus agreement (Gibson Dunn)','https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/'],['Digital Omnibus adopted, dates (Fontvera)','https://fontvera.eu/intelligence/ai-act-omnibus-delay-failed'],['EU AI Act delay: what still applies (Evarnix)','https://evarnix.net/insights/blog/eu-ai-act-digital-omnibus-delay-high-risk-2027/'],['HKMA: Opening remarks, Finance + A.I. Forum (Oct 2026)','https://www.hkma.gov.hk/eng/news-and-media/speeches/2026/10/20261016-1/'],['HKMA ART framework (Hubbis)','https://www.hubbis.com/news/hkma-launches-art-framework-for-responsible-ai-adoption-in-banking'],['Hong Kong AI governance checklist (AW Lawyers)','https://www.awlawyers.co/blog/ai-governance-hong-kong-compliance-checklist'],['Hong Kong AI regulation (CMS)','https://cms.law/en/int/expert-guides/ai-regulation-scanner/hong-kong'],['MAS AI Risk Management Guidelines (PwC Singapore)','https://www.pwc.com/sg/en/services/risk/straightaways/mas-ai-risk-management-guidelines.html'],['MAS guidelines dates (RegReporting Desk)','https://regreportingdesk.com/mas-ai-risk-management-guidelines-financial-institutions/'],['APRA and ASIC expectations (Lexology)','https://www.lexology.com/library/detail.aspx?g=061d9301-dfd6-4769-94b1-7bc4141b6a6f'],['Australian AI rules for financial services (Blits)','https://www.blits.ai/ai-use-cases/regulations/au-ai-rules'],['Is there an AI Act in Australia? (AW Labs)','https://www.awlabs.com.au/guides/is-there-an-ai-act-in-australia'],['NZ Responsible AI Guidance for Businesses (MBIE)','https://www.mbie.govt.nz/business-and-employment/business/support-for-business/responsible-ai-guidance-for-businesses'],['NZ AI strategy (MBIE)','https://www.mbie.govt.nz/business-and-employment/economic-growth/digital-policy/new-zealands-ai-strategy-investing-with-confidence/addressing-barriers-to-ai-uptake-in-new-zealand'],['UAE: DIFC Regulation 10 and CBUAE (Nabeel Khan)','https://nabeelkhan.com/ai-governance/uae'],['Middle East AI compliance guide (Modulos)','https://www.modulos.ai/middle-east-ai-regulations/'],['AI regulation in the UAE (Ahli Law)','https://ahlilaw.com/blog/ai-regulation-uae-laws-authorities.html'],['ISO/IEC 42001 Annex A controls list (RiskProfs)','https://riskprofs.com/iso-42001-annex-a-controls-list/'],['NIST AI RMF','https://www.nist.gov/itl/ai-risk-management-framework'],['NIST SI RMF 2.0 draft','https://www.nist.gov/node/1914251'],['What counts as safe AI: ISO 42001 certifications (CEPA)','https://cepa.org/article/what-counts-as-safe-ai/'],['AWS second ISO 42001 surveillance audit','https://aws.amazon.com/blogs/security/aws-completed-its-second-iso-iec-420012023-surveillance-audit/'],['Google Cloud ISO/IEC 42001','https://cloud.google.com/security/compliance/iso-42001'],['Anthropic ISO 42001 certification','https://www.anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai'],['Anthropic Responsible Scaling Policy','https://www.anthropic.com/responsible-scaling-policy/rsp-v3-0'],['Frontier AI framework versions (Vorp Labs)','https://vorplabs.com/ai-regulatory-updates/frontier-ai-frameworks'],['Microsoft responsible AI governance structure','https://learn.microsoft.com/training/modules/embrace-responsible-ai-principles-practices/6-discuss-practices-responsible-ai-microsoft'],['Microsoft Responsible AI Transparency Report','https://www.microsoft.com/en-gb/corporate-responsibility/responsible-ai-transparency-report']];
+const SRC=[['CSA: The AI security ownership crisis, shadow AI (Mar 2026)','https://labs.cloudsecurityalliance.org/research/csa-whitepaper-ai-security-governance-ownership-crisis-shado/'],['Gartner: GC must act on board shadow AI risk (Aug 2026)','https://www.gartner.com/en/documents/8274621'],['EU AI Act Service Desk: Article 73 serious incident reporting','https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73'],['Taylor Wessing: Article 73 draft guidance deep dive','https://www.taylorwessing.com/en/insights-and-events/insights/2025/10/eu-ai-act-deep-dive'],['RSM: Draft guidance on serious AI incidents, 10-day death deadline','https://www.rsm.global/netherlands/en/node/1396'],['EU AI Act Omnibus agreement (Gibson Dunn)','https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/'],['Digital Omnibus adopted, dates (Fontvera)','https://fontvera.eu/intelligence/ai-act-omnibus-delay-failed'],['EU AI Act delay: what still applies (Evarnix)','https://evarnix.net/insights/blog/eu-ai-act-digital-omnibus-delay-high-risk-2027/'],['HKMA: Opening remarks, Finance + A.I. Forum (Oct 2026)','https://www.hkma.gov.hk/eng/news-and-media/speeches/2026/10/20261016-1/'],['HKMA ART framework (Hubbis)','https://www.hubbis.com/news/hkma-launches-art-framework-for-responsible-ai-adoption-in-banking'],['Hong Kong AI governance checklist (AW Lawyers)','https://www.awlawyers.co/blog/ai-governance-hong-kong-compliance-checklist'],['Hong Kong AI regulation (CMS)','https://cms.law/en/int/expert-guides/ai-regulation-scanner/hong-kong'],['MAS AI Risk Management Guidelines (PwC Singapore)','https://www.pwc.com/sg/en/services/risk/straightaways/mas-ai-risk-management-guidelines.html'],['MAS guidelines dates (RegReporting Desk)','https://regreportingdesk.com/mas-ai-risk-management-guidelines-financial-institutions/'],['APRA and ASIC expectations (Lexology)','https://www.lexology.com/library/detail.aspx?g=061d9301-dfd6-4769-94b1-7bc4141b6a6f'],['Australian AI rules for financial services (Blits)','https://www.blits.ai/ai-use-cases/regulations/au-ai-rules'],['Is there an AI Act in Australia? (AW Labs)','https://www.awlabs.com.au/guides/is-there-an-ai-act-in-australia'],['NZ Responsible AI Guidance for Businesses (MBIE)','https://www.mbie.govt.nz/business-and-employment/business/support-for-business/responsible-ai-guidance-for-businesses'],['NZ AI strategy (MBIE)','https://www.mbie.govt.nz/business-and-employment/economic-growth/digital-policy/new-zealands-ai-strategy-investing-with-confidence/addressing-barriers-to-ai-uptake-in-new-zealand'],['UAE: DIFC Regulation 10 and CBUAE (Nabeel Khan)','https://nabeelkhan.com/ai-governance/uae'],['Middle East AI compliance guide (Modulos)','https://www.modulos.ai/middle-east-ai-regulations/'],['AI regulation in the UAE (Ahli Law)','https://ahlilaw.com/blog/ai-regulation-uae-laws-authorities.html'],['ISO/IEC 42001 Annex A controls list (RiskProfs)','https://riskprofs.com/iso-42001-annex-a-controls-list/'],['NIST AI RMF','https://www.nist.gov/itl/ai-risk-management-framework'],['NIST SI RMF 2.0 draft','https://www.nist.gov/node/1914251'],['What counts as safe AI: ISO 42001 certifications (CEPA)','https://cepa.org/article/what-counts-as-safe-ai/'],['AWS second ISO 42001 surveillance audit','https://aws.amazon.com/blogs/security/aws-completed-its-second-iso-iec-420012023-surveillance-audit/'],['Google Cloud ISO/IEC 42001','https://cloud.google.com/security/compliance/iso-42001'],['Anthropic ISO 42001 certification','https://www.anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai'],['Anthropic Responsible Scaling Policy','https://www.anthropic.com/responsible-scaling-policy/rsp-v3-0'],['Frontier AI framework versions (Vorp Labs)','https://vorplabs.com/ai-regulatory-updates/frontier-ai-frameworks'],['Microsoft responsible AI governance structure','https://learn.microsoft.com/training/modules/embrace-responsible-ai-principles-practices/6-discuss-practices-responsible-ai-microsoft'],['Microsoft Responsible AI Transparency Report','https://www.microsoft.com/en-gb/corporate-responsibility/responsible-ai-transparency-report']];
 $('src').innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
 
 // ===== Governance Orbit =====
