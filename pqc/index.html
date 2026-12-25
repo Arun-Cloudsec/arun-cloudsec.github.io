@@ -95,7 +95,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#watch">Video</a><a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#tools">Discovery tools</a><a href="#plan">2-week plan</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
+ <a href="#watch">Video</a><a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#tools">Discovery tools</a><a href="#plan">2-week plan</a><a href="#lead">Ownership &amp; board</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
 </nav>
 
 <style>
@@ -211,7 +211,8 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
   <div class="card" style="background:#151515;border-color:#2a2a2a"><b>Hong Kong (HKMA)</b>The Quantum Preparedness Index launched on 27 July 2026 scored the banking sector 2.3 out of 10, and about half the banks surveyed had no formal post-quantum plan. With HKUST, HKMA launched a PQC Toolkit on 2 November 2026, aiming to lift the sector to full readiness by 2030.</div>
   <div class="card" style="background:#151515;border-color:#2a2a2a"><b>United States (NIST IR 8547)</b>The final version, published 27 October 2026, deprecates every quantum-vulnerable public-key algorithm after 2030, including RSA-3072, P-256 and Ed25519, and disallows them after 2035.</div>
   <div class="card" style="background:#151515;border-color:#2a2a2a"><b>UK, EU and US national security</b>NCSC: discovery and plan by 2028, priority migrations by 2031, complete by 2035. EU: start by end of 2026, critical infrastructure by end of 2030. NSA CNSA 2.0: required in new national security acquisitions from 1 January 2027.</div>
- </div>
+   <div class="card" style="background:#151515;border-color:#2a2a2a"><b>Financial sector and public bodies</b>The G7 Cyber Expert Group has told financial firms to start planning their quantum transition now. In the EU, DORA and NIS2 already expect documented cryptography and key management, so supervisors will look for a post-quantum plan inside that. In the US, the Quantum Computing Cybersecurity Preparedness Act makes federal agencies inventory and migrate their cryptography.</div>
+</div>
 </div></section>
 
 <style>
@@ -379,6 +380,70 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 </div></section>
 
 <style>
+#lead{background:var(--panel)}
+#lead .grid3 .card{background:var(--bg)}
+.gap2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.gap2 .card ul{margin:6px 0 0;padding-left:18px}.gap2 .card li b{display:inline;font:inherit;font-weight:700;margin:0}.gap2 .card li{margin:3px 0}
+.kpi5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.kpi5 div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.kpi5 b{display:block;font:700 15px "Space Grotesk",Inter,sans-serif;margin-bottom:4px}.kpi5 span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="lead"><div class="wrap">
+ <h2>Leading the programme: ownership, the board, suppliers and people</h2>
+ <p>The technical work fails without someone in charge of it. Quantum risk is slow and invisible, so it loses every budget fight against today's alerts unless it has an owner, a seat at the board and a place in procurement. In KPMG's 2026 Global Tech Report, 41% of organisations said they worry they are falling behind on quantum preparation.</p>
+
+ <h3 style="margin-top:28px">Who owns what</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Owns</th><th>Typical evidence</th></tr></thead><tbody>
+  <tr><td><b>Board and risk committee</b></td><td>Accepts quantum as a named enterprise risk, sets appetite and funds the multi-year plan.</td><td>Risk register entry, minutes, approved budget.</td></tr>
+  <tr><td><b>CISO (programme owner)</b></td><td>Strategy, inventory, priorities and progress reporting.</td><td>Roadmap, quarterly status, metrics below.</td></tr>
+  <tr><td><b>CIO and enterprise architecture</b></td><td>Fits changes into refresh cycles; makes crypto-agility a design standard.</td><td>Architecture standards, upgrade calendar.</td></tr>
+  <tr><td><b>Chief risk officer and compliance</b></td><td>Maps the plan to regulator dates and expectations.</td><td>Regulatory mapping, supervisor updates.</td></tr>
+  <tr><td><b>Internal audit</b></td><td>Independently checks inventory completeness and progress claims.</td><td>Audit reports, findings tracked to closure.</td></tr>
+  <tr><td><b>Procurement and vendor management</b></td><td>Puts post-quantum requirements into new contracts and renewals.</td><td>Standard clauses, supplier responses.</td></tr>
+  <tr><td><b>Application and platform owners</b></td><td>Deliver the changes for their systems and keep their inventory current.</td><td>Updated CBOM entries, test results.</td></tr>
+ </tbody></table></div>
+
+ <h3 style="margin-top:28px">Five numbers the board should see every quarter</h3>
+ <div class="kpi5">
+  <div><b>Inventory coverage</b><span>Share of critical business services with a complete cryptographic inventory.</span></div>
+  <div><b>Priority 1 with a plan</b><span>Share of long-lived, exposed systems with a funded migration date.</span></div>
+  <div><b>External traffic protected</b><span>Share of internet-facing services offering hybrid post-quantum key exchange.</span></div>
+  <div><b>Supplier readiness</b><span>Share of critical suppliers with a dated post-quantum roadmap.</span></div>
+  <div><b>Plan versus actual</b><span>Milestones and spend against the roadmap, with blockers named.</span></div>
+ </div>
+
+ <div class="gap2">
+  <div class="card"><b>Questions to put in every supplier contract</b><ul>
+   <li>When will your product support ML-KEM and ML-DSA, and in which versions?</li>
+   <li>Can algorithms be changed by configuration, without a rebuild or a hardware swap?</li>
+   <li>Will you provide a cryptographic bill of materials (CBOM) for what you ship?</li>
+   <li>Which third parties in your own supply chain hold our keys or data, and what is their plan?</li>
+   <li>Will you notify us of cryptographic changes, and support hybrid modes during the transition?</li>
+   <li>For hardware and HSMs: is post-quantum support a firmware update or a replacement?</li>
+  </ul></div>
+  <div class="card"><b>Who needs what training</b><ul>
+   <li><b>Board and executives:</b> harvest now, decrypt later, the dates, and the decisions only they can make.</li>
+   <li><b>Architects:</b> crypto-agility patterns, hybrid modes, and how to read a CBOM.</li>
+   <li><b>Developers:</b> stop hard-coding algorithms; use approved libraries and configuration.</li>
+   <li><b>Procurement:</b> the contract questions on the left, and how to score answers.</li>
+   <li><b>Operations:</b> testing, rollback, and watching for handshake failures after changes.</li>
+  </ul></div>
+  <div class="card"><b>Starting early versus starting late</b><ul>
+   <li><b>Early:</b> inventory in stages, ride normal upgrade cycles, test properly, negotiate with suppliers at renewal.</li>
+   <li><b>Late:</b> squeezed deadlines, emergency budgets, rushed changes, and supplier queues when everyone asks at once.</li>
+   <li>Discovery and planning alone usually take one to two years, so a 2030 target means starting now.</li>
+  </ul></div>
+ </div>
+
+ <h3 style="margin-top:28px">The evidence pack a regulator or auditor will ask for</h3>
+ <div class="grid3" style="margin-top:12px">
+  <div class="card"><b>1. A named owner and governance</b>Who is accountable, how often the board is updated, and the risk register entry.</div>
+  <div class="card"><b>2. An inventory and a roadmap</b>The CBOM for critical services, priorities by data shelf life and exposure, and dated milestones.</div>
+  <div class="card"><b>3. Proof of progress</b>Test results, supplier responses, audit findings and metrics trending in the right direction.</div>
+ </div>
+</div></section>
+
+<style>
 .phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
 .phase .card{border-top:6px solid var(--ink)}
 </style>
@@ -432,6 +497,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 <section class="band" id="sources"><div class="wrap">
  <h2>Sources</h2>
  <ul>
+  <li><a href="https://kpmg.com/us/en/articles/2026/quantum-risk-cybersecurity-preparation-gap.html">KPMG: Quantum cybersecurity risk and the preparation gap (2026)</a></li>
   <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization">NIST: PQC standardization (FIPS 203–205, FIPS 206, HQC)</a></li>
   <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/">CSA: NIST IR 8547 final, deprecated after 2030, disallowed after 2035</a></li>
   <li><a href="https://newsroom.ibm.com/2024-08-13-ibm-developed-algorithms-announced-as-worlds-first-post-quantum-cryptography-standards">IBM: IBM-developed algorithms in NIST's first PQC standards</a></li>
