@@ -95,7 +95,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#watch">Video</a><a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#tools">Discovery tools</a><a href="#plan">2-week plan</a><a href="#lead">Ownership &amp; board</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
+ <a href="#watch">Video</a><a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#capacity">Speed &amp; capacity</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#tools">Discovery tools</a><a href="#plan">2-week plan</a><a href="#lead">Ownership &amp; board</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
 </nav>
 
 <style>
@@ -205,6 +205,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 <section class="band" id="deadlines"><div class="wrap">
  <h2>The deadlines regulators have set</h2>
  <p>Different regulators, same direction: finish discovery and a plan by about 2028, protect critical systems by about 2030, and finish by 2035. Hong Kong banks are being measured now.</p>
+ <p><b>December 2026: the pressure went up, the dates did not.</b> On 2 December the US NSA told owners of national security systems to speed up immediately, after AI companies disclosed findings affecting some cryptography in use. US agencies also said this is not an immediate, widespread threat, and the UK NCSC said on 1 December that its advice was unchanged. Our reading: start sooner, and do not panic-change anything untested.</p>
  <div class="tl" id="tl"></div>
  <div class="axis"><div></div><div><span>2026</span><span>2028</span><span>2030</span><span>2032</span><span>2035</span></div></div>
  <div class="grid3" style="margin-top:26px">
@@ -236,6 +237,55 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
  <div class="scroll"><table class="stack"><thead><tr><th>Platform</th><th>Post-quantum TLS to the service</th><th>PQC keys</th><th>Your action</th></tr></thead><tbody id="vd"></tbody></table></div>
  <p style="font-size:14px;color:var(--mute)">Status as published by each vendor, checked December 2026.</p>
 </div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.calc label{display:block;font-weight:600}.calc input{width:100%;min-height:44px;font:600 18px Inter;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.out div{border:1px solid var(--line);border-radius:14px;padding:14px}.out b{display:block;font:700 28px "Space Grotesk",sans-serif}
+</style>
+<section class="band" id="capacity"><div class="wrap">
+ <h2>Will it slow us down? The capacity check</h2>
+ <p>Post-quantum TLS costs you in two different ways. We call them <b>handshake effort</b> (extra processor work) and <b>quantum weight</b> (extra bytes on the wire). Size them separately, because a box with spare processor can still fail on weight.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Stage</th><th>Quantum weight</th><th>Handshake effort</th><th>What it means</th></tr></thead><tbody>
+  <tr><td><b>Hybrid key exchange</b> (now)</td><td>About 2.3 KB more per new connection</td><td>Tens to a few hundred microseconds per handshake</td><td>Usually affordable. Watch busy front doors and old middleboxes.</td></tr>
+  <tr><td><b>Post-quantum certificates</b> (later)</td><td>Roughly 14 KB more with an ML-DSA-65 leaf and intermediate</td><td>One lab study measured 2.3 to 4.2 times the handshake CPU</td><td>The bigger jump. Test it separately before you promise a date.</td></tr>
+  <tr><td><b>Data already protected with AES-256</b></td><td>No change</td><td>No change</td><td>Bulk encryption after the handshake is not the problem.</td></tr>
+ </tbody></table></div>
+ <h3 style="margin-top:30px">Size your own front door</h3>
+ <p>Use peak <b>new</b> handshakes per second. Resumed and reused connections are far cheaper.</p>
+ <div class="calc">
+  <label>New handshakes per second<input id="cr" type="number" min="0" value="10000" inputmode="numeric"></label>
+  <label>Extra CPU per hybrid handshake (µs)<input id="cu" type="number" min="0" value="170" inputmode="numeric"></label>
+  <label>Highest core use you allow (%)<input id="ch" type="number" min="10" max="100" value="60" inputmode="numeric"></label>
+ </div>
+ <div class="out" aria-live="polite">
+  <div><b id="o1"></b>extra CPU cores for hybrid key exchange</div>
+  <div><b id="o2"></b>extra traffic from hybrid key exchange</div>
+  <div><b id="o3"></b>further traffic if certificates also become post-quantum (full handshakes)</div>
+ </div>
+ <p class="cap">A first estimate, not a sizing guarantee. It ignores appliance licence limits, hardware offload that may not cover the new algorithms, memory per connection and packet loss. Measure on your own equipment.</p>
+ <h3 style="margin-top:30px">Sort every device into three bins</h3>
+ <div class="phase">
+  <div class="card"><b>Carry</b>Supports the hybrid group today and passes a peak load test. Switch it on in waves.</div>
+  <div class="card"><b>Tune or upgrade</b>Needs new software, a licence, connection reuse or more instances. Budget it and date it.</div>
+  <div class="card"><b>Replace or shield</b>Cannot run or pass the new handshake. Put a capable proxy in front while you plan its retirement.</div>
+ </div>
+ <h3 style="margin-top:30px">Front door first, but do not stop there</h3>
+ <p>Load balancers, delivery controllers, WAFs, CDNs and API gateways already end TLS, so enabling hybrid there protects many applications without code changes. The catch is what we call a <b>half-safe path</b>: the user-to-edge leg is protected while edge-to-application, inspection devices or partner links remain classical. Record each leg separately in the inventory, and do not report an application as protected until every leg that carries long-life data is.</p>
+ <h3 style="margin-top:30px">Five questions for every supplier</h3>
+ <ol class="src">
+  <li>Which hybrid and post-quantum algorithms work today, on which software version and hardware model?</li>
+  <li>What are new handshakes per second at our key sizes, before and after?</li>
+  <li>Does hardware acceleration cover ML-KEM and ML-DSA, or do they run on the main processor?</li>
+  <li>Which features stop working, such as TLS inspection, DDoS protection or client certificates?</li>
+  <li>Can we change algorithms later by configuration, without replacing the box?</li>
+ </ol>
+</div></section>
+<script>
+(()=>{const g=i=>document.getElementById(i),v=i=>Math.max(0,+g(i).value||0),n=x=>x.toLocaleString('en-GB',{maximumFractionDigits:1}),t=b=>b>=1e9?n(b/1e9)+' Gbps':n(b/1e6)+' Mbps';
+const run=()=>{const r=v('cr'),h=Math.min(100,Math.max(10,v('ch')));g('o1').textContent=n(r*v('cu')/1e6/(h/100));g('o2').textContent=t(r*2272*8);g('o3').textContent=t(r*14000*8)};
+['cr','cu','ch'].forEach(i=>g(i).addEventListener('input',run));run()})();
+</script>
 
 <style>
 .steps{counter-reset:s;display:grid;gap:16px;margin-top:18px}
@@ -502,6 +552,9 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
   <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/">CSA: NIST IR 8547 final, deprecated after 2030, disallowed after 2035</a></li>
   <li><a href="https://newsroom.ibm.com/2024-08-13-ibm-developed-algorithms-announced-as-worlds-first-post-quantum-cryptography-standards">IBM: IBM-developed algorithms in NIST's first PQC standards</a></li>
   <li><a href="https://www.ibm.com/products/guardium-quantum-safe">IBM Guardium Quantum Safe / Cryptography Manager</a></li>
+  <li><a href="https://www.radware.com/blog/the-pqc-clock-just-got-faster/">Prakash Sinha, Radware: The PQC clock just got faster (Dec 2026)</a></li>
+  <li><a href="https://www.lexology.com/library/detail.aspx?g=d1c52053-9734-4a37-b304-77ea3cda6a27">Lexology: US agencies urge faster migration after AI disclosures (Dec 2026)</a></li>
+  <li><a href="https://arxiv.org/html/2612.40065">arXiv 2612.40065: measured cost of hybrid TLS and ML-DSA</a></li>
   <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">UK NCSC: Timelines for migration to PQC</a></li>
   <li><a href="https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography">European Commission: EU PQC roadmap</a></li>
   <li><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/07/20260727-3/">HKMA: Quantum preparedness whitepaper and index</a></li>
@@ -619,7 +672,7 @@ $('gt').innerHTML=G.map(g=>'<div class="gr"><div class="lb">'+g[0]+'</div><div c
 const R=[
  ['Larger handshakes break middleboxes','Hybrid key shares push the ClientHello past one packet; some firewalls, IDS and TLS inspection devices drop or mishandle it','Test every device in the path; update firmware; roll out by canary'],
  ['HelloRetryRequest failures','Some servers fail the retry flow used when a client advertises but does not send the hybrid share','Test fallback paths; monitor handshake errors during rollout'],
- ['Performance','About 1,600 extra bytes and 80–150 µs of compute per new handshake (AWS measurement)','Use connection reuse; benchmark high-volume paths'],
+ ['Performance','More CPU and more bytes on every new handshake, and much more once certificates change','Run the capacity check; reuse connections; load test at peak'],
  ['Clients left behind','Old mobile apps, SDKs and embedded clients keep negotiating classical TLS','Keep hybrid with classical fallback; track client versions; force updates'],
  ['HSM upgrade outage','Firmware change on the root of trust','Upgrade HA members one by one; test backup and restore; maintenance window'],
  ['Certificate size and compatibility','ML-DSA keys and signatures are much larger than ECDSA; some software cannot parse them','Lab-test chains; start with internal and code signing'],
