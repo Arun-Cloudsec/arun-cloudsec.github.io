@@ -154,7 +154,7 @@ footer{padding:28px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 </div></header>
 
 <nav class="sec" aria-label="Sections"><div class="w scroll" style="display:flex;gap:6px;padding:10px clamp(16px,3vw,32px)">
-<a href="#orbit">Framework map</a><a href="#rai">Responsible AI</a><a href="#map">Regulation map</a><a href="#time">Timeline</a><a href="#world">Global watchlist</a><a href="#roles">Value-chain roles</a><a href="#library">Standards library</a><a href="#controls">Control matrix</a><a href="#cover">Coverage</a><a href="#life">Lifecycle flow</a><a href="#ops">Operating model</a><a href="#tier">Risk tiering</a><a href="#leaders">How leaders govern</a><a href="#mature">Maturity check</a><a href="#dash">Dashboard</a><a href="#plan">90-day plan</a><a href="#sources">Sources</a>
+<a href="#orbit">Framework map</a><a href="#rai">Responsible AI</a><a href="#map">Regulation map</a><a href="#time">Timeline</a><a href="#world">Global watchlist</a><a href="#roles">Value-chain roles</a><a href="#library">Standards library</a><a href="#controls">Control matrix</a><a href="#cover">Coverage</a><a href="#life">Lifecycle flow</a><a href="#registry">Evidence registry</a><a href="#ops">Operating model</a><a href="#tier">Risk tiering</a><a href="#leaders">How leaders govern</a><a href="#mature">Maturity check</a><a href="#dash">Dashboard</a><a href="#plan">90-day plan</a><a href="#sources">Sources</a>
 </div></nav>
 
 
@@ -272,6 +272,110 @@ footer{padding:28px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 <div class="step" id="stepd" aria-live="polite"></div></div>
 </div></section>
 
+<style>
+.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:18px}
+@media(max-width:900px){.rg{grid-template-columns:minmax(0,1fr)}}
+.rtree{background:#070a14;color:#d7dcea;border-radius:14px;padding:14px 10px;font:13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;max-height:640px;overflow:auto}
+.rtree button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:3px 8px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.rtree button:hover{background:#151b2e}.rtree button[aria-pressed=true]{background:#123b37;color:#7ff0e0}
+.rtree .f{color:#fcd34d}.rtree .x{color:#93c5fd}.rtree .new{font:600 10.5px Inter,sans-serif;color:#5eead4;border:1px dashed #5eead4;border-radius:999px;padding:0 6px;margin-left:6px}
+.rdet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;align-self:start;position:sticky;top:12px}
+.rdet h3{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:16px;margin-bottom:6px}
+.rdet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:14.5px}.rdet dt{font-weight:700;color:var(--mut)}.rdet dd{margin:0}
+.rdet .cid{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 9px;font:600 12.5px Inter,sans-serif;margin:0 4px 4px 0;background:none;cursor:pointer}
+.rwalk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:900px){.rwalk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rwalk div{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}.rwalk b{display:block;font-family:"Space Grotesk";font-size:15px;margin-bottom:4px}
+.rcode{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.rcode div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.rbtn{border:1px solid var(--line);background:var(--zone);border-radius:10px;padding:7px 12px;font-weight:600;font-size:14px;cursor:pointer}
+</style>
+<section id="registry"><div class="w">
+<h2>The evidence registry: one home for every governance artefact</h2>
+<p class="lede">Policies and controls only count if you can show them. Keep every AI governance artefact in one structured registry, ideally a version-controlled repository, so anyone can answer "show me" in minutes. Click any folder or file to see what it holds, who owns it, how often it is reviewed and which controls it proves. Items marked <span style="border:1px dashed var(--acc);color:var(--acc);border-radius:999px;padding:0 6px;font-size:12px;font-weight:600">beyond the usual</span> are often missing from registry templates.</p>
+<div class="rg"><div><div class="rtree" id="rtree" role="group" aria-label="Registry folder structure"></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="rbtn" id="rcopy">Copy the structure</button><span id="rcopied" style="font-size:13.5px;color:var(--mut);align-self:center"></span></div></div>
+<div class="rdet" id="rdet" aria-live="polite"></div></div>
+
+<h3 style="margin-top:30px">How an auditor or regulator walks through it</h3>
+<div class="rwalk">
+<div><b>1. Start here</b>Read how the registry works and who is accountable for what.</div>
+<div><b>2. Pick a system</b>Open its folder from the inventory list; check its risk tier and approval.</div>
+<div><b>3. Follow the evidence</b>From the approval, trace the impact assessment, tests and red-team results it relied on.</div>
+<div><b>4. Check it is live</b>Compare monitoring thresholds, incidents and changes since approval.</div>
+<div><b>5. Sample decisions</b>Pull a few high-impact decisions from the audit trail and check the human review.</div>
+</div>
+
+<h3 style="margin-top:30px">Keep it as code, not as a shared drive</h3>
+<div class="rcode">
+<div><b>Version control</b><br>Every change is a reviewed pull request, so the history itself is evidence of who approved what and when.</div>
+<div><b>Automated checks</b><br>A pipeline fails if a system folder is missing a required file, an approval has expired, or an owner has left.</div>
+<div><b>Guardrails from the same files</b><br>Runtime controls read the guardrail files directly, so what is documented is what actually runs.</div>
+<div><b>Access and retention</b><br>Read access for auditors, write access by role, and deletion only by the retention schedule.</div>
+</div>
+</div></section>
+
+<script>
+(()=>{const R=[
+['00-start-here/',0,'Orientation for anyone using the registry.','AI governance lead','Yearly',['MON-03']],
+['how-to-use-this-registry.md',1,'A plain-language guide for auditors, regulators and new staff: what is where and how to trace a decision.','AI governance lead','Yearly',['LIF-04','MON-03']],
+['accountability-map.md',1,'Who owns each system, who approves, and the escalation path from engineer to board, in plain words.','Accountable executive','Quarterly',['GOV-02']],
+['10-ai-inventory/',0,'One record for every AI system and agent in use, including vendor tools.','AI governance lead','Continuous',['INV-01']],
+['register.csv',1,'One row per system or agent: ID, owner, purpose, risk tier, status, next review date.','AI governance lead','Monthly',['INV-01','INV-02']],
+['{use-case-id}/',1,'A folder for each AI system or agent in production or pilot.','System owner','Per change',['INV-01']],
+['profile.yaml',2,'Owner, business purpose, users affected, risk tier, regulatory role (for example provider or deployer under the EU AI Act) and lifecycle status.','System owner','Per change',['INV-01','INV-02']],
+['model-and-data-sheet.md',2,'Models and versions used, training and grounding data sources, known limits and intended use.','Technical lead','Per change',['LIF-01','LIF-04','DAT-01']],
+['impact-assessment.md',2,'The AI impact assessment, including a privacy impact assessment and, where the law requires it, a fundamental rights impact assessment.','Risk and privacy','Yearly or on major change',['IMP-01','IMP-02']],
+['approval-record.md',2,'The gate decision: who approved, conditions attached and when approval expires.','Approver named in the accountability map','At each gate',['IMP-03']],
+['change-history.md',2,'Every change to models, prompts, tools or data, and whether it triggered re-approval.','Technical lead','Per change',['LIF-03']],
+['retirement-record.md',2,'When and how the system was switched off, data deleted or archived, and users informed.','System owner','At decommission',['LIF-05'],1],
+['20-rules/',0,'The rules every AI system must follow.','Accountable executive','Yearly',['GOV-01']],
+['ai-policy.md',1,'The board-approved AI policy: principles, scope and who may approve what. Short enough to read in five minutes.','Accountable executive','Yearly',['GOV-01']],
+['red-lines.md',1,'Uses that are never allowed, including practices banned by law, with examples.','Legal and compliance','Yearly',['GOV-01','INV-02']],
+['risk-tolerance.yaml',1,'Risk appetite expressed as numbers, for example maximum error rates, fairness gaps or autonomy levels per risk tier.','Chief risk officer','Yearly',['GOV-03']],
+['training-records/',1,'Who completed AI literacy and role-based training, and when. The EU AI Act expects AI literacy for staff.','HR and governance lead','Quarterly',['GOV-04'],1],
+['30-guardrails-as-code/',0,'Machine-readable controls that runtime systems actually load.','Security architecture','Per change',['SEC-02']],
+['data-egress-rules.yaml',1,'Data types that may never be sent to a model, tool or third party, per classification.','Data protection','Quarterly',['SEC-02','DAT-03']],
+['output-filters.yaml',1,'Output checks per system: PII masking, harmful content, groundedness and citation rules.','Security architecture','Per change',['SEC-02']],
+['human-checkpoints.yaml',1,'Which decisions and actions must be reviewed or approved by a person, by risk tier.','System owner','Per change',['HUM-01']],
+['agent-tool-permissions.yaml',1,'For each agent: allowed tools, scopes, rate limits and which actions need approval.','Security architecture','Per change',['SEC-03'],1],
+['kill-switch-runbook.md',1,'How to pause or roll back each system quickly, who can do it, and the fallback process.','Operations','Tested twice a year',['HUM-02'],1],
+['40-assurance-evidence/',0,'Proof that controls were applied before and after go-live.','AI governance lead','Continuous',['LIF-02']],
+['sign-offs/',1,'Signed decisions from the AI or risk committee, with minutes.','Committee secretary','Per decision',['IMP-03','GOV-02']],
+['evaluations/',1,'Pre-release and periodic test results: quality, robustness and fairness, with pass thresholds.','Technical lead','Per release',['LIF-02','DAT-02']],
+['red-team-reports/',1,'Adversarial test findings (prompt injection, data leakage, misuse) and how each was fixed or accepted.','Security','Before launch and yearly',['SEC-01'],1],
+['incidents-and-near-misses/',1,'What went wrong, when, impact, root cause and fix, including near misses that did no harm.','Operations','Per incident',['MON-02'],1],
+['50-live-monitoring/',0,'What "healthy" looks like in production, and the signals that it is not.','System owner','Continuous',['MON-01']],
+['drift-and-quality-thresholds.yaml',1,'The limits that count as drift or degraded quality, and who is alerted.','Technical lead','Quarterly',['MON-01']],
+['fairness-checks.json',1,'Regular checks of outcomes across protected or vulnerable groups.','Risk','Monthly',['DAT-02','MON-01']],
+['value-and-cost.csv',1,'Cost per decision or task against the benefit delivered: the number the board cares about.','Product owner','Monthly',['MON-03']],
+['feedback-and-complaints.csv',1,'User feedback, challenges to AI decisions and how they were resolved.','Customer operations','Monthly',['TRN-02'],1],
+['60-audit-trail/',0,'Records that let you reconstruct who did what.','Security operations','Continuous',['MON-01']],
+['access-records/',1,'Who viewed or changed models, prompts, data and registry files, and when.','Security operations','Continuous',['MON-01']],
+['high-impact-decisions/',1,'For high-risk uses: inputs, output, model version and the human reviewer for each decision.','System owner','Continuous',['MON-01','TRN-02']],
+['keep-and-delete-schedule.md',1,'How long each artefact and log is kept, why, and how it is deleted.','Records management','Yearly',['DAT-01','LIF-04']],
+['70-third-parties/',0,'Evidence for every AI vendor and model provider.','Vendor management','Yearly',['TPR-01']],
+['{supplier}/',1,'A folder per AI vendor, model provider or AI-enabled SaaS tool.','Vendor owner','Yearly',['TPR-01']],
+['agreement-and-ai-clauses.pdf',2,'The contract with AI-specific terms: no training on your data, residency, audit rights, model change notice.','Procurement','At renewal',['TPR-01']],
+['data-flow-map',2,'What data goes to the supplier, where it is processed and stored, and what comes back.','Vendor owner','Yearly',['TPR-01','DAT-01']],
+['incident-notice-terms.md',2,'How fast the supplier must tell you about incidents and model changes, and how.','Procurement','At renewal',['TPR-01','MON-02']],
+['model-provenance-and-ai-bom.json',2,'Which models, versions and components the supplier uses, and where they come from.','Security','Per change',['SEC-04'],1],
+['exit-plan.md',2,'How you would switch provider or bring the capability in-house, and how long it would take.','Vendor owner','Yearly',['TPR-02'],1],
+['80-reviews-and-reporting/',0,'What leadership, regulators and customers have been told.','AI governance lead','Quarterly',['MON-03'],1],
+['board-packs/',1,'Quarterly AI risk reports: inventory, incidents, key metrics and decisions needed.','AI governance lead','Quarterly',['GOV-02','MON-03'],1],
+['transparency-notices/',1,'Published notices telling people when they deal with AI and how decisions are made.','Legal and product','Per change',['TRN-01','TRN-03'],1],
+['regulator-and-customer-requests/',1,'Questions received from regulators, auditors and customers, and the answers given.','Compliance','Per request',['TRN-03'],1]];
+const tree=document.getElementById('rtree'),det=document.getElementById('rdet');
+tree.innerHTML='<div style="padding:3px 8px;color:#fcd34d">ai-assurance-registry/</div>'+R.map((r,i)=>{const dir=r[0].endsWith('/');return `<button aria-pressed="false" data-i="${i}" style="padding-left:${22+r[1]*22}px"><span class="${dir?'f':'x'}">${dir?'▸ ':'· '}${r[0].replace(/[<>&]/g,'')}</span>${r[6]?'<span class="new">beyond the usual</span>':''}</button>`}).join('');
+const show=i=>{const r=R[i];tree.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ det.innerHTML=`<h3>${r[0].replace(/[<>&]/g,'')}</h3><p style="margin:0">${r[2]}</p><dl><dt>Owner</dt><dd>${r[3]}</dd><dt>Review</dt><dd>${r[4]}</dd><dt>Proves</dt><dd>${r[5].map(c=>`<button class="cid" data-c="${c}" title="Open control ${c}">${c}</button>`).join('')}</dd></dl>${r[6]?'<p style="margin:10px 0 0;font-size:13.5px;color:var(--mut)">Often missing from registry templates, but auditors and regulators increasingly ask for it.</p>':''}`;
+ det.querySelectorAll('.cid').forEach(b=>b.onclick=()=>{if(typeof openC==='function')openC(b.dataset.c)})};
+tree.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(6);
+document.getElementById('rcopy').onclick=()=>{const txt='ai-assurance-registry/\n'+R.map(r=>'  '.repeat(r[1]+1)+r[0]).join('\n');
+ const done=m=>document.getElementById('rcopied').textContent=m;
+ try{navigator.clipboard.writeText(txt).then(()=>done('Copied. Paste it into a new repository README to start.'),()=>done('Copy blocked by the browser.'))}catch(e){done('Copy blocked by the browser.')}};
+})();
+</script>
 <section id="ops"><div class="w">
 <h2>Operating model: who runs AI governance</h2>
 <p class="lede">Do you need a new committee? Usually not. MAS's final guidelines moved from a dedicated committee to allowing existing structures, and most organisations do best by adding AI as a standing item to the risk committee they already have. Create a dedicated AI council only when AI exposure is material, for example many customer-facing or high-risk systems, or autonomous agents in production.</p>
