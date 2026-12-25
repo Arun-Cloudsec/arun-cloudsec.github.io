@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Lessons: the December 2026 attack wave · what to prevent, detect and do</title>
+<meta name="description" content="Lessons from the December 2026 wave of cyberattacks: 25 confirmed incidents across retail, finance, travel, industry and government, eight patterns behind them, and what to prevent, detect and do for each, plus a 10-point baseline for this quarter and a first-72-hours response checklist.">
+<meta name="claude:search" content="Incident Lessons December 2026: timeline of 25 confirmed cyberattacks (Woolworths, DoorDash, LG Energy Solution, Australia Post, Standard Chartered, Changi Airport, Munich Re, Ryanair and Jet2 via Apexx, Redsys, HashiCorp HCP Terraform, Orlen and others), eight patterns (third-party entry, mass customer data theft, operations stopped, AI-assisted attacks, legacy and acquired systems, AI infrastructure and GPU drivers, state attacks on critical infrastructure, extortion), prevent/detect/respond controls for each, a 10-point quarterly baseline and a first-72-hours checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b10);--ink:light-dark(#121217,#eceef3);--mut:light-dark(#545869,#a6abbd);--zone:light-dark(#f5f5f8,#15151d);--line:light-dark(#dcdde6,#2b2c3a);--card:light-dark(#ffffff,#111119);--hd:#0d0d14;
+--acc:light-dark(#c2410c,#fb923c);--acc2:#f97316;--ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#dcfce7,#0f2a1a);--mono:"JetBrains Mono",ui-monospace,monospace;
+--t-data:#e11d48;--t-out:#2563eb;--t-unk:#7c7f93}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0 0 .45em}
+h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:19px;line-height:1.3}h4{font-size:14px;margin:.7em 0 .25em;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+a{color:var(--acc)}p{margin:0 0 .8em}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:50px 0;border-top:1px solid var(--line)}
+.lede{max-width:80ch;color:var(--mut);font-size:17px}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.xbar{background:#08080d;border-bottom:1px solid rgba(255,255,255,.1)}
+.xbar .w{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px clamp(16px,3vw,32px);font-size:14px}
+.xbar a{color:#fff;text-decoration:none;font-weight:600;padding:6px 0}.xbar span{color:#9ea3b8}.xbar nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-left:auto}.xbar nav a{font-weight:500;color:#cfd3e2}
+.hero{background:radial-gradient(900px 420px at 85% 0,#5a2410 0,transparent 60%),radial-gradient(600px 380px at 0 100%,#13234a 0,transparent 60%),var(--hd);color:#fff;padding:40px 0 46px;border-bottom:6px solid var(--acc2)}
+.hero h1{font-size:clamp(32px,4.8vw,54px);color:#fff;max-width:22ch}.hero h1 em{font-style:normal;color:#fdba74}
+.hero .sub{color:#d2d5e2;max-width:74ch;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;max-width:880px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{background:#191921;border:1px solid #33343f;border-radius:12px;padding:12px}
+.kpis b{display:block;font:700 28px/1 "Space Grotesk",sans-serif;color:#fdba74}.kpis span{font-size:13px;color:#c6c9d6}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters span{font-size:13px;color:var(--mut);align-self:center;margin:0 4px 0 8px}
+.tl{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 14px 10px}
+.tl svg{width:100%;height:auto;display:block}
+.tl .dot{cursor:pointer;transition:opacity .25s}.tl .dot.dim{opacity:.12}
+.tl text{fill:var(--mut);font:12px Inter,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:8px 4px 0}.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+.tip{min-height:76px;margin-top:10px;background:var(--zone);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}.tbl th{background:var(--zone);font-family:"Space Grotesk";font-size:13.5px;position:sticky;top:0}
+.tbl td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
+.scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+.ty{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;background:var(--c);white-space:nowrap}
+.pat{display:grid;gap:14px;margin-top:18px}
+.pc{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.pc summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.pc summary::-webkit-details-marker{display:none}
+.pc summary .n{font:700 22px "Space Grotesk";color:var(--acc);width:34px}
+.pc summary h3{margin:0}.pc summary p{margin:2px 0 0;color:var(--mut);font-size:14.5px}
+.pc summary .cnt{font-size:12.5px;font-weight:700;color:var(--mut);white-space:nowrap}
+.pc[open] summary{background:var(--zone);border-bottom:1px solid var(--line)}
+.pb{padding:14px 18px 18px}
+.ev{font-size:14.5px;background:light-dark(#fff7ed,#26170c);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.pdr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.pdr{grid-template-columns:minmax(0,1fr)}}
+.pdr div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.pdr div h4{margin-top:0}.pdr ul{margin:0;padding-left:18px}.pdr li{font-size:14.5px;margin:3px 0}
+.pdr .p h4{color:var(--ok)}.pdr .d h4{color:#2563eb}.pdr .r h4{color:var(--acc)}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:16px}
+.check label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--card);cursor:pointer;font-size:14.5px}
+.check label:has(input:checked){border-color:var(--ok);background:var(--okbg)}
+.check input{margin-top:4px;accent-color:#16a34a;width:16px;height:16px}
+.check small{display:block;color:var(--mut);font-size:13px}
+.score{font:700 15px "Space Grotesk";margin-top:12px}
+.hrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:900px){.hrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hrs div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);border-top:5px solid var(--acc2)}
+.hrs b{font-family:"Space Grotesk";font-size:16px}.hrs ul{margin:6px 0 0;padding-left:18px;font-size:14px}.hrs li{margin:3px 0}
+.note{font-size:13.5px;color:var(--mut)}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.srcs li{margin:4px 0;font-size:14.5px}
+</style>
+</head>
+<body>
+<nav class="xbar" aria-label="Portal"><div class="w"><a href="https://arun-cloudsec.github.io/">← Hub</a><span>Arun Ponniah · Cloud, AI &amp; security portal</span>
+<nav aria-label="Page"><a href="#timeline">Timeline</a><a href="#patterns">8 lessons</a><a href="#baseline">10-point baseline</a><a href="#first72">First 72 hours</a><a href="#sources">Sources</a></nav></div></nav>
+
+<header class="hero"><div class="w">
+<h1>Incident Lessons: <em>the December 2026 attack wave</em></h1>
+<p class="sub">December brought a confirmed attack almost every day, hitting supermarkets, banks, airlines, factories, refineries and governments across four continents. This page turns the headlines into lessons: the patterns behind the attacks, and what to prevent, detect and do about each one.</p>
+<div class="kpis"><div><b id="kN">0</b><span>confirmed incidents, 4 to 18 Dec</span></div><div><b id="kS">0</b><span>sectors hit</span></div><div><b>8</b><span>recurring patterns</span></div><div><b>10</b><span>actions for this quarter</span></div></div>
+</div></header>
+
+<main>
+<section id="timeline"><div class="w">
+<h2>Two weeks, <span id="kN2">27</span> confirmed incidents</h2>
+<p class="lede">Each dot is an incident confirmed by the victim or a government. Hover or tap a dot for details, and filter by sector or impact. In most cases the way in has not been disclosed yet, which is itself a lesson.</p>
+<div class="filters" id="fs" aria-label="Filter by sector"></div>
+<div class="filters" id="ft" aria-label="Filter by impact"></div>
+<div class="tl"><svg id="tlsvg" viewBox="0 0 1000 300" role="img" aria-label="Timeline of confirmed incidents from 4 to 18 December 2026"></svg>
+<div class="legend"><span style="--c:var(--t-data)">Data stolen or exposed</span><span style="--c:var(--t-out)">Operations or services stopped</span><span style="--c:var(--t-unk)">Impact not yet disclosed</span></div>
+<div class="tip" id="tip" aria-live="polite">Select a dot to see what happened.</div></div>
+<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Organisation</th><th>Sector</th><th>Impact</th><th>What happened</th><th>Way in (if disclosed)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Compiled from public reporting up to 18 December 2026 (see Sources). Figures are as reported by the organisations or the press, and may change as investigations continue.</p>
+</div></section>
+
+<section id="patterns"><div class="w">
+<h2>Eight lessons from the wave</h2>
+<p class="lede">The victims are very different, but the same few weaknesses keep appearing. Each lesson below lists the evidence, then what to prevent, what to detect, and how to respond.</p>
+<div class="pat" id="pats"></div>
+</div></section>
+
+<section id="baseline"><div class="w">
+<h2>Ten things every organisation should have done by the end of next quarter</h2>
+<p class="lede">If you only act on part of this page, act on these. Tick what you already have; your score stays in this browser.</p>
+<div class="check" id="chk"></div>
+<div class="score" id="score"></div>
+</div></section>
+
+<section id="first72"><div class="w">
+<h2>If it happens to you: the first 72 hours</h2>
+<p class="lede">Most of December's victims had to shut systems, tell customers and notify regulators within days. Decide who does what before you need it.</p>
+<div class="hrs">
+<div><b>Hour 0 to 4</b><ul><li>Open the incident, name an incident lead and a scribe</li><li>Contain: isolate hosts, disable compromised accounts and keys</li><li>Preserve evidence before rebuilding anything</li><li>Start the regulator clock: some rules count from detection</li></ul></div>
+<div><b>Hour 4 to 24</b><ul><li>Scope: which systems, which data, which customers</li><li>Brief executives and legal; decide on external help</li><li>Check third parties: is the breach yours or a supplier's?</li><li>Prepare initial regulator notifications where required</li></ul></div>
+<div><b>Day 2 to 3</b><ul><li>Customer and staff communications, with clear guidance</li><li>Watch for follow-on fraud and phishing using the stolen data</li><li>Restore from known-good backups in priority order</li><li>Decide on any extortion demand with legal and leadership</li></ul></div>
+<div><b>After</b><ul><li>Root cause and timeline, written without blame</li><li>Fix the weakness everywhere, not just where it was used</li><li>Final reports to regulators</li><li>Update playbooks and run a tabletop on the new scenario</li></ul></div>
+</div>
+<p class="note" style="margin-top:14px">Coming next on this portal: the incident reporting clock, with notification deadlines for DORA, NIS2, Australia, the UK, Hong Kong and the UAE, and ready-to-use report templates.</p>
+</div></section>
+
+<section id="sources"><div class="w">
+<h2>Sources</h2>
+<ul class="srcs">
+<li><a href="https://thenextweb.com/news/cyberattacks-worldwide-december-2026-artex" target="_blank" rel="noopener noreferrer">The Next Web: Cyberattacks hit four continents in December as AI hacking tools spread (18 Dec 2026)</a></li>
+<li><a href="https://www.khaleejtimes.com/business/tech/global-cyberattacks-ai-effect-third-party-risks-explained" target="_blank" rel="noopener noreferrer">Khaleej Times: Global companies hit by cyberattacks, AI effect and third-party risks explained (13 Dec 2026, updated 15 Dec)</a></li>
+<li><a href="https://www.insurancejournal.com/news/national/2026/12/08/894921.htm" target="_blank" rel="noopener noreferrer">Insurance Journal / Bloomberg: running list of 2026 cyberattacks (updated 11 Dec 2026)</a></li>
+<li><a href="https://arun-cloudsec.github.io/incident-atlas/">Incident Atlas: verified incidents with timelines and root causes, updated twice a day</a></li>
+</ul>
+</div></section>
+</main>
+
+<footer><div class="w">Incident Lessons by Arun Ponniah. Written in my own words from public reporting; no confidential information is used. Organisations are named only where they or a government confirmed the incident. Related: <a href="https://arun-cloudsec.github.io/incident-atlas/">Incident Atlas</a> · <a href="../ai-security-lab/">AI Security Lab</a> · <a href="../ai-architecture/">Architecture Playbook</a>.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TY={data:['Data stolen','var(--t-data)'],out:['Operations stopped','var(--t-out)'],unk:['Not disclosed','var(--t-unk)']};
+/* d=day of December, v=victim, s=sector, t=type, w=what, e=entry, p=pattern ids */
+const INC=[
+{d:4,v:'Woolworths',s:'Retail',t:'data',w:'Paused online shopping after unusual activity; personal data of about 14 million customers and members accessed.',e:'',p:[2]},
+{d:4,v:'DoorDash',s:'Retail',t:'data',w:'Disclosed that attackers used AI tools to reach user data; Have I Been Pwned later loaded about 274 million unique email addresses.',e:'AI tools used to gain access',p:[2,4]},
+{d:7,v:'LG Energy Solution',s:'Industry and energy',t:'out',w:'Battery production halted in South Korea and abroad; seven US plants later restarted. LG CNS reported suspected intrusions into cloud PC systems for group companies.',e:'',p:[3]},
+{d:8,v:'Australia Post',s:'Public sector',t:'data',w:'Data of about 5 million customers exposed.',e:'',p:[2]},
+{d:8,v:'Standard Chartered',s:'Finance',t:'unk',w:'Confirmed a cyber incident; no details yet.',e:'',p:[]},
+{d:8,v:'Nestlé',s:'Industry and energy',t:'data',w:'Confirmed unauthorised access to company data; a group claimed about 360,000 files and demanded US$80 million.',e:'',p:[2,8]},
+{d:8,v:'AGCO',s:'Industry and energy',t:'unk',w:'Confirmed a cyber incident; no details yet.',e:'',p:[]},
+{d:8,v:'US State Department',s:'Public sector',t:'out',w:'Embassy payment system shut down after a hack.',e:'',p:[3]},
+{d:9,v:'Hargreaves Lansdown',s:'Finance',t:'data',w:'Client balances and National Insurance numbers exposed; no money at risk.',e:'',p:[2]},
+{d:10,v:'Changi Airport',s:'Travel',t:'data',w:'Passport data of about 1.7 million passengers exposed.',e:'',p:[2]},
+{d:10,v:'Munich Re (ERGO, DKV)',s:'Finance',t:'out',w:'Insurer websites down for several days.',e:'',p:[3]},
+{d:10,v:'South Korea national AI data centre',s:'Public sector',t:'unk',w:'Hacked; few details released.',e:'Nvidia GPU driver',p:[6]},
+{d:10,v:'Labour party (UK)',s:'Public sector',t:'unk',w:'Party systems hit by a cyber incident.',e:'',p:[]},
+{d:10,v:'Bunnings',s:'Retail',t:'unk',w:'Hit during the wave of Australian attacks.',e:'',p:[]},
+{d:11,v:'Principal',s:'Finance',t:'out',w:'Staff of client companies locked out of their 401(k) retirement accounts.',e:'',p:[3]},
+{d:11,v:'David Jones',s:'Retail',t:'data',w:'Customer data system breached.',e:'',p:[2]},
+{d:12,v:'Ryanair and Jet2',s:'Travel',t:'data',w:'About 575,000 passengers exposed; Wizz Air also hit.',e:'Third-party payments provider (Apexx)',p:[1,2]},
+{d:14,v:'AJ Bell',s:'Finance',t:'data',w:'Some customer data accessed over a weekend.',e:'',p:[2]},
+{d:14,v:'UK energy sector',s:'Industry and energy',t:'unk',w:'UK government attributed attacks to Russia\'s FSB and sanctioned its Centre 16.',e:'State-sponsored actor',p:[7]},
+{d:14,v:'Atlas Copco',s:'Industry and energy',t:'out',w:'Internet-facing applications taken offline.',e:'',p:[3]},
+{d:15,v:'Sainsbury\'s',s:'Retail',t:'data',w:'Customer names, emails and phone numbers accessed.',e:'',p:[2]},
+{d:15,v:'Redsys',s:'Finance',t:'data',w:'Data from about 500,000 bank cards exposed (Spanish card payment processor).',e:'',p:[2,1]},
+{d:16,v:'The Range, Wilko, Homebase',s:'Retail',t:'data',w:'Customer data accessed at the parent company.',e:'',p:[2]},
+{d:16,v:'HashiCorp (HCP Terraform)',s:'Technology',t:'out',w:'Cloud service down for six days after a breach, then restored.',e:'',p:[3,1]},
+{d:17,v:'Orlen',s:'Industry and energy',t:'out',w:'Refinery systems cut and gas trading halted.',e:'',p:[3,7]},
+{d:17,v:'Ardian',s:'Finance',t:'unk',w:'Reported a major cybersecurity incident.',e:'',p:[]},
+{d:18,v:'Lakeland',s:'Retail',t:'data',w:'Customer names, emails and phone numbers accessed.',e:'',p:[2]}];
+const SECTORS=[...new Set(INC.map(i=>i.s))];
+$('#kN').textContent=INC.length;$('#kN2').textContent=INC.length;$('#kS').textContent=SECTORS.length;
+let fS='All',fT='all';
+$('#fs').innerHTML='<span>Sector</span>'+['All',...SECTORS].map(s=>`<button aria-pressed="${s==='All'}" data-s="${esc(s)}">${esc(s)} (${s==='All'?INC.length:INC.filter(i=>i.s===s).length})</button>`).join('');
+$('#ft').innerHTML='<span>Impact</span>'+[['all','All'],...Object.entries(TY).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button aria-pressed="${k==='all'}" data-t="${k}">${esc(n)} (${k==='all'?INC.length:INC.filter(i=>i.t===k).length})</button>`).join('');
+const vis=i=>(fS==='All'||i.s===fS)&&(fT==='all'||i.t===fT);
+/* timeline */
+(()=>{const x=d=>60+(d-4)*(900/14);let h='';
+ h+=`<line x1="40" x2="980" y1="250" y2="250" stroke="var(--line)" stroke-width="2"/>`;
+ for(let d=4;d<=18;d++){h+=`<line x1="${x(d)}" x2="${x(d)}" y1="246" y2="254" stroke="var(--line)"/><text x="${x(d)}" y="274" text-anchor="middle">${d} Dec</text>`}
+ const stack={};INC.forEach((i,k)=>{const n=stack[i.d]=(stack[i.d]||0)+1;const cx=x(i.d),cy=250-n*34;
+  h+=`<g class="dot" data-k="${k}" tabindex="0" role="button" aria-label="${esc(i.v)}, ${i.d} December"><circle cx="${cx}" cy="${cy}" r="13" fill="${TY[i.t][1]}" stroke="var(--card)" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="18" fill="transparent"/></g>`});
+ $('#tlsvg').innerHTML=h;
+ const show=k=>{const i=INC[k];$('#tip').innerHTML=`<b>${i.d} Dec · ${esc(i.v)}</b> <span class="ty" style="--c:${TY[i.t][1]}">${TY[i.t][0]}</span> <span class="note">${esc(i.s)}</span><br>${esc(i.w)}${i.e?`<br><b>Way in:</b> ${esc(i.e)}`:''}${i.p.length?`<br><b>Lesson:</b> ${i.p.map(p=>`<a href="#pat${p}">${esc(PAT[p-1].t)}</a>`).join(' · ')}`:''}`};
+ document.querySelectorAll('#tlsvg .dot').forEach(g=>{const k=+g.dataset.k;g.onmouseenter=()=>show(k);g.onclick=()=>show(k);g.onfocus=()=>show(k)});})();
+const paint=()=>{document.querySelectorAll('#tlsvg .dot').forEach(g=>g.classList.toggle('dim',!vis(INC[+g.dataset.k])));
+ $('#rows').innerHTML=INC.filter(vis).map(i=>`<tr><td>${i.d} Dec</td><td><b>${esc(i.v)}</b></td><td>${esc(i.s)}</td><td><span class="ty" style="--c:${TY[i.t][1]}">${TY[i.t][0]}</span></td><td>${esc(i.w)}</td><td>${i.e?esc(i.e):'<span class="note">Not disclosed</span>'}</td></tr>`).join('');
+ document.querySelectorAll('#fs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===fS));document.querySelectorAll('#ft button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===fT))};
+document.querySelectorAll('#fs button').forEach(b=>b.onclick=()=>{fS=b.dataset.s;paint()});
+document.querySelectorAll('#ft button').forEach(b=>b.onclick=()=>{fT=b.dataset.t;paint()});
+
+/* patterns */
+const PAT=[
+{t:'Suppliers are the front door',s:'Attackers went through payment firms, service providers and subcontractors instead of the target itself.',ev:'Ryanair and Jet2 passenger data was exposed through their payments provider. In the weeks before, Uber traced its breach to stolen credentials at a service provider, and a subcontractor breach exposed data held for JPMorgan, Visa and Mastercard. A card processor (Redsys) and a cloud infrastructure service (HashiCorp HCP Terraform) were hit too, with knock-on risk for their customers.',
+ p:['Tier suppliers by the data and access they hold; review the top tier every year','Contract clauses: breach notice within 24 to 72 hours, security standards, right to audit','Give suppliers least-privilege, time-limited access, never shared accounts','Keep a register of which supplier holds which data (DORA requires one for financial firms)'],
+ d:['Alert on supplier accounts used at odd hours, from new places, or on unusual data','Watch supplier status pages and threat intelligence for supplier breaches','Monitor bulk exports by integration accounts and API keys'],
+ r:['Have a playbook for "our supplier was breached": what data, which customers, who notifies','Rotate any credentials and keys shared with the supplier at once','Check whether your regulator expects you to notify even when the breach was the supplier\'s']},
+{t:'Customer data at huge scale',s:'Most incidents were mass theft of names, emails, phone numbers, passports or card data.',ev:'Woolworths (about 14 million customers), Australia Post (about 5 million), Changi Airport (about 1.7 million passports), Redsys (about 500,000 cards) and DoorDash (about 274 million email addresses loaded to Have I Been Pwned), plus six other retailers and two investment platforms.',
+ p:['Keep less: delete data you no longer need and set retention by law, not by habit','Tokenise or encrypt card, passport and ID numbers so a copied database is useless','Separate customer databases from the corporate network; no direct admin access from laptops','Phishing-resistant MFA for every admin and every support tool that can see customer data'],
+ d:['Baseline normal query volumes and alert on bulk reads or exports','Canary records in customer databases that trigger an alert if ever used','Data loss prevention on outbound traffic and cloud storage sharing'],
+ r:['Know your notification duties per country before you need them','Warn customers about follow-on phishing and fraud using the stolen data','Offer practical help (card reissue, ID monitoring) where risk is real']},
+{t:'Operations stopped, not just data stolen',s:'Factories, refineries, insurers and cloud services went offline for days.',ev:'LG Energy Solution halted battery production, Orlen cut refinery systems and halted gas trading, Atlas Copco took applications offline, Munich Re\'s insurer websites were down for days, the US State Department shut an embassy payment system, Principal locked users out of retirement accounts, and HashiCorp\'s HCP Terraform was down for six days.',
+ p:['Map critical business services and the systems each depends on','Segment IT from OT and production networks; no flat paths from office to plant','Immutable, offline backups and the ability to rebuild core systems from code','Tested business continuity plans with manual workarounds for the top services'],
+ d:['Alert on mass changes: encryption, deletion, disabled backups, new admin accounts','Monitor OT networks for new connections and unusual commands','Synthetic checks on customer-facing services so outages are seen in minutes'],
+ r:['Pre-agreed decision rights for shutting systems to contain an attack','Restore in business priority order; practise it at least yearly','Status page and customer messaging templates ready in advance']},
+{t:'AI-assisted attacks are now routine',s:'Attackers used AI to find ways in faster and to fool people and tools.',ev:'DoorDash disclosed that attackers used AI tools to reach user data. In October, attackers behind the Binance theft (about US$6.3 billion) used a fake job interview to compromise a computer and an internal AI tool. Reporting on the December wave links much of the surge to AI-driven hacking tools.',
+ p:['Assume faster exploitation: shorten patch times for internet-facing systems','Train staff on deepfake voice and video, fake recruiters and fake interviews','Secure your own AI tools: least privilege, no secrets in prompts, human approval for risky actions','Phishing-resistant MFA everywhere; AI makes convincing phishing cheap'],
+ d:['Detect unusual use of internal AI agents and assistants, not just user accounts','Watch for rapid, automated scanning and credential testing','Flag developer machines running unknown packages, tools or "interview test" code'],
+ r:['Include AI tools and agents in incident scope and evidence collection','Be ready to disable an AI agent or revoke its access quickly (a kill switch)','Test your defences with AI-assisted red teaming']},
+{t:'Old and inherited systems',s:'Forgotten systems, often from acquisitions, became the way in.',ev:'Maersk traced its breach to a legacy system inherited through an acquisition. In most December cases the way in is not yet disclosed, but unmanaged legacy assets are a common thread in post-incident reports.',
+ p:['Keep a complete asset inventory, including acquired companies and old internet-facing apps','Bring acquisitions onto your security baseline within a set time (for example 90 days)','Retire systems that are out of support, or isolate them behind strict controls','Run external attack surface scans to find what you forgot you had'],
+ d:['Alert on any activity on systems marked for retirement','Include legacy systems in central logging; if you cannot see it, you cannot defend it'],
+ r:['Know who owns every system so you can contain it fast','After an incident, hunt for the same weakness across all acquired estates']},
+{t:'AI infrastructure is a target',s:'GPU servers and AI data centres have their own software stack to secure.',ev:'South Korea\'s national AI data centre was hacked through an Nvidia GPU driver.',
+ p:['Patch GPU drivers, firmware and container toolkits as fast as operating systems','Isolate GPU clusters; no direct internet access, controlled update mirrors','Harden model-serving software and restrict who can load models','Include AI infrastructure in vulnerability scanning and asset inventory'],
+ d:['Monitor GPU nodes like any critical server: new processes, kernel modules, outbound traffic','Alert on changes to model files and serving configuration'],
+ r:['Have a plan to take AI services offline safely and fall back to other capacity','Check model and data integrity before bringing systems back']},
+{t:'State actors on critical infrastructure',s:'Governments named state groups behind attacks on energy and utilities.',ev:'The UK attributed attacks on its energy sector to Russia\'s FSB and sanctioned its Centre 16. Orlen, Poland\'s largest refiner, had refinery systems cut. In October, French authorities linked sabotage of supermarket refrigeration controllers to a state-affiliated unit.',
+ p:['Follow national guidance for critical infrastructure operators (for example NCSC, CISA, ACSC)','Secure remote access to OT: MFA, jump hosts, recorded sessions','Plan for disruption, not just theft: these attackers aim to stop operations'],
+ d:['Share and consume threat intelligence through sector groups (ISACs)','Hunt for known state actor techniques mapped to MITRE ATT&CK for ICS'],
+ r:['Engage national authorities early; they often hold relevant intelligence','Preserve evidence carefully: attribution and legal action may follow']},
+{t:'Extortion follows the theft',s:'Stolen data was used for large ransom demands.',ev:'A group claimed about 360,000 Nestlé files and demanded US$80 million. Maersk\'s attackers claimed about 100 GB and demanded US$5 million.',
+ p:['Decide your position on extortion payments with the board before an incident','Check sanctions and payment reporting rules (for example Australia requires ransomware payments to be reported)','Encrypt sensitive data at rest so stolen copies have less value'],
+ d:['Monitor leak sites and dark web for your data and brand','Alert on large outbound transfers to cloud storage or unusual destinations'],
+ r:['Use experienced negotiators and legal counsel; never engage alone','Assume data may leak whatever you decide, and prepare customer communications']}];
+$('#pats').innerHTML=PAT.map((p,i)=>{const n=INC.filter(x=>x.p.includes(i+1)).length;return `<details class="pc" id="pat${i+1}"${i===0?' open':''}><summary><span class="n">${i+1}</span><div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p></div><span class="cnt">${n?n+' in the timeline':'pattern from wider reporting'}</span></summary><div class="pb"><div class="ev"><b>Evidence:</b> ${esc(p.ev)}</div><div class="pdr"><div class="p"><h4>Prevent</h4><ul>${p.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="d"><h4>Detect</h4><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="r"><h4>Respond</h4><ul>${p.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div></details>`}).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#pat"]');if(a){const d=document.querySelector(a.getAttribute('href'));if(d)d.open=true}});
+paint();
+
+/* baseline checklist */
+const BASE=[
+['Phishing-resistant MFA for all admins and remote access','Passkeys or security keys, not SMS codes'],
+['A current list of suppliers ranked by the data and access they hold','With breach-notice terms in the top-tier contracts'],
+['Customer data minimised, and sensitive fields tokenised or encrypted','Card, passport and ID numbers first'],
+['Alerts on bulk data exports and unusual database queries','Tested with a real export, so you know they fire'],
+['Immutable, offline backups with a restore tested this year','Including identity systems such as Active Directory'],
+['Office IT separated from production and OT networks','No direct path from a laptop to a plant controller'],
+['Internet-facing systems patched within days for critical flaws','Including VPNs, firewalls, GPU drivers and AI services'],
+['A complete inventory, including acquired and legacy systems','Plus an external attack surface scan'],
+['An incident response plan with named roles and regulator deadlines','Practised in a tabletop exercise in the last 12 months'],
+['A board-agreed position on extortion and ransomware payments','Including who decides and what must be reported']];
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('il-base')||'[]')}catch(e){return[]}})();
+$('#chk').innerHTML=BASE.map(([t,s],i)=>`<label><input type="checkbox" data-i="${i}"${saved.includes(i)?' checked':''}><span><b>${esc(t)}</b><small>${esc(s)}</small></span></label>`).join('');
+const sc=()=>{const on=[...document.querySelectorAll('#chk input')].filter(c=>c.checked).map(c=>+c.dataset.i);try{localStorage.setItem('il-base',JSON.stringify(on))}catch(e){}
+ const n=on.length;$('#score').textContent=`Your score: ${n} of 10. `+(n>=9?'Strong baseline; now test it.':n>=6?'Good start; close the gaps this quarter.':'Several gaps that December\'s victims also had. Start with MFA, backups and supplier access.')};
+document.querySelectorAll('#chk input').forEach(c=>c.onchange=sc);sc();
+</script>
+</body>
+</html>
