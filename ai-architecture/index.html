@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI Platform Architecture Playbook: how to design it, and how to answer it</title>
+<meta name="description" content="A 360-degree playbook for designing an enterprise agentic AI platform: a step-by-step answer method, TOGAF and SABSA, design principles, every layer from business to infrastructure, landing zone and Kubernetes controls, cost, latency and availability, guardrails and red teaming, an animated reference architecture, and plain-language answers to 12 Forward Deployed Engineer interview challenges.">
+<meta name="claude:search" content="Agentic AI platform architecture playbook: 10-step method for system design interviews, TOGAF ADM phases and SABSA layers applied to AI agents, 12 architecture principles, business/application/data/model/infrastructure/security/operations considerations, Azure and AWS landing zone and Kubernetes (AKS/EKS/GKE) cluster controls, GPU serving, cost/latency/availability targets, guardrails and red teaming, animated reference architecture walkthrough for a bank, and plain-language answers to 12 OpenAI Forward Deployed Engineer style challenges (multi-tenant RAG, tool calling idempotency, wrong tool debugging, inference cost, human approval, evals, prompt injection, streaming failures, document pipelines, latency spikes, ambiguous requirements, trade-off presentations).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0b12);--ink:light-dark(#12131a,#eceef5);--mut:light-dark(#4f5468,#a6abbf);--zone:light-dark(#f4f5fb,#141522);--line:light-dark(#dadbe6,#2a2c3d);--card:light-dark(#ffffff,#10111b);--hd:#0b0d1c;
+--acc:light-dark(#4338ca,#a5b4fc);--acc2:#6366f1;--ok:light-dark(#15803d,#4ade80);--warn:light-dark(#b45309,#fbbf24);--bad:light-dark(#b91c1c,#f87171);--okbg:light-dark(#dcfce7,#0f2a1a);--mono:"JetBrains Mono",ui-monospace,monospace;
+--c-biz:#0ea5e9;--c-app:#8b5cf6;--c-data:#14b8a6;--c-model:#f59e0b;--c-infra:#64748b;--c-sec:#ef4444;--c-ops:#22c55e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0 0 .45em}
+h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:19px;line-height:1.3}h4{font-size:15px;color:var(--mut);margin:.8em 0 .3em}
+a{color:var(--acc)}p{margin:0 0 .8em}code{font-family:var(--mono);font-size:.88em}
+.w{max-width:1260px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:52px 0;border-top:1px solid var(--line)}html{scroll-padding-top:16px}
+.lede{max-width:80ch;color:var(--mut);font-size:17px}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.xbar{background:#070914;border-bottom:1px solid rgba(255,255,255,.1)}
+.xbar .w{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px clamp(16px,3vw,32px);font-size:14px}
+.xbar a{color:#fff;text-decoration:none;font-weight:600;padding:6px 0}.xbar span{color:#9ea3b8}.xbar nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-left:auto}.xbar nav a{font-weight:500;color:#cfd3e2}
+.hero{background:radial-gradient(900px 420px at 85% 0,#2a2470 0,transparent 60%),radial-gradient(600px 380px at 0 100%,#0d3a46 0,transparent 60%),var(--hd);color:#fff;padding:40px 0 46px;border-bottom:6px solid var(--acc2)}
+.hero h1{font-size:clamp(32px,4.8vw,54px);color:#fff;max-width:22ch}.hero h1 em{font-style:normal;color:#c7d2fe}
+.hero .sub{color:#cfd3e2;max-width:72ch;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px;max-width:920px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{background:#151832;border:1px solid #2d3260;border-radius:12px;padding:12px}
+.kpis b{display:block;font:700 26px/1 "Space Grotesk",sans-serif;color:#c7d2fe}.kpis span{font-size:13px;color:#c2c7da}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0;border:1px solid currentColor;white-space:nowrap}
+.method{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;counter-reset:m}
+@media(max-width:1000px){.method{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.method div{background:var(--zone);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.method b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc2);color:#fff;font:700 14px "Space Grotesk";margin-bottom:6px}
+.method h3{font-size:16px;margin-bottom:4px}.method p{font-size:14px;color:var(--mut);margin:0}.method i{display:block;font-style:normal;font-size:13px;margin-top:6px;color:var(--ink)}
+.tip{border-left:4px solid var(--acc2);background:var(--zone);padding:12px 16px;border-radius:0 12px 12px 0;margin-top:18px;max-width:90ch}
+.arch{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px;margin-top:20px}
+.agrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+@media(max-width:1000px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.arch svg{width:100%;height:auto;display:block}
+.nd{cursor:pointer}.nd rect{fill:var(--zone);stroke:var(--line);stroke-width:1.5;transition:all .35s}
+.nd text{fill:var(--ink);font:600 14px Inter,sans-serif;pointer-events:none}.nd .s{fill:var(--mut);font:12px Inter,sans-serif}
+.nd .bar{stroke:none}
+.nd:hover rect.bx{stroke:var(--acc2)}
+.nd.on rect.bx{fill:light-dark(#eef2ff,#1e1b4b);stroke:var(--acc2);stroke-width:3}
+.nd.sel rect.bx{stroke:var(--acc);stroke-width:3;stroke-dasharray:5 4}
+.ed path{stroke:var(--line);stroke-width:2;fill:none;transition:all .35s}
+.ed.on path{stroke:var(--acc2);stroke-width:3;stroke-dasharray:8 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.lz rect{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:7 6;transition:all .35s}.lz text{fill:var(--mut);font:600 12.5px Inter,sans-serif}
+.lz.on rect{stroke:var(--acc2);stroke-width:3}
+.cap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 6px 2px}
+.cap p{flex:1 1 320px;margin:0;font-size:15.5px;min-height:3.2em}.cap .n{font:700 13px var(--mono);color:var(--acc)}
+.ctl{display:flex;gap:6px}.ctl button,.btn{border:1px solid var(--line);background:var(--zone);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.detail{border:1px solid var(--line);border-radius:14px;background:var(--zone);padding:14px 16px;font-size:14.5px;align-self:start}
+.detail h3{margin-bottom:2px}.detail ul{margin:6px 0 8px;padding-left:18px}.detail li{margin:2px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:6px 6px 0}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 12px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cols ul{margin:4px 0 0;padding-left:18px}.cols li{margin:3px 0;font-size:14.5px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}.tbl th{background:var(--zone);font-family:"Space Grotesk";font-size:13.5px}
+.scroll{overflow-x:auto}
+.prin{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:18px}
+.prin div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.prin h3{font-size:16px;margin-bottom:4px}.prin p{font-size:14px;margin:0 0 4px}.prin small{display:block;color:var(--mut);font-size:13px;line-height:1.45}
+.q{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:10px;overflow:hidden}
+.q summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.q summary::-webkit-details-marker{display:none}
+.q summary .num{font:700 15px var(--mono);color:var(--acc);width:28px}
+.q summary h3{margin:0;font-size:17px}.q summary .tg{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:420px}
+.q[open] summary{background:var(--zone);border-bottom:1px solid var(--line)}
+.qb{padding:14px 18px 18px}.qb .plain{font-size:16px;background:light-dark(#eef2ff,#17183a);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.qb ol{margin:6px 0 10px;padding-left:22px}.qb li{margin:4px 0;font-size:14.5px}
+.qb .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:800px){.qb .two{grid-template-columns:minmax(0,1fr)}}
+.qb .two div{background:var(--zone);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.filter button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nfr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.nfr div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}.nfr h3{font-size:17px}.nfr ul{margin:4px 0 0;padding-left:18px;font-size:14.5px}
+.target{font:600 13px var(--mono);color:var(--acc);display:block;margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.note{font-size:13.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<nav class="xbar" aria-label="Portal"><div class="w"><a href="https://arun-cloudsec.github.io/">← Hub</a><span>Arun Ponniah · Cloud, AI &amp; security portal</span>
+<nav aria-label="Page"><a href="#method">Answer method</a><a href="#walk">Reference architecture</a><a href="#frameworks">TOGAF &amp; SABSA</a><a href="#layers">Layers</a><a href="#platform">Landing zone &amp; K8s</a><a href="#nfr">Cost, latency, availability</a><a href="#challenges">12 challenges</a></nav></div></nav>
+
+<header class="hero"><div class="w">
+<h1>Agentic AI Platform Architecture: <em>how to design it, and how to answer it</em></h1>
+<p class="sub">A 360-degree playbook for anyone asked "how would you design an enterprise AI agent platform?", whether in a design review, a customer workshop or an interview at a cloud provider, a bank or a consultancy. It covers one method, two frameworks (TOGAF and SABSA), seven layers, the platform controls, and plain-language answers to 12 common Forward Deployed Engineer challenges.</p>
+<div class="kpis"><div><b>10</b><span>step answer method</span></div><div><b>7</b><span>architecture layers</span></div><div><b>12</b><span>design principles</span></div><div><b>12</b><span>challenges answered</span></div><div><b>11</b><span>step animated walkthrough</span></div></div>
+</div></header>
+
+<main>
+<!-- METHOD -->
+<section id="method"><div class="w">
+<h2>The answer method: 10 steps for any "design an architecture" question</h2>
+<p class="lede">Interviewers at cloud providers, banks and consultancies are not looking for one right diagram. They want to see you understand the problem, make sensible choices, and explain the trade-offs. Follow the same ten steps every time, out loud.</p>
+<div class="method">
+<div><b>1</b><h3>Clarify the goal</h3><p>Who uses it, for what, and how will we know it works?</p><i>"What does success look like in 6 months?"</i></div>
+<div><b>2</b><h3>Capture constraints</h3><p>Users, volume, data sensitivity, regulation, region, budget, existing tech.</p><i>"Is client data allowed to leave Hong Kong?"</i></div>
+<div><b>3</b><h3>Draw the big picture</h3><p>Six boxes: users, front door, agent, models, data, tools. Add detail later.</p><i>Keep it to one diagram.</i></div>
+<div><b>4</b><h3>Walk one request</h3><p>Follow a single question from sign-in to answer, end to end.</p><i>This shows the design really works.</i></div>
+<div><b>5</b><h3>Go deep on 2 to 3 hard parts</h3><p>Pick what is risky or new: retrieval, tool actions, evaluation.</p><i>Ask which part they want first.</i></div>
+<div><b>6</b><h3>Secure it by design</h3><p>Identity, data, model, tools and supply chain. Name the top threats and controls.</p><i>Prompt injection, data leakage, over-privileged agents.</i></div>
+<div><b>7</b><h3>Put numbers on it</h3><p>Availability, latency, cost and scale targets, with rough maths.</p><i>"p95 first token under 1.5 s".</i></div>
+<div><b>8</b><h3>Show how you run it</h3><p>Evals, monitoring, incidents, cost tracking, updates.</p><i>Day 2 matters more than day 1.</i></div>
+<div><b>9</b><h3>Name the trade-offs</h3><p>Two options, why you chose one, what would change your mind.</p><i>"Cheaper but weaker isolation…"</i></div>
+<div><b>10</b><h3>Plan the rollout</h3><p>Pilot, success measures, then scale. What you would do next.</p><i>Thin slice first, then widen.</i></div>
+</div>
+<div class="tip"><b>Plain-language rule:</b> say what each box does for the business before naming any product. "This is where we check who you are" lands better than "Entra ID with conditional access". Add product names after, if asked.</div>
+
+<h3 style="margin-top:32px">What different interviewers tend to probe</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Where</th><th>What they usually push on</th><th>How to adapt</th></tr></thead><tbody id="styles"></tbody></table></div>
+<p class="note">General patterns from common practice, not any company's official process.</p>
+</div></section>
+
+<!-- WALKTHROUGH -->
+<section id="walk"><div class="w">
+<h2>Reference architecture, walked through end to end</h2>
+<p class="lede">Worked example: <b>an AI assistant for a bank's relationship managers</b> that summarises a client's portfolio and drafts an email to the client. Press play to follow one request, or click any box to see the design choices and controls behind it.</p>
+<div class="arch">
+<div class="agrid">
+<div><svg id="refsvg" viewBox="0 0 1000 640" role="img" aria-label="Reference architecture for an enterprise agentic AI platform"></svg>
+<div class="legend" id="legend"></div></div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div>
+<div class="cap"><span class="n" id="wn"></span><p id="wp" aria-live="polite"></p><div class="ctl"><button id="wb" aria-label="Previous step">◀</button><button id="wpl">▶ Play</button><button id="wf" aria-label="Next step">▶</button></div></div>
+</div>
+</div></section>
+
+<!-- FRAMEWORKS -->
+<section id="frameworks"><div class="w">
+<h2>TOGAF and SABSA, applied to an agentic platform</h2>
+<p class="lede">TOGAF gives you the order of work, from vision to change management. SABSA makes sure security comes from business needs rather than being bolted on. Use them together: every TOGAF phase has a matching SABSA question.</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-f="togaf">TOGAF ADM phases</button><button role="tab" aria-selected="false" data-f="sabsa">SABSA layers</button><button role="tab" aria-selected="false" data-f="attr">SABSA business attributes</button></div>
+<div class="panel scroll" id="fw"></div>
+</div></section>
+
+<!-- PRINCIPLES -->
+<section id="principles"><div class="w">
+<h2>12 design principles</h2>
+<p class="lede">Written in the TOGAF style (a statement, why it matters, what it means in practice). Agree these with stakeholders first: they settle many later debates.</p>
+<div class="prin" id="prin"></div>
+</div></section>
+
+<!-- LAYERS -->
+<section id="layers"><div class="w">
+<h2>Layer by layer: what to consider</h2>
+<p class="lede">Seven layers, each with the decisions to make, the controls to put in place, and what affects cost, latency and availability. The 12 challenges below are mapped to these layers.</p>
+<div class="tabs" role="tablist" id="ltabs"></div>
+<div class="panel" id="lpanel"></div>
+</div></section>
+
+<!-- PLATFORM -->
+<section id="platform"><div class="w">
+<h2>Landing zone and Kubernetes: the configuration view</h2>
+<p class="lede">Interviewers often go one level down: "How would you set up the cloud foundation?" or "How would you design the Kubernetes cluster for model serving?" These are the building blocks and the controls that should already be in place before the first agent goes live.</p>
+<div class="tabs" role="tablist" id="ptabs"></div>
+<div class="panel" id="ppanel"></div>
+</div></section>
+
+<!-- NFR -->
+<section id="nfr"><div class="w">
+<h2>Cost, latency, availability and scale</h2>
+<p class="lede">Always put numbers on non-functional requirements, even rough ones. The targets below are example starting points for an internal enterprise assistant; agree the real ones with the business.</p>
+<div class="nfr" id="nfrs"></div>
+</div></section>
+
+<!-- SECURITY TESTING -->
+<section id="assure"><div class="w">
+<h2>Guardrails, red teaming and adversarial testing</h2>
+<p class="lede">Guardrails sit at four points in the flow. Testing proves they work, before launch and on every change. Practise the attacks yourself in the <a href="../ai-security-lab/">AI Security Lab</a>.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Where</th><th>What it checks</th><th>Examples</th></tr></thead><tbody id="guards"></tbody></table></div>
+<div class="cols" style="margin-top:18px" id="tests"></div>
+</div></section>
+
+<!-- CHALLENGES -->
+<section id="challenges"><div class="w">
+<h2>12 Forward Deployed Engineer challenges, answered in plain language</h2>
+<p class="lede">Each answer starts with a one-line version you could say to a non-technical person, then the steps to talk through, the trade-off to mention, and the mistake to avoid. Each is mapped to the layers above and to the qualities it affects.</p>
+<div class="filter" id="qfilter" aria-label="Filter challenges by layer"></div>
+<div id="qs"></div>
+</div></section>
+</main>
+
+<footer><div class="w">Agentic AI Platform Architecture Playbook by Arun Ponniah. A living page: updated as practices change. Related: <a href="../ai-security-lab/">AI Security Lab</a> · <a href="../ai-governance/">AI Governance Atlas</a> · <a href="../ai-security-map/">AI Security Map</a> · <a href="../fde-atlas/">FDE Atlas</a>. Product names are examples, not endorsements. Targets and figures are illustrative.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAY={biz:['Business','var(--c-biz)'],app:['Application','var(--c-app)'],data:['Data','var(--c-data)'],model:['Model','var(--c-model)'],infra:['Infrastructure','var(--c-infra)'],sec:['Security','var(--c-sec)'],ops:['Operations','var(--c-ops)']};
+const QUAL={sec:'Security risk',cost:'Cost',lat:'Latency',avail:'Availability',rel:'Reliability',scale:'Scale',qual:'Quality',gov:'Governance'};
+const chip=(t,c)=>`<span class="chip" style="color:${c}">${esc(t)}</span>`;
+
+/* interviewer styles */
+$('#styles').innerHTML=[
+['Cloud providers (AWS, Microsoft, Google)','Scale, failure modes, numbers, and their own design pillars. AWS and Azure both use Well-Architected frameworks; Google has the Cloud Architecture Framework.','Structure your answer by reliability, security, cost, operational excellence and performance. Say what happens when a zone or a model endpoint fails.'],
+['Banks (for example JPMorgan, HSBC, DBS)','Regulation, data residency, audit trails, model risk management, resilience and third-party risk.','Lead with data classification and where data lives. Mention model inventory, approval gates, explainability, kill switch and regulator expectations.'],
+['Consultancies (for example McKinsey, Deloitte, Accenture)','Structured thinking, business value, clear communication, and handling ambiguity.','Answer first, then reasons (pyramid style). Tie every design choice to a business outcome and a measurable benefit.'],
+['AI labs and FDE roles (for example OpenAI, Anthropic)','Turning vague customer needs into working systems fast: prototyping, evals, tool use, reliability and safety.','Show you would build a thin slice with real data, measure it with evals, then harden it. Talk about failure cases you have seen.'],
+['Enterprises and public sector','Integration with existing systems, identity, change management, cost control and support model.','Cover landing zone, operating model, L1 to L3 support, FinOps and the rollout plan.']
+].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+/* ===================== REFERENCE ARCHITECTURE ===================== */
+const NODES={
+ users:{x:20,y:270,w:125,t:'Users',s:'RM on laptop',l:'biz',d:{what:'The people using the assistant: relationship managers, plus admins and approvers.',choices:['Channels: web app, Teams or Slack, mobile','Who needs access, from which devices and locations','Accessibility and languages'],controls:['Managed devices and conditional access','Training on safe use and what not to paste'],nfr:'Number of users and peak concurrency drive all sizing.'}},
+ edge:{x:170,y:270,w:150,t:'Front door',s:'WAF · API gateway',l:'infra',d:{what:'The single entry point. Checks every request before it reaches the AI.',choices:['Global front door with WAF, then an API gateway (APIM, API Gateway, Apigee)','Rate limits and quotas per user and per tenant','Token validation and routing to the right region'],controls:['WAF and DDoS protection','JWT validation, mTLS for service calls','Per-user budget and rate limits (stops denial of wallet)'],nfr:'Adds 5 to 20 ms. Deploy in two regions for availability.'}},
+ identity:{x:170,y:40,w:380,t:'Identity',s:'SSO + MFA · agent identity · on-behalf-of',l:'sec',d:{what:'Who the user is, and who the agent is acting for.',choices:['SSO with MFA (Entra ID, Okta)','A separate identity for each agent, never shared','On-behalf-of tokens so tools act with the user\'s rights'],controls:['Conditional access and least privilege','Entitlements read from the source system (CRM, HR)','Non-human identities inventoried with owners and expiry'],nfr:'Cache tokens; identity outage = platform outage, so use a resilient IdP.'}},
+ secrets:{x:580,y:40,w:400,t:'Secrets and keys',s:'Key Vault · managed identity · customer keys',l:'sec',d:{what:'Where credentials and encryption keys live, so they never sit in code or prompts.',choices:['Managed identity or workload identity first, no stored secrets','Key Vault, Secrets Manager or HSM for anything left','Customer-managed keys for regulated data'],controls:['RBAC on each secret, rotation dates, access logged','No secrets in prompts, config files or images','Secret scanning in code repositories'],nfr:'Cache secrets in memory for minutes to avoid per-call latency.'}},
+ orch:{x:350,y:270,w:180,t:'Agent orchestrator',s:'plan · state · tools · HITL',l:'app',d:{what:'The brain of the workflow: plans steps, calls tools and models, keeps state, pauses for approval.',choices:['Framework: LangGraph, Semantic Kernel, OpenAI Agents SDK, or plain code for simple flows','Durable state so long tasks survive restarts','Single agent with tools first; multi-agent only when needed'],controls:['Max steps, timeouts and loop detection','Idempotency keys on every action','Trace every step with a correlation id'],nfr:'Keep it stateless behind a state store so it can scale out.'}},
+ guard:{x:350,y:150,w:180,t:'Guardrails',s:'input · output · DLP',l:'sec',d:{what:'Checks on what goes in and what comes out of the model.',choices:['Prompt-attack classifiers (Prompt Shields, Llama Prompt Guard)','PII detection and DLP on output','Topic rules, groundedness and citation checks'],controls:['Spotlight untrusted content (emails, web, documents)','Encode output for where it lands (HTML, SQL)','Log every block for tuning'],nfr:'Adds 50 to 300 ms; run checks in parallel where possible.'}},
+ approval:{x:350,y:390,w:180,t:'Human approval',s:'for risky actions',l:'app',d:{what:'A person approves anything irreversible, external or financial before the agent does it.',choices:['Risk tiers: read, reversible write, irreversible','Approval in the user\'s normal tools (Teams, email, the app)','Timeouts and escalation to a backup approver'],controls:['Show the exact action and evidence','Separation of duties for high-value actions','Every decision logged'],nfr:'Workflow must wait hours or days without holding compute.'}},
+ router:{x:570,y:150,w:170,t:'Model router',s:'pick · fallback · cache',l:'model',d:{what:'Chooses the right model for each step and switches if one fails.',choices:['Small fast model for classification and routing, large model for reasoning','Fallback to a second provider or region','Prompt caching and response caching'],controls:['Only approved models (model inventory)','Max tokens per call','Version pinning and staged rollout'],nfr:'Biggest single lever on cost and latency.'}},
+ models:{x:770,y:150,w:210,t:'Models',s:'hosted API + private GPU',l:'model',d:{what:'Where inference runs: a hosted model API, or open-weight models on your own GPUs.',choices:['Hosted API (Azure OpenAI, Bedrock, Vertex, Anthropic, OpenAI) for frontier quality','Private GPUs (vLLM on Kubernetes, H100/H200) for data sovereignty or steady high volume','Provisioned throughput for predictable latency'],controls:['Private endpoints, no public access','No training on your data (contract)','Data residency per region'],nfr:'Time to first token and tokens per second set the user experience.'}},
+ retr:{x:570,y:270,w:170,t:'Retrieval',s:'hybrid search + ACL',l:'data',d:{what:'Finds the right documents and data for the question, only from what the user may see.',choices:['Hybrid search: vector plus keyword, then a reranker','Chunking strategy and metadata','Query rewriting for follow-up questions'],controls:['Filter by tenant and user permissions before the model sees anything','Citations returned with every answer','Freshness: re-index on change'],nfr:'Target under 300 ms; fewer, better chunks cut cost too.'}},
+ store:{x:770,y:270,w:210,t:'Vector and document store',s:'per tenant · encrypted',l:'data',d:{what:'The knowledge base: documents, embeddings, conversation history and agent memory.',choices:['Azure AI Search, OpenSearch, pgvector, Pinecone or similar','Namespace or index per tenant','Separate stores for knowledge, memory and audit'],controls:['Encryption with customer-managed keys','Permissions copied from the source system at indexing','Retention and deletion rules (right to be forgotten)'],nfr:'Replicate across zones; back up the source, re-embedding is the restore plan.'}},
+ mcp:{x:570,y:390,w:170,t:'MCP / tool gateway',s:'allow-list · user token',l:'app',d:{what:'One controlled door to every tool and business system the agent can use.',choices:['MCP servers or function tools behind a gateway','Only approved, version-pinned tool servers','Read tools and write tools separated'],controls:['On-behalf-of tokens, scoped per tool','Schema validation of every argument','Rate limits, egress allow-list, full audit of calls'],nfr:'Tool calls are often the slowest step; run independent calls in parallel.'}},
+ tools:{x:770,y:390,w:210,t:'Business systems',s:'CRM · core banking · email',l:'app',d:{what:'The systems the agent reads from and acts on.',choices:['APIs first; avoid screen scraping','Read replicas for heavy reads','Event-driven updates where possible'],controls:['Same authorisation as any other client of the API','Idempotent write endpoints','Change records for agent actions'],nfr:'Their limits become your limits; add caching and back-off.'}},
+ ops:{x:170,y:520,w:810,t:'Observability, evals, red teaming and FinOps',s:'traces · SLOs · audit log · quality scores · cost per task',l:'ops',d:{what:'How you know it is working, safe and worth the money, every day.',choices:['OpenTelemetry traces across every step, including model and tool calls','Offline evals on every change; online sampling in production','Cost per task, per user and per team'],controls:['Immutable audit log of prompts, actions and approvals (with PII handling)','Alerts on quality drops, cost spikes and guardrail blocks','Regular red teaming and an incident runbook with a kill switch'],nfr:'Set SLOs for availability, latency and answer quality, not just uptime.'}}
+};
+const EDGES=[['e1','users','edge','M145 299 H168'],['e2','edge','orch','M320 299 H348'],['e3','orch','guard','M440 268 V210'],['e4','guard','router','M530 179 H568'],['e5','router','models','M740 179 H768'],['e6','orch','retr','M530 299 H568'],['e7','retr','store','M740 299 H768'],['e8','orch','approval','M440 330 V388'],['e9','approval','mcp','M530 419 H568'],['e10','mcp','tools','M740 419 H768'],['e11','identity','edge','M245 98 V268'],['e12','secrets','models','M875 98 V148'],['e13','edge','ops','M245 330 V518'],['e14','orch','mcp','M530 322 L568 398']];
+const STEPS=[
+ {on:['users','edge','identity','e1','e11'],t:'The relationship manager signs in with single sign-on and MFA. The front door checks the token, applies the web firewall and her rate limit, then routes the request.'},
+ {on:['edge','orch','e2'],t:'The orchestrator receives "Summarise client 1042\'s portfolio and draft an email". It loads her session (role, branch, entitlements) and plans the steps.'},
+ {on:['orch','guard','e3'],t:'Input guardrails check for prompt attacks and policy issues before anything reaches a model.'},
+ {on:['orch','retr','store','e6','e7'],t:'Retrieval searches the client\'s documents, filtered to what this RM is entitled to see, and returns the best few passages with citations.'},
+ {on:['guard','router','models','secrets','e4','e5','e12'],t:'The router sends the summary task to a large model over a private endpoint. Keys come from Key Vault through managed identity; repeated prompt parts hit the cache.'},
+ {on:['orch','mcp','tools','e14','e10'],t:'The agent reads holdings from the CRM through the tool gateway, using her own token, so it can never see more than she can.'},
+ {on:['approval','e8','e9'],t:'Sending an email to a client is external and irreversible, so the agent drafts it and asks her to approve the exact text and recipient.'},
+ {on:['guard'],t:'Output guardrails check the reply: no other clients\' data, figures match the sources, citations present, and output encoded safely for the app.'},
+ {on:['users','edge','e1','e2'],t:'The answer streams back to her screen with citations, so she can check every figure.'},
+ {on:['ops','e13'],t:'Every step was traced. Evals sample the answer for quality, cost per task is recorded, and the audit log keeps who asked, what the agent did and who approved it.'},
+ {on:['lz'],t:'All of this runs inside a landing zone: private networking, policy as code, logging to the SOC, two regions for disaster recovery and data kept in the required country.'}];
+const FOCUS=['users','orch','guard','retr','router','mcp','approval','guard','edge','ops','edge'];
+(()=>{const svg=$('#refsvg');let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc2)"/></marker></defs>`;
+ h+=`<g class="lz" data-id="lz"><rect x="152" y="20" width="840" height="590" rx="18"/><text x="572" y="630" text-anchor="middle">Landing zone: private network · policy as code · central logging · two regions</text></g>`;
+ h+=EDGES.map(([id,,,d])=>`<g class="ed" data-id="${id}"><path d="${d}" marker-end="url(#ar)"/></g>`).join('');
+ h+=Object.entries(NODES).map(([id,n])=>`<g class="nd" data-id="${id}" tabindex="0" role="button" aria-label="${esc(n.t)}: show details"><rect class="bx" x="${n.x}" y="${n.y}" width="${n.w}" height="58" rx="12"/><rect class="bar" x="${n.x+1}" y="${n.y+1}" width="6" height="56" rx="3" fill="${LAY[n.l][1]}"/><text x="${n.x+n.w/2+3}" y="${n.y+25}" text-anchor="middle">${esc(n.t)}</text><text class="s" x="${n.x+n.w/2+3}" y="${n.y+43}" text-anchor="middle">${esc(n.s)}</text></g>`).join('');
+ svg.innerHTML=h;
+ $('#legend').innerHTML=Object.values(LAY).map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('');
+ const detail=id=>{const n=NODES[id];document.querySelectorAll('#refsvg .nd').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+  $('#detail').innerHTML=`${chip(LAY[n.l][0],LAY[n.l][1])}<h3>${esc(n.t)}</h3><p>${esc(n.d.what)}</p><h4>Design choices</h4><ul>${n.d.choices.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Controls</h4><ul>${n.d.controls.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Cost, latency, availability</h4><p style="margin:0">${esc(n.d.nfr)}</p>`};
+ document.querySelectorAll('#refsvg .nd').forEach(g=>{g.onclick=()=>{stop();detail(g.dataset.id)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();detail(g.dataset.id)}}});
+ let i=0,timer=null;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const show=k=>{i=(k+STEPS.length)%STEPS.length;const st=STEPS[i];document.querySelectorAll('#refsvg .nd,#refsvg .ed,#refsvg .lz').forEach(g=>g.classList.toggle('on',st.on.includes(g.dataset.id)));$('#wn').textContent=`Step ${i+1} of ${STEPS.length}`;$('#wp').textContent=st.t;const first=FOCUS[i]||st.on.find(x=>NODES[x]);if(first)detail(first)};
+ const play=()=>{if(timer)return;timer=setInterval(()=>show(i+1),4200);$('#wpl').textContent='❚❚ Pause'};
+ function stop(){clearInterval(timer);timer=null;$('#wpl').textContent='▶ Play'}
+ $('#wb').onclick=()=>{stop();show(i-1)};$('#wf').onclick=()=>{stop();show(i+1)};$('#wpl').onclick=()=>timer?stop():play();
+ show(0);if(!red){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting)play();else stop()},{threshold:.35});io.observe($('#refsvg'))}
+})();
+
+/* ===================== FRAMEWORKS ===================== */
+const FW={
+togaf:{head:['Phase','Key question','What to produce for an agentic platform'],rows:[
+['Preliminary','How will we do architecture here?','Architecture principles (below), AI governance roles, chosen frameworks (TOGAF, SABSA, NIST AI RMF, ISO/IEC 42001).'],
+['A. Architecture vision','Why are we doing this and what does good look like?','Business outcomes and KPIs, scope, stakeholders, risk appetite for AI, a one-page target picture.'],
+['B. Business architecture','Which processes and people change?','Use cases ranked by value and risk, current versus future process, who approves agent actions, operating model.'],
+['C. Data architecture','What data does the AI need and how is it governed?','Data sources and classification, residency, lineage, retrieval design, retention, consent and privacy impact assessment.'],
+['C. Application architecture','Which components and integrations?','Orchestrator, tool gateway (MCP), guardrails, model router, integration with CRM and core systems, API contracts.'],
+['D. Technology architecture','Where and how does it run?','Landing zone, networking, Kubernetes and GPU design, model hosting choice, regions, DR, observability stack.'],
+['E. Opportunities and solutions','Build, buy or reuse?','Options analysis (platform versus point tools, hosted versus self-hosted models), architecture decision records, vendor due diligence.'],
+['F. Migration planning','In what order?','Pilot, then waves by use case and business unit; dependencies; cost model and benefits tracking.'],
+['G. Implementation governance','Is it being built as designed?','Design authority reviews, security gates (threat model, red team, eval thresholds) before each go-live.'],
+['H. Architecture change management','How do we keep up as models and rules change?','Model and prompt change process, re-evaluation triggers, regulatory horizon scanning, deprecation plan.'],
+['Requirements management (centre)','Are requirements tracked through every phase?','A living backlog that links business needs, security attributes, NFR targets and test evidence.']]},
+sabsa:{head:['Layer','Question','Agentic platform example'],rows:[
+['Contextual (business view)','What does the business need, and why?','Help RMs serve clients faster without breaching client confidentiality or conduct rules.'],
+['Conceptual (architect view)','What security and risk concepts apply?','Attribute profile (next tab), risk appetite, trust model: user, agent and tool are separate identities.'],
+['Logical (designer view)','What services and policies deliver it?','Identity and entitlement service, guardrail service, tool authorisation policy, data classification policy, audit service.'],
+['Physical (builder view)','Which mechanisms implement it?','Entra ID with on-behalf-of, API gateway policies, Key Vault, private endpoints, vector index filters, DLP engine.'],
+['Component (tradesperson view)','Which products and configurations?','Specific services, versions, Kubernetes admission policies, WAF rules, guardrail models and thresholds.'],
+['Operational (service manager view)','How is it run and assured?','Monitoring, red teaming cadence, incident playbooks, key rotation, access reviews, evidence for audit.']]},
+attr:{head:['Business attribute','What it means here','How the design delivers it'],rows:[
+['Confidential','Client data is only seen by entitled staff.','Permission-aware retrieval, on-behalf-of tools, DLP on output, encryption with customer keys.'],
+['Accurate','Answers match the source data.','Grounding with citations, eval thresholds, abstain when unsure.'],
+['Available','Usable during business hours and peaks.','Two zones and two regions, model fallback, graceful degradation to search-only.'],
+['Accountable','Every action can be traced to a person.','Agent identity per agent, approvals, immutable audit log.'],
+['Compliant','Meets banking, privacy and AI rules.','Data residency, model inventory, ISO/IEC 42001 controls, regulator-ready evidence.'],
+['Cost-effective','Value exceeds running cost.','Model routing, caching, budgets, cost per task tracked against benefit.'],
+['Responsive','Feels fast to the user.','Streaming, small models for simple steps, parallel tool calls, latency SLOs.'],
+['Controllable','Can be paused or rolled back fast.','Kill switch, feature flags, versioned prompts and models.']]}};
+const showFW=k=>{const f=FW[k];$('#fw').innerHTML=`<table class="tbl"><thead><tr>${f.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===k))};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>showFW(b.dataset.f));showFW('togaf');
+
+/* ===================== PRINCIPLES ===================== */
+$('#prin').innerHTML=[
+['Business value first','Every agent has a named owner, a measurable outcome and a reason to exist.','Stops expensive pilots that never reach production.','Use cases ranked by value and risk; benefits tracked after launch.'],
+['Secure by design, zero trust','Assume any input can be hostile and any component can fail.','Prompt injection cannot be fully prevented, only contained.','Least privilege, verify every call, isolate untrusted content.'],
+['Agents act with the user\'s rights','An agent never has more access than the person it acts for.','Prevents privilege escalation through the agent.','On-behalf-of tokens; separate identity per agent; no shared service accounts.'],
+['Humans own high-impact decisions','Irreversible, external or financial actions need human approval.','Accountability stays with people, as regulators expect.','Risk tiers for tools; approvals logged; separation of duties.'],
+['Data stays governed','Classification, residency and retention travel with the data into AI.','Avoids leaks and regulatory breaches.','Permission-aware retrieval; residency by region; deletion that reaches indexes and memory.'],
+['Grounded and evaluated','Nothing ships without evals that prove quality and safety.','Models change behaviour silently.','Golden datasets, thresholds in CI, online sampling, red team results as gates.'],
+['Model-agnostic','The platform can swap or mix models without rework.','Prices, quality and rules change every few months.','Model router, abstraction layer, prompts and evals per model.'],
+['Observable by default','Every step is traced, measured and auditable.','You cannot fix or defend what you cannot see.','OpenTelemetry traces, audit log, quality and cost dashboards.'],
+['Resilient and degrades gracefully','A failure in one model, tool or region does not stop the business.','AI services have outages and rate limits.','Fallback models, timeouts, circuit breakers, search-only mode.'],
+['Cost-aware (FinOps by design)','Cost per task is a design metric, like latency.','Token costs can grow faster than usage.','Routing, caching, budgets per user and team, monthly review.'],
+['Reuse platform services','Build shared services once: identity, guardrails, retrieval, evals.','Each team rebuilding them creates gaps and cost.','Paved road for teams; central platform team; templates.'],
+['Traceable compliance','Each control maps to a requirement and produces evidence.','Audits and regulators ask for proof, not intent.','Controls mapped to ISO/IEC 42001, NIST AI RMF and local rules; evidence collected automatically.']
+].map(([n,s,r,i])=>`<div><h3>${esc(n)}</h3><p>${esc(s)}</p><small><b>Why:</b> ${esc(r)}</small><small><b>In practice:</b> ${esc(i)}</small></div>`).join('');
+
+/* ===================== LAYERS ===================== */
+const LAYERS={
+biz:{intro:'Start here. Most failed AI projects fail on the business layer, not the technology.',cols:[['Decisions',['Which use cases first, ranked by value, feasibility and risk','Build versus buy versus extend existing tools (Copilot, ChatGPT Enterprise)','Operating model: central platform team plus business product owners','How benefits will be measured']],['Controls',['AI use policy and acceptable use','Use case intake with risk tiering','Model and agent inventory with owners','Change management and training']],['Cost, latency, availability',['Business hours versus 24x7 changes the availability design','Cost per task compared with the current manual cost','Service levels agreed with business owners']]]},
+app:{intro:'The application layer turns a model into a dependable workflow.',cols:[['Decisions',['Workflow (fixed steps) versus agent (model decides steps)','Single agent with tools versus multi-agent','Orchestration framework and state store','Streaming, sync or async jobs','How tools are exposed: MCP servers, function tools, APIs']],['Controls',['Tool allow-lists and schema validation','Idempotency keys, retries with back-off, circuit breakers','Human approval for high-risk actions','Max steps, timeouts, loop detection','Versioned prompts and tools']],['Cost, latency, availability',['Parallel tool calls cut latency','Fewer agent steps cut cost','Durable workflows survive restarts and long approvals']]]},
+data:{intro:'AI is only as good, and as safe, as the data it can reach.',cols:[['Decisions',['Which sources, and how fresh they must be','Chunking, embeddings, hybrid search and reranking','Vector store choice and tenancy model (index per tenant or namespaces)','Where conversation history and agent memory live','Structured data access: APIs, text-to-SQL or semantic layer']],['Controls',['Classification and residency for every source','Permissions copied into metadata and enforced on every query','PII handling, retention and deletion that reaches indexes and memory','Ingestion scanning for hidden instructions and malware','Encryption with customer-managed keys']],['Cost, latency, availability',['Retrieval under 300 ms is a good target','Better retrieval means shorter prompts and lower cost','Back up sources; re-embedding is the restore plan']]]},
+model:{intro:'Treat models as replaceable components with clear contracts.',cols:[['Decisions',['Hosted frontier API versus open-weight models on your own GPUs','Model routing: small for simple, large for hard steps','RAG versus fine-tuning versus prompting (usually RAG first)','Context window strategy and summarisation','Structured outputs (JSON schema) for anything a system consumes']],['Controls',['Approved model list with version pinning','Contract terms: no training on your data, residency, retention','Eval suite per model and per prompt version','Max tokens and temperature set per task','Model cards and risk assessment for high-impact uses']],['Cost, latency, availability',['Routing and caching are the biggest cost levers','Provisioned throughput gives predictable latency','Fallback model or region for availability']]]},
+infra:{intro:'The foundation: landing zone, network, compute and GPUs. See the configuration view below.',cols:[['Decisions',['Cloud, region and data residency','Hub-and-spoke or virtual WAN networking','Kubernetes (AKS, EKS, GKE) or managed app services','GPU strategy: none, rented, reserved or on-premises','Single region with zones, or multi-region']],['Controls',['Private endpoints, no public model endpoints','Policy as code (Azure Policy, AWS SCPs, OPA)','Infrastructure as code with review and drift detection','Egress control through a firewall with allow-lists','Central logging to the SOC']],['Cost, latency, availability',['Reserved capacity for steady load, autoscaling for peaks','Place compute near the model endpoint and the data','Zone redundancy as a minimum; DR region for critical services']]]},
+sec:{intro:'Security runs through every layer. Threat-model the whole flow with STRIDE and MITRE ATLAS.',cols:[['Top threats',['Prompt injection, direct and indirect','Sensitive data leakage through retrieval or output','Over-privileged agents and tools (excessive agency)','Supply chain: models, packages, MCP servers, skills','Leaked secrets and non-human identities','Denial of wallet']],['Controls',['Identity: SSO, MFA, agent identities, on-behalf-of','Guardrails at input, retrieval, tool and output','Least-privilege tools with approval for high risk','Secrets in Key Vault, managed identities','AI-BOM, signed artefacts, safe model formats','Red teaming before launch and on every change']],['Evidence',['Threat model in every repository','Red team and eval results as release gates','Access reviews for human and non-human identities','Mapped to ISO/IEC 42001, NIST AI RMF, OWASP LLM and Agentic Top 10']]]},
+ops:{intro:'Day 2: run it, measure it, improve it, and be ready when it goes wrong.',cols:[['Decisions',['What "good" means: quality, safety, latency, cost SLOs','Offline and online evaluation approach','Support model: L1 service desk, L2 platform, L3 engineering and vendors','Release process for prompts, models and tools']],['Controls',['End-to-end tracing with correlation ids','Immutable audit log of prompts, actions and approvals','Alerts on quality drops, guardrail spikes and cost spikes','Incident runbooks with a kill switch','Regular red teaming and access reviews']],['Cost, latency, availability',['FinOps: cost per task, per user and per team','Capacity planning for peaks (month end, campaigns)','Chaos tests: model endpoint down, tool slow, region lost']]]}};
+$('#ltabs').innerHTML=Object.entries(LAY).map(([k,[n,c]],i)=>`<button role="tab" aria-selected="${i===0}" data-l="${k}" style="border-left:5px solid ${c}">${n}</button>`).join('');
+const showL=k=>{const L=LAYERS[k];document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===k));
+ const qs=QS.filter(q=>q.lay.includes(k)).map(q=>`<a href="#q${q.n}">${q.n}. ${esc(q.t)}</a>`);
+ $('#lpanel').innerHTML=`<p style="font-size:16px">${chip(LAY[k][0],LAY[k][1])} ${esc(L.intro)}</p><div class="cols">${L.cols.map(([h,items])=>`<div><h3>${esc(h)}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>${qs.length?`<h4>Related challenges</h4><p style="font-size:14.5px">${qs.join(' · ')}</p>`:''}`};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>showL(b.dataset.l));
+
+/* ===================== PLATFORM ===================== */
+const PLAT={
+lz:['Landing zone',[['Foundation',['Management groups or AWS Organizations: platform, landing zones, sandbox, decommissioned','Separate subscriptions or accounts for prod, non-prod and the AI platform','Infrastructure as code (Terraform, Bicep) with pull-request review','Tagging for owner, cost centre, data class and environment']],['Network',['Hub and spoke: firewall, DNS and connectivity in the hub','Private endpoints for model APIs, vector stores, Key Vault and storage','No public IPs on workloads; egress through the firewall with allow-lists','Private connectivity to on-premises (ExpressRoute, Direct Connect)']],['Guardrails as policy',['Allowed regions only (data residency)','Deny public network access on AI and data services','Require encryption with customer-managed keys for regulated data','Approved model deployments and SKUs only','Diagnostic logs on by default to the central workspace']],['Identity and logging',['SSO everywhere; privileged access through PIM or just-in-time','Workload identities instead of secrets','Central log workspace feeding the SIEM (Sentinel, Splunk)','Defender for Cloud, Security Hub or SCC posture management']]]],
+k8s:['Kubernetes cluster for AI',[['Cluster basics',['Private cluster: API server not on the internet','Separate system, application and GPU node pools','Spread across three availability zones','Managed upgrades with a tested upgrade window and surge settings']],['Workload security',['Pod Security Admission at "restricted"','Network policies: default deny, allow only what is needed (Calico or Cilium)','Workload identity for pods; secrets from Key Vault through the CSI driver','Admission policies (Kyverno or Gatekeeper): signed images only, no privileged pods, resource limits required','Image scanning in the registry and at deploy']],['Model serving on GPUs',['GPU node pool with taints so only model servers land there','NVIDIA GPU Operator; MIG or time slicing to share large GPUs','vLLM or similar for batching and high throughput','Autoscale on queue depth or tokens per second (KEDA), not only CPU','Keep model weights on fast storage or cache them on nodes to cut cold starts']],['Operations',['Namespaces and resource quotas per team or tenant','Ingress through an API gateway or WAF; mTLS inside with a service mesh if needed','OpenTelemetry, Prometheus and GPU metrics (DCGM)','Backup of cluster state and persistent volumes (Velero)','Runbooks for node failure, GPU failure and zone loss']]]],
+gpu:['On-premises and sovereign GPUs',[['When it makes sense',['Data cannot leave the country or the building','Steady, high volume where owning is cheaper than renting','Air-gapped or classified environments']],['Design',['GPU servers (for example H100 or H200) with fast interconnect for large models','Kubernetes with the GPU Operator, or a managed inference stack','An LLM gateway (for example LiteLLM) for routing, keys and usage tracking','Local model registry with signed, scanned model files (safetensors)']],['Controls',['Physical security and hardware lifecycle','Patch and firmware management for GPUs and drivers','No outbound internet; updates through a controlled mirror','Capacity planning: tokens per second per GPU versus peak demand']]]],
+ctl:['Pre-go-live control checklist',[['Identity and access',['Users through SSO and MFA; admins through just-in-time access','One identity per agent, owner recorded, expiry set','Tools use on-behalf-of tokens; no shared admin accounts']],['Data',['Sources classified; residency confirmed','Retrieval filters tested with a user who should see nothing','Retention and deletion tested end to end']],['Model and app',['Approved models only, versions pinned','Eval thresholds met; red team findings fixed or accepted','Guardrails tuned; false positive rate acceptable','Max tokens, steps and budgets set']],['Run',['Dashboards and alerts live; on-call named','Kill switch tested','Incident runbook and comms plan ready','Evidence pack mapped to ISO/IEC 42001 and local regulation']]]]};
+$('#ptabs').innerHTML=Object.entries(PLAT).map(([k,[n]],i)=>`<button role="tab" aria-selected="${i===0}" data-p="${k}">${esc(n)}</button>`).join('');
+const showP=k=>{document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===k));$('#ppanel').innerHTML=`<div class="cols">${PLAT[k][1].map(([h,items])=>`<div><h3>${esc(h)}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>showP(b.dataset.p));showP('lz');
+
+/* ===================== NFR ===================== */
+$('#nfrs').innerHTML=[
+['Availability','Example: 99.9% in business hours (about 45 minutes of downtime a month)',['Zone-redundant everything as a minimum','Fallback model or second region for the model endpoint','Degrade gracefully: search-only answers if the model is down','Health checks and circuit breakers on every dependency','Disaster recovery region for critical use cases, tested twice a year']],
+['Latency','Example: first token under 1.5 s at p95; full answer under 8 s',['Stream the response so users see progress','Small fast models for routing and classification','Parallel retrieval and tool calls','Prompt caching and response caching','Keep compute in the same region as the model and data']],
+['Cost','Example: under $0.05 per routine task, tracked weekly',['Model routing (most requests do not need the biggest model)','Shorter prompts through better retrieval and history summaries','Caching repeated prompt prefixes and common answers','Batch processing for non-urgent work at lower prices','Budgets and alerts per user, team and use case']],
+['Scale','Example: 5,000 users, 50 requests per second at peak',['Stateless services that scale out','Queue long jobs instead of holding connections','Provider quotas and provisioned throughput sized for peaks','Autoscale model servers on tokens per second','Load test with realistic prompts, not just HTTP calls']],
+['Quality','Example: 95% grounded answers on the golden set; under 1% unsafe',['Golden datasets per use case','LLM-as-judge calibrated against human reviewers','Thresholds as release gates','Online sampling and user feedback','Regression tests when models or prompts change']],
+['Security and compliance','Example: zero high-severity red team findings open at launch',['Threat model and red team before go-live','Guardrails at four points','Audit log retained per regulation','Data residency enforced by policy','Controls mapped to ISO/IEC 42001 and NIST AI RMF']]
+].map(([h,t,items])=>`<div><h3>${esc(h)}</h3><span class="target">${esc(t)}</span><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* ===================== GUARDS & TESTS ===================== */
+$('#guards').innerHTML=[
+['Input','Attacks and policy before the model','Prompt-attack classifier, topic rules, PII detection, size limits'],
+['Retrieval','What content the model is allowed to see','Permission filters, tenant isolation, spotlighting untrusted text, ingestion scanning'],
+['Tools','What the agent is allowed to do','Allow-lists, argument validation, on-behalf-of tokens, approvals, egress controls'],
+['Output','What the user and downstream systems receive','DLP and PII masking, groundedness and citation checks, output encoding, toxicity filters']
+].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$('#tests').innerHTML=[
+['Red teaming (manual)',['People try to break it the way attackers would','Scope: injection, leakage, excessive agency, misuse, harmful output','Before launch, after major changes, and at least yearly']],
+['Automated adversarial testing',['Tools such as promptfoo, garak and PyRIT run attack sets','In CI on every prompt, model or tool change','Track attack success rate over time']],
+['Evaluations',['Quality, groundedness, task success and safety scores','Golden sets plus real traffic samples','Thresholds block a release that gets worse']],
+['Threat modelling',['STRIDE across the data flow, plus MITRE ATLAS for AI-specific attacks','Kept in the repository and updated with each design change','Every threat linked to a control and a test']]
+].map(([h,items])=>`<div class="panel"><h3>${esc(h)}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* ===================== 12 CHALLENGES ===================== */
+const QS=[
+{n:1,t:'Design a secure, multi-tenant enterprise RAG system',lay:['data','sec','app'],q:['sec','cost','lat','scale'],
+ plain:'Think of a library shared by many companies, where every reader can only ever see their own company\'s shelves, and every answer shows which book it came from.',
+ steps:['Clarify: how many tenants, how much data, how sensitive, which regions, how fresh must answers be.','Ingestion: connectors pull documents, parse and chunk them, scan for malware, PII and hidden instructions, then embed them. Copy each document\'s permissions into its metadata.','Storage: a separate namespace or index per tenant (a separate index or account for large or regulated tenants), encrypted with that tenant\'s key.','Query: identify the user, get their tenant and groups, run hybrid search (vector plus keyword) filtered by tenant and permissions, rerank, and send only the top passages to the model.','Answer with citations; output checks for other tenants\' data; log everything.','Prove it: test with a user who should see nothing, and run evals for groundedness.'],
+ trade:'Index per tenant gives the strongest isolation but costs more and is harder to manage at thousands of tenants. A shared index with namespaces and filters is cheaper, but one filter bug leaks data, so test it hard.',
+ avoid:'Relying on the prompt ("do not show other tenants\' data") instead of filtering before the model sees anything.'},
+{n:2,t:'Implement reliable tool calling with retries and idempotency',lay:['app'],q:['rel','avail'],
+ plain:'If you press "pay" twice because the screen froze, you should still only pay once.',
+ steps:['Validate every tool call against a JSON schema before running it.','Set a timeout on every call.','Retry only errors that are temporary (timeouts, rate limits, 503s), with exponential back-off and jitter. Never retry validation errors.','Give each action an idempotency key (for example conversation id plus step number). The tool stores it, and returns the first result if it sees the key again.','Add a circuit breaker so a failing system is not hammered, and a dead-letter queue plus human escalation when retries run out.','Use an outbox pattern for side effects, and trace every attempt with one correlation id.'],
+ trade:'More retries raise success rates but add latency and cost. Exactly-once delivery is very hard; at-least-once plus idempotency is the practical answer.',
+ avoid:'Retrying a payment or email without an idempotency key.'},
+{n:3,t:'Debug an agent that repeatedly invokes the wrong tool',lay:['model','app','ops'],q:['qual','rel'],
+ plain:'Like a new staff member who keeps grabbing the wrong form because two forms have almost the same name.',
+ steps:['Reproduce it from traces: which inputs, which tool chosen, what the model "thought".','Check the tool definitions: overlapping names or vague descriptions are the usual cause. Too many tools at once is the next.','Check the context: were instructions cut off by a long conversation? Did a tool error send it into a loop? Did tool output contain text that steered it (injection)?','Fix: clear, distinct names; descriptions that say when to use and when not to; fewer tools per step through routing; a few examples; force a tool where the choice is known.','Add guards: loop detection and a step limit.','Build a tool-selection eval set from the failures, and run it before every release.'],
+ trade:'Tighter routing and fewer tools improve accuracy but reduce flexibility. Fine-tuning helps at scale but slows iteration.',
+ avoid:'Only rewriting the system prompt and hoping, without an eval to prove the fix.'},
+{n:4,t:'Reduce inference costs without compromising response quality',lay:['model','ops'],q:['cost','qual','lat'],
+ plain:'Do not send every question to the most expensive expert. Most questions can be answered by a junior colleague, and the same question asked twice does not need to be answered twice.',
+ steps:['Measure first: cost per task, and where the tokens go (system prompt, retrieved text, history, output).','Build an eval set so quality is checked after every change.','Route: a small model for simple and classification steps, a large model only for hard reasoning.','Cache: prompt caching for long fixed instructions, and response caching for repeated questions.','Trim: better retrieval (fewer, better chunks), summarised history, capped output length.','Use batch processing for work that is not urgent; consider fine-tuning or distilling a smaller model, or self-hosting at steady high volume.','Roll out each change with an A/B test against the evals.'],
+ trade:'Smaller models and shorter context are cheaper and faster but can lose quality on hard cases; routing keeps the big model for those.',
+ avoid:'Cutting cost without an eval, then discovering quality dropped from customer complaints.'},
+{n:5,t:'Design an agentic workflow with human approval',lay:['app','sec','biz'],q:['gov','sec','rel'],
+ plain:'The agent prepares the paperwork; a person signs before anything that cannot be undone.',
+ steps:['Sort actions into risk tiers: read only, reversible change, and irreversible, external or financial.','Require approval only for the high tier, so people do not get approval fatigue.','Use a durable workflow engine: the agent pauses, saves its state, and resumes when approved, even hours later.','Show the approver the exact action, the evidence and the agent\'s reasoning, in the tool they already use.','Apply separation of duties for high-value actions, timeouts and escalation to a backup approver.','Log every request and decision; allow rollback where possible.'],
+ trade:'More approvals mean more safety but slower work and rubber-stamping. Risk tiers keep approvals meaningful.',
+ avoid:'An approval screen that shows "Approve action?" without the real recipient, amount or content.'},
+{n:6,t:'Build an evaluation pipeline for LLM-generated responses',lay:['ops','model'],q:['qual','gov'],
+ plain:'Like exam papers with an answer key that you rerun every time you change the recipe, so you know straight away if things got worse.',
+ steps:['Agree with the business what good means: correct, grounded in sources, complete, right tone, safe, task done.','Build a golden dataset from real questions, edge cases and attack prompts, with expected answers or grading rules.','Graders: exact checks where possible, code checks for format, and an LLM judge for open answers, calibrated against human reviewers.','Run it in CI on every prompt, model or tool change, with thresholds that block a release.','In production, sample live traffic, collect user feedback, and watch for drift.','Show it on a dashboard per use case and per model version.'],
+ trade:'LLM judges are cheap and fast but can be biased; human review is accurate but slow. Use humans to calibrate the judge.',
+ avoid:'Judging quality by trying a few prompts by hand before launch.'},
+{n:7,t:'Prevent prompt injection in enterprise AI applications',lay:['sec','app'],q:['sec'],
+ plain:'The model cannot reliably tell instructions from data, so assume it will sometimes be fooled, and make sure a fooled model cannot do much damage.',
+ steps:['Explain the two kinds: direct (typed by the user) and indirect (hidden in emails, web pages, documents or tool results).','Shrink the blast radius: least-privilege tools, on-behalf-of tokens, no secrets in prompts.','Mark untrusted content as data (spotlighting), and strip any delimiters it contains.','Add input classifiers and output checks (DLP, groundedness).','Put allow-lists on tools and network egress, and human approval for risky actions.','Test continuously with red teaming and automated attack suites; monitor guardrail blocks.'],
+ trade:'Stricter filters block more attacks but also more legitimate requests. Architecture controls (least privilege, approvals) give protection without hurting usability.',
+ avoid:'Claiming a better system prompt or a word filter "solves" prompt injection.'},
+{n:8,t:'Debug intermittent failures in streaming API responses',lay:['infra','app','ops'],q:['rel','lat'],
+ plain:'Like a phone call that drops now and then: check the line, the towers and the phones before blaming the person speaking.',
+ steps:['Collect the pattern: when, which clients and regions, what fails (timeouts, cut-off streams, 429s, 5xx), and how often.','Follow one failed request end to end with its trace id.','Usual suspects: load balancer or proxy idle timeouts and buffering (streaming needs buffering off and keep-alive heartbeats), gateway time limits, HTTP/2 versus HTTP/1.1 issues, client code that mishandles partial chunks.','Also check: provider rate limits or errors upstream, and pods being killed mid-stream during scale-in or deploys (add graceful shutdown and connection draining).','Fix: align timeouts across layers, send heartbeats, make clients resume or retry with a request id, handle partial events.','Add synthetic tests that stream from each region and alert on cut-offs.'],
+ trade:'Longer timeouts reduce cut-offs but hold more connections open and cost capacity.',
+ avoid:'Raising every timeout without finding which layer actually drops the connection.'},
+{n:9,t:'Design a scalable enterprise document-processing pipeline',lay:['data','infra','app'],q:['scale','cost','rel'],
+ plain:'A factory line: receive, sort, read, check and file. If one station gets busy, you add workers to that station only.',
+ steps:['Intake from uploads, email and connectors into object storage; scan for malware.','Put an event on a queue for each document.','Stateless workers per stage: OCR and layout, classify, extract fields with an LLM into a fixed schema, validate, redact PII.','Send low-confidence results to a human review queue; their corrections improve the system.','Make each stage idempotent with retries and a dead-letter queue; autoscale each stage on queue depth.','Store results with lineage (which model, prompt and version); use batch APIs for cost; track cost and accuracy per page.'],
+ trade:'Higher accuracy (bigger models, two-pass checks, human review) costs more per page. Real-time processing costs more than overnight batch.',
+ avoid:'One big script that processes documents in sequence and cannot recover from a failure halfway.'},
+{n:10,t:'Investigate a production AI system experiencing latency spikes',lay:['ops','infra','model'],q:['lat','avail'],
+ plain:'Find out where the time is going before you fix anything.',
+ steps:['Define the symptom: time to first token or total time, p95 or p99, which users, since when.','Line it up with events: deploys, traffic peaks, model or prompt changes, provider status.','Break one slow request down with tracing: gateway, guardrails, retrieval, model, tools.','Common causes: provider throttling or queueing, prompts growing longer, cold starts during scale-out, GPU saturation, a slow vector store or tool, retry storms.','Fix the actual cause: stream responses, cache, run tool calls in parallel, provisioned throughput, scale out earlier, tighter timeouts, regional routing.','Set latency SLOs and alerts so you see the next spike before users do.'],
+ trade:'Provisioned capacity gives steady latency but costs money even when idle; on-demand is cheaper but varies.',
+ avoid:'Upgrading to a bigger model or more servers before you know where the delay is.'},
+{n:11,t:'Transform ambiguous customer requirements into a technical solution',lay:['biz'],q:['gov','cost'],
+ plain:'Find the real problem before building anything. "We want an AI chatbot" usually means "our staff waste hours finding answers".',
+ steps:['Ask about outcomes: what changes for the business, and how will we measure it?','Understand users, the current process, the data available and the constraints (regulation, budget, timeline, risk appetite).','Write a one-page problem statement with success criteria, and agree it with the customer.','Map options from simplest to most complex: better search, RAG assistant, workflow automation, autonomous agent. Pick the simplest that meets the goal.','Build a thin slice with real data in days, measure it with evals and real users, and iterate.','Record decisions (architecture decision records) and plan the path to production: security, operations, cost.'],
+ trade:'Moving fast with a prototype builds trust but can skip security and operations thinking; plan both from the start.',
+ avoid:'Building the most impressive agent instead of the simplest thing that solves the problem.'},
+{n:12,t:'Present architectural trade-offs to enterprise stakeholders',lay:['biz'],q:['gov','cost','sec'],
+ plain:'Explain it like choosing a car: price, safety, speed and running cost. Give your recommendation first, then show the options.',
+ steps:['Start with the decision needed and your recommendation, in one sentence (answer first).','Show two or three options in a simple table against the criteria they care about: cost, risk, time to deliver, quality, lock-in.','Explain why you recommend one, and what would change your mind.','Name the risks and how you will reduce them.','Adjust the depth to the audience: the CFO wants cost and benefit, the CISO wants risk and controls, the CIO wants fit and roadmap.','Use one clear diagram and real numbers.'],
+ trade:'Too much detail loses executives; too little loses engineers. Prepare a backup slide for each deep question.',
+ avoid:'Presenting options without a recommendation, or hiding the downsides of the one you prefer.'}];
+const QF=['all',...Object.keys(LAY)];let qf='all';
+$('#qfilter').innerHTML=QF.map(k=>`<button aria-pressed="${k==='all'}" data-q="${k}">${k==='all'?'All layers':LAY[k][0]}</button>`).join('');
+const paintQ=()=>{$('#qs').innerHTML=QS.filter(q=>qf==='all'||q.lay.includes(qf)).map(q=>`<details class="q" id="q${q.n}"><summary><span class="num">${String(q.n).padStart(2,'0')}</span><h3>${esc(q.t)}</h3><span class="tg">${q.lay.map(l=>chip(LAY[l][0],LAY[l][1])).join('')}${q.q.map(x=>chip(QUAL[x],'var(--mut)')).join('')}</span></summary><div class="qb"><div class="plain"><b>In one line:</b> ${esc(q.plain)}</div><h4>How to answer</h4><ol>${q.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="two"><div><b>Trade-off to mention:</b> ${esc(q.trade)}</div><div><b>Mistake to avoid:</b> ${esc(q.avoid)}</div></div></div></details>`).join('');
+ document.querySelectorAll('#qfilter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===qf))};
+document.querySelectorAll('#qfilter button').forEach(b=>b.onclick=()=>{qf=b.dataset.q;paintQ()});
+paintQ();showL('biz');
+const openHash=()=>{const m=location.hash.match(/^#q(\d+)$/);if(m){qf='all';paintQ();const d=document.getElementById('q'+m[1]);if(d){d.open=true;d.scrollIntoView({block:'start'})}}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#q"]');if(a){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));openHash()}});
+openHash();
+</script>
+</body>
+</html>
