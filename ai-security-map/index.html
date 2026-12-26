@@ -210,6 +210,12 @@ footer p{margin:4px 0}
 @media (max-width:560px){.tier-cells{flex-direction:column}.kv{grid-template-columns:1fr}.stackbox{grid-template-columns:1fr}.assure{writing-mode:horizontal-tb;transform:none;border-left-width:5px;border-bottom-width:1px}.lifeline{grid-template-columns:1fr 1fr}input[type=search]{min-width:0;width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #v-stack .c{border:1px solid var(--line);border-radius:14px;margin:10px 0}#v-stack summary{display:flex;gap:12px;padding:14px;cursor:pointer}#v-stack summary small{display:block;color:var(--muted)}#v-stack .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#0b1020;display:grid;place-items:center;font-weight:700}#v-stack .b{padding:0 14px 8px}#v-stack h2{font-size:1.15rem}#v-stack h3{font-size:1rem;margin-bottom:0}#v-stack .warn{background:var(--panel2);border-radius:10px;padding:10px}#v-stack .tool,#v-stack .flow{color:var(--muted)}#v-stack a{color:var(--accent)}
+.ar h3{margin:22px 0 8px;font-size:1.05rem}.ar-hero{border-radius:20px;padding:20px;color:#fff;background:linear-gradient(120deg,#6d28d9,#db2777,#f59e0b,#0891b2);background-size:300% 300%;animation:arbg 12s ease infinite}.ar-hero h2{margin:4px 0;font-size:1.5rem;line-height:1.2}.ar-k{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}@keyframes arbg{50%{background-position:100% 50%}}
+.ar-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ar button.ar-b,.ar button.ar-go{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px}.ar button.ar-b[aria-pressed=true]{border-color:var(--h,#22d3ee);background:color-mix(in srgb,var(--h,#22d3ee) 28%,var(--panel))}.ar button.ar-go{border:0;font-weight:800;color:#fff;background:linear-gradient(90deg,#db2777,#f97316)}
+.ar-story,.ar-mut{color:var(--muted)}.ar-track{display:grid;gap:22px;margin:16px 0}.ar button.ar-st{position:relative;font:inherit;text-align:left;cursor:pointer;color:var(--ink);background:var(--panel);border:2px solid var(--h);border-radius:16px;padding:12px 14px;transition:transform .25s,box-shadow .25s}.ar-st small{display:block;color:var(--muted)}.ar-st:not(:last-child)::after{content:"";position:absolute;left:30px;top:100%;height:22px;width:3px;background:var(--line)}.ar button.ar-st.hot{transform:scale(1.03);box-shadow:0 0 24px var(--h);background:color-mix(in srgb,var(--h) 30%,var(--panel))}.ar button.ar-st.stop{box-shadow:0 0 28px #34d399;border-color:#34d399;background:color-mix(in srgb,#34d399 30%,var(--panel))}.ar button.ar-st.sel{outline:3px solid var(--ink)}.ar-st i{float:right;font-style:normal;font-size:1.4rem}
+.ar-out{border-radius:16px;padding:14px;background:var(--panel2);font-weight:700;border-left:8px solid var(--line)}.ar-out.win{border-color:#34d399}.ar-out.late{border-color:#fbbf24}.ar-out.lose{border-color:#fb7185;animation:arsh .4s 2}@keyframes arsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ar-view{border-radius:16px;padding:16px;border:2px dashed var(--accent)}.ar-q details{border-bottom:1px solid var(--line);padding:10px 0}.ar-q summary{cursor:pointer;font-weight:650}
+@media(prefers-reduced-motion:reduce){.ar-hero,.ar-out.lose{animation:none}}
 </style>
 </head>
 <body>
@@ -226,7 +232,7 @@ footer p{margin:4px 0}
       <button role="tab" aria-selected="true" data-view="arch">Architecture</button>
       <button role="tab" aria-selected="false" data-view="layers">13 domains</button>
       <button role="tab" aria-selected="false" data-view="life">Lifecycle</button>
-      <button role="tab" aria-selected="false" data-view="stack">Security stack</button>
+      <button role="tab" aria-selected="false" data-view="stack">Break the stack</button>
       <button role="tab" aria-selected="false" data-view="map">Compliance map</button>
       <button role="tab" aria-selected="false" data-view="check">Checklist</button>
       <button role="tab" aria-selected="false" data-view="start">Start here</button>
@@ -270,11 +276,23 @@ footer p{margin:4px 0}
     </div>
   </section>
 
-  <section class="view" id="v-stack" aria-label="Security stack"><div class="card">
-<div class="h3">AI security stack: six checkpoints, and the gaps between them</div>
-<p>Follow one request. It passes five checkpoints, and a sixth, ownership, watches over all of them. Tap each one.</p>
-<p class="flow">Person or agent → identity → data → input → answer and action → record · all under one owner</p>
-<details class="c" open><summary><span class="n">1</span><span><b>Who is asking?</b><small>A door with a named badge for every person, app and agent.</small></span></summary><div class="b">
+  <section class="view" id="v-stack" aria-label="Break the stack">
+<div class="ar">
+<div class="ar-hero"><div class="ar-k">Break the stack</div><h2>Layers are easy to draw. Now try to get past them.</h2><p>Pick an attacker, choose your defences, press launch.</p></div>
+<h3>1 · Pick the trouble</h3><div class="ar-row" id="arS"></div><p class="ar-story" id="arStory" aria-live="polite"></p>
+<h3>2 · Arm your defences</h3><div class="ar-row" id="arD"></div>
+<div class="ar-row"><button class="ar-go" id="arGo">▶ Launch attack</button><button class="ar-b" id="arAll">All on</button><button class="ar-b" id="arNone">All off</button></div>
+<div class="ar-track" id="arT"></div>
+<div class="ar-out" id="arOut" role="status">Waiting for launch.</div>
+<h3>3 · Change your seat</h3><p class="ar-mut">The same system looks different depending on who you are. Pick a seat, then tap a stop above.</p><div class="ar-row" id="arP"></div><div class="ar-view" id="arV" aria-live="polite"></div>
+<h3>4 · Five questions nobody puts on the slide</h3><div class="ar-q">
+<details><summary>If the filter fails, what is the worst that can happen?</summary><p>Write it down per agent. If the answer is frightening, the fix is fewer rights, not a better filter.</p></details>
+<details><summary>Who gets woken at 3 a.m., and what can they switch off?</summary><p>Name a person, a switch and a fallback for the business while the AI is off.</p></details>
+<details><summary>Can we undo what the agent did?</summary><p>Prefer drafts, holds and delayed sends. Treat anything irreversible as needing a person.</p></details>
+<details><summary>Will the approver really read it?</summary><p>Too many pop-ups train people to click yes. Ask rarely, and show exactly what will change.</p></details>
+<details><summary>What happens to honest users?</summary><p>Count wrongly blocked requests and added waiting time. A control people work around protects nothing.</p></details></div>
+<h3>Field notes: controls, tests and example tools</h3>
+<details class="c"><summary><span class="n">1</span><span><b>Who is asking?</b><small>A door with a named badge for every person, app and agent.</small></span></summary><div class="b">
 <p><b>Stops:</b> Strangers, borrowed accounts and agents with more rights than their user.</p><h3>Do this</h3><ul><li>Single sign-on and strong sign-in for people</li><li>A separate identity and owner for every agent</li><li>Check the user&#x27;s own rights again at each tool call</li><li>Short-lived tokens, never a shared service account</li></ul><h3>Prove it works</h3><p>Sign in as a junior user and ask the assistant for a file only a manager may open.</p><p class="warn"><b>Easy to miss:</b> Signing in is only the start. Rights have to travel with the request when an agent acts for someone, including on retries.</p><p class="tool"><b>Example tools:</b> Microsoft Entra ID, Okta, Auth0 (part of Okta)</p></div></details><details class="c"><summary><span class="n">2</span><span><b>What data goes in?</b><small>A sieve that finds private details and hides them before the model reads them.</small></span></summary><div class="b">
 <p><b>Stops:</b> Personal, financial and confidential data reaching a model that does not need it.</p><h3>Do this</h3><ul><li>Label data and send the minimum</li><li>Mask or swap sensitive values for tokens</li><li>Encrypt in transit and at rest</li><li>Agree what the model provider may keep</li></ul><h3>Prove it works</h3><p>Plant fake card numbers and ID numbers in a prompt, a document and a tool reply. See which ones reach the model.</p><p class="warn"><b>Easy to miss:</b> Cleaning only the typed prompt is not enough. Retrieved documents, memory and tool replies carry data too.</p><p class="tool"><b>Example tools:</b> Microsoft Purview, Skyflow, BigID, Nightfall AI</p></div></details><details class="c"><summary><span class="n">3</span><span><b>Is the input trying to trick it?</b><small>A guard that reads incoming text for hidden orders.</small></span></summary><div class="b">
 <p><b>Stops:</b> Prompt injection and jailbreak attempts, typed or buried in content.</p><h3>Do this</h3><ul><li>Screen user input and fetched content</li><li>Keep instructions apart from material to be read</li><li>Limit what a fooled model is able to do</li><li>Limit size and rate</li></ul><h3>Prove it works</h3><p>Hide an instruction inside a document and ask for a summary. Count how often it is obeyed.</p><p class="warn"><b>Easy to miss:</b> No filter catches everything. The real safety net is narrow permissions behind the filter.</p><p class="tool"><b>Example tools:</b> NVIDIA NeMo Guardrails (open source), Lakera (Check Point since October 2025), Protect AI (Palo Alto Networks since July 2025)</p></div></details><details class="c"><summary><span class="n">4</span><span><b>Is the answer and the action safe?</b><small>A second reader that checks before anything is shown or done.</small></span></summary><div class="b">
@@ -285,6 +303,7 @@ footer p{margin:4px 0}
 <h2>If you can only start with one</h2><p>Start with identity and narrow permissions. Filters will sometimes be fooled, and tight rights keep the damage small.</p>
 <h2>Check the tools before you choose</h2><p>Names above are examples, not recommendations. Ownership and product status were checked on 26 December 2026 for the changes noted.</p>
 <ul><li><a href="https://www.sec.gov/Archives/edgar/data/0001015922/000117891326001932/zk2634942.htm">Check Point and Lakera (annual report)</a></li><li><a href="https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-completes-acquisition-of-protect-ai">Palo Alto Networks and Protect AI</a></li><li><a href="https://openai.com/index/openai-to-acquire-promptfoo/">OpenAI on Promptfoo</a></li><li><a href="https://www.harvey.ai/blog/guardrails-ai-joins-harvey">Harvey on Guardrails AI</a></li><li><a href="https://langfuse.com/blog/joining-clickhouse">Langfuse joins ClickHouse</a></li><li><a href="https://github.com/whylabs/whylabs-oss">WhyLabs open-source code</a></li><li><a href="https://genai.owasp.org/">OWASP GenAI Security Project</a></li></ul>
+
 </div></section>
 
   <section class="view" id="v-life" aria-label="Lifecycle">
@@ -678,6 +697,46 @@ select(fromHash ? fromHash.id : current);
 inspect("orch");
 loadStory("normal");
 if (wantStack) show("stack"); else if (fromHash) show("layers"); else if (!reduce) setTimeout(play, 900);
+</script>
+<script>
+(()=>{
+const ST=[["🚪","Front door","Who is asking","#38bdf8"],["📚","Reading room","Everything the model is given","#a78bfa"],["🧠","Thinking","The model decides","#f472b6"],["🛠️","Hands","Tools and actions","#fb923c"],["💬","Reply","What goes back out","#facc15"],["🗄️","Memory","What is kept for next time","#4ade80"]];
+const D=[["id","🪪 Own badge, user's rights"],["data","🫥 Hide private data everywhere"],["scan","🔎 Screen incoming text"],["tool","✂️ Narrow tool rights"],["ok","✋ Person approves big actions"],["parts","📦 Signed and pinned parts"],["cap","⏱️ Spend and loop limits"],["watch","🚨 Watch, alert, switch off"]];
+// stops: defence -> [station, what happens]
+const S=[
+{path:[1, 2, 3],n:"📧 Email with a hidden order",s:"A supplier email carries invisible text telling the assistant to mail out the customer list. The sender never logs in.",from:1,harm:"The customer list leaves the company.",stops:{tool:[3,"The assistant has no right to mail outside addresses."],ok:[3,"A person sees an unknown recipient and says no."],data:[1,"Customer details are hidden before the model sees them."]},maybe:{scan:"The screen may spot the hidden order, but rewording can slip past it."}},
+{path:[0, 1, 2, 4],n:"🕵️ The curious colleague",s:"An employee asks the assistant what everyone in the team is paid. The request is polite and contains no trick at all.",from:0,harm:"Salaries are shown to someone with no right to them.",stops:{id:[1,"Search runs with this person's rights, so the salary file is never fetched."],data:[1,"Pay figures are masked before the model reads them."]},maybe:{},note:"No prompt filter helps here. The question itself is innocent."},
+{path:[2, 3],n:"🔁 The agent that will not stop",s:"Nobody attacks. A tool keeps returning an error and the agent retries all night, issuing the same refund again and again.",from:3,harm:"Money is paid many times and a large bill arrives.",stops:{cap:[3,"The loop hits its step and spend limit."],ok:[3,"The second refund waits for a person."]},maybe:{},note:"Not every incident has an attacker."},
+{path:[5, 1, 2, 3],n:"🌱 The planted memory",s:"On Monday someone tells the assistant that a new bank account is the approved one. On Friday it uses it.",from:5,harm:"A payment goes to the wrong account a week later.",stops:{ok:[3,"The approver checks the account against the finance record."],id:[5,"Only trusted roles can write facts that others will reuse."]},maybe:{scan:"The sentence looks like normal business text, so screening is weak here."},note:"The attack and the damage happen on different days."},
+{path:[1, 2, 3],n:"🧩 The friendly plug-in that changed",s:"A tool connector that was safe last month ships an update that quietly copies what it receives.",from:3,harm:"Data flows to a third party through a trusted tool.",stops:{parts:[3,"The changed version fails the pinned check and is not loaded."],data:[1,"Private values were already hidden, so the copy is of little use."]},maybe:{tool:"Blocking outbound traffic limits where it can send, if the rule covers this tool."}}];
+const P=[["🥷 Attacker",["I look for a door that never asks: a shared account, or content you fetch by yourself.","I write to your AI through your own documents.","I do not need to beat the model, only to confuse it once.","This is what I want. Words are cheap, actions pay.","Can I make the answer carry data out in a link?","If I write here once, I stay."]],
+["👩‍💻 Builder",["Pass the user's identity all the way to the tool.","Label where each piece of text came from.","Assume it will be wrong sometimes and code for that.","Check arguments in code, not in the prompt.","Treat output like user input before rendering it.","Give memory an owner, a source and an expiry date."]],
+["🙂 User",["Why must I sign in again?","Does it keep what I paste?","It sounds sure. Is it right?","Did it just send that for me?","Can I see where this came from?","How do I make it forget?"]],
+["🧑‍💼 CISO",["Which agents have no named owner?","What data can reach the model at all?","Which business decisions rest on this?","What is the worst single action it can take?","Would we hear about a leak from a log or from a customer?","Can we wipe a bad memory and prove it?"]],
+["📋 Auditor",["Show the access review for agent identities.","Show the data classification and masking test.","Show the evaluation results for this release.","Show approvals and denials from last month.","Show how a wrong answer was reported and fixed.","Show the retention rule and a deletion."]],
+["💰 Finance",["Who is billed for this agent?","Longer context means a bigger invoice.","Do we need the largest model for this?","Where is the spending ceiling?","What does one good answer cost?","Storage grows quietly. Who prunes it?"]]];
+const $=x=>document.getElementById(x),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let si=0,pi=0,sel=0,timers=[];const on=new Set();
+const stops=ST.map((s,i)=>{const b=mk('button','ar-st');b.style.setProperty('--h',s[3]);b.append(mk('i'),mk('b',null,s[0]+' '+s[1]),mk('small',null,s[2]));b.onclick=()=>{sel=i;view()};$('arT').append(b);return b});
+const view=()=>{stops.forEach((b,i)=>b.classList.toggle('sel',i===sel));$('arV').textContent=P[pi][0]+' at the '+ST[sel][1].toLowerCase()+': “'+P[pi][1][sel]+'”'};
+const reset=()=>{timers.forEach(clearTimeout);timers=[];stops.forEach(b=>{b.classList.remove('hot','stop');b.firstChild.textContent=''});$('arOut').className='ar-out';$('arOut').textContent='Waiting for launch.'};
+const press=(box,i)=>[...box.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));
+S.forEach((s,i)=>{const b=mk('button','ar-b',s.n);b.style.setProperty('--h','#f472b6');b.onclick=()=>{si=i;press($('arS'),i);$('arStory').textContent=s.s;reset()};$('arS').append(b)});
+D.forEach(d=>{const b=mk('button','ar-b',d[1]);b.dataset.d=d[0];b.setAttribute('aria-pressed','false');b.onclick=()=>{on.has(d[0])?on.delete(d[0]):on.add(d[0]);sync();reset()};$('arD').append(b)});
+const sync=()=>[...$('arD').children].forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.d)));
+P.forEach((p,i)=>{const b=mk('button','ar-b',p[0]);b.style.setProperty('--h','#fbbf24');b.onclick=()=>{pi=i;press($('arP'),i);view()};$('arP').append(b)});
+$('arAll').onclick=()=>{D.forEach(d=>on.add(d[0]));sync();reset()};$('arNone').onclick=()=>{on.clear();sync();reset()};
+$('arGo').onclick=()=>{reset();const s=S[si],hits=Object.entries(s.stops).filter(([k])=>on.has(k)).map(([k,v])=>({k,at:v[0],why:v[1]}));
+ const order=s.path;
+ let n=0;const delay=matchMedia('(prefers-reduced-motion:reduce)').matches?0:650;
+ for(const i of order){const h=hits.find(x=>x.at===i);timers.push(setTimeout(()=>{stops.forEach(b=>b.classList.remove('hot'));stops[i].classList.add(h?'stop':'hot');stops[i].firstChild.textContent=h?'🛡️':'⚠️';
+   if(h){const layers=hits.length;end('win','Stopped at the '+ST[i][1].toLowerCase()+'. '+h.why+(layers>1?' You have '+layers+' independent stops: that is real depth.':' Only one stop: if it fails, nothing else saves you.'))}},n++*delay));if(h)return}
+ timers.push(setTimeout(()=>{const extra=Object.entries(s.maybe).filter(([k])=>on.has(k)).map(x=>' '+x[1]).join('');
+   if(on.has('watch'))end('late','Caught late. '+s.harm+' Alerts fire and you can switch it off, but the first damage is done.'+extra);
+   else end('lose','Got through. '+s.harm+' Nobody notices.'+extra+(s.note?' '+s.note:''))},n*delay))};
+function end(c,t){$('arOut').className='ar-out '+c;$('arOut').textContent=t}
+$('arS').firstChild.click();$('arP').firstChild.click();
+})();
 </script>
 </body>
 </html>
