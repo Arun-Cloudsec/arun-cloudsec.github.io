@@ -95,7 +95,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#watch">Video</a><a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#capacity">Speed &amp; capacity</a><a href="#test">Test a website</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#tools">Discovery tools</a><a href="#plan">2-week plan</a><a href="#lead">Ownership &amp; board</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
+ <a href="#watch">Video</a><a href="#why">Why</a><a href="#risk">Your risk</a><a href="#standards">Standards</a><a href="#deadlines">Deadlines</a><a href="#usecases">Use cases</a><a href="#vendors">Cloud &amp; HSM</a><a href="#capacity">Speed &amp; capacity</a><a href="#test">Test a website</a><a href="#lean">Small-team fast lane</a><a href="#flow">End-to-end flow</a><a href="#inventory">Inventory</a><a href="#tools">Discovery tools</a><a href="#plan">2-week plan</a><a href="#lead">Ownership &amp; board</a><a href="#migrate">Migration &amp; risks</a><a href="#library">Library</a><a href="#sources">Sources</a>
 </nav>
 
 <style>
@@ -212,6 +212,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint);color:#0b0b
   <div class="card" style="background:#151515;border-color:#2a2a2a"><b>Hong Kong (HKMA)</b>The Quantum Preparedness Index launched on 27 July 2026 scored the banking sector 2.3 out of 10, and about half the banks surveyed had no formal post-quantum plan. With HKUST, HKMA launched a PQC Toolkit on 2 November 2026, aiming to lift the sector to full readiness by 2030.</div>
   <div class="card" style="background:#151515;border-color:#2a2a2a"><b>United States (NIST IR 8547)</b>The final version, published 27 October 2026, deprecates every quantum-vulnerable public-key algorithm after 2030, including RSA-3072, P-256 and Ed25519, and disallows them after 2035.</div>
   <div class="card" style="background:#151515;border-color:#2a2a2a"><b>UK, EU and US national security</b>NCSC: discovery and plan by 2028, priority migrations by 2031, complete by 2035. EU: start by end of 2026, critical infrastructure by end of 2030. NSA CNSA 2.0: required in new national security acquisitions from 1 January 2027.</div>
+   <div class="card" style="background:#151515;border-color:#2a2a2a"><b>France (ANSSI)</b>Product qualification is to take quantum risk into account from 2027 for the most critical products and 2028 for others. Sensitive systems should be migrated by the end of 2030.</div>
    <div class="card" style="background:#151515;border-color:#2a2a2a"><b>Financial sector and public bodies</b>The G7 Cyber Expert Group has told financial firms to start planning their quantum transition now. In the EU, DORA and NIS2 already expect documented cryptography and key management, so supervisors will look for a post-quantum plan inside that. In the US, the Quantum Computing Cybersecurity Preparedness Act makes federal agencies inventory and migrate their cryptography.</div>
 </div>
 </div></section>
@@ -319,6 +320,135 @@ const run=()=>{const r=v('cr'),h=Math.min(100,Math.max(10,v('ch')));g('o1').text
   <div class="card"><b>X25519 or P-256 only</b>Classical. Update the TLS library (OpenSSL 3.5+, Go 1.24+, current BoringSSL) or the load balancer TLS policy.</div>
   <div class="card"><b>Handshake fails with only the hybrid group</b>Server or a middlebox does not accept it. Normal browsers fall back to classical, so the site works but is not protected.</div>
   <div class="card"><b>Works externally, fails internally</b>A proxy, firewall or inspection device in your path cannot handle the larger handshake. Fix it before enabling PQC broadly.</div>
+ </div>
+</div></section>
+
+<style>
+#lean{background:linear-gradient(135deg,#1b1145 0%,#06343d 55%,#0c3b24 100%);color:#f4f4ff}
+#lean p{color:#d9daf0;max-width:80ch}#lean h3{margin-top:34px}
+.lt-news{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.lt-n{border-radius:14px;padding:14px 16px;color:#0b0b0b;font-size:14px;animation:lt-in .7s both}
+.lt-n b{display:block;font:700 18px "Space Grotesk"}.lt-n a{font-weight:600}
+.lt-n:nth-child(1){background:#b8f5d0}.lt-n:nth-child(2){background:#ffd36e;animation-delay:.12s}.lt-n:nth-child(3){background:#9fd8ff;animation-delay:.24s}.lt-n:nth-child(4){background:#ffb3c7;animation-delay:.36s}
+@keyframes lt-in{from{opacity:0;transform:translateY(16px)}}
+.lt-bar{height:14px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:10px 0}
+.lt-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb3c7,#ffd36e,#b8f5d0);transition:width .45s}
+.lt-moves{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.lt-moves label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;background:#ffffff12;border:1px solid #ffffff2e;border-radius:12px;padding:12px 14px;cursor:pointer}
+.lt-moves label:has(:checked){border-color:#b8f5d0;background:#b8f5d026}
+.lt-moves input{width:20px;height:20px;margin:3px 0 0;accent-color:#2fbf71}
+.lt-traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.lt-traps details{background:#fff;color:#0b0b0b;border-radius:14px;padding:14px 16px;border-top:6px solid #ff7a59;font-size:14px}
+.lt-traps details:nth-child(even){border-top-color:#7c5cff}
+.lt-traps summary{font:700 16px "Space Grotesk";cursor:pointer}
+.lt-traps p{color:#222!important;margin:10px 0 0}
+#lean .filt button{background:transparent;color:#fff;border-color:#ffffff66}
+#lean .filt button[aria-pressed=true],#lean .filt button[aria-selected=true]{background:#fff;color:#0b0b0b}
+.lt-pane pre{background:#05070d;color:#e6f7ee;padding:16px;border-radius:12px}
+.lt-ver{background:#05070d;border-radius:12px;padding:14px 16px;min-height:3.5em;border-left:5px solid #ffd36e}
+.lt-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.lt-two>div{border-radius:14px;padding:16px 20px;color:#0b0b0b}
+.lt-two>div:first-child{background:#b8f5d0}.lt-two>div:last-child{background:#e6dcff}
+.lt-two ul{padding-left:18px;margin:8px 0 0}
+#lean a{color:inherit}
+</style>
+<section class="band" id="lean"><div class="wrap">
+ <h2>Small team? The fast lane for 2027</h2>
+ <p>You do not need a programme office to protect data in transit. A startup or a small IT team can do the first round alongside normal work. Customers in regulated sectors are likely to ask what you have done, so keep the evidence.</p>
+ <div class="lt-news">
+  <div class="lt-n"><b>16 Dec 2026</b>AWS says 90% of its services already offer post-quantum key exchange on public endpoints, and expects the rest by March 2027. <a href="https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/">Source</a></div>
+  <div class="lt-n"><b>16 Dec 2026</b>AWS penetration testing now reports web endpoints that do not accept post-quantum key exchange, as an informational finding. <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-pq-tls-checks/">Source</a></div>
+  <div class="lt-n"><b>21 Dec 2026</b>WhatsApp began adding hybrid post-quantum protection to one-to-one end-to-end encryption. <a href="https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html">Source</a></div>
+  <div class="lt-n"><b>22 Dec 2026</b>Amazon SES email and API endpoints started negotiating hybrid key exchange, with no setting to change. <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/">Source</a></div>
+ </div>
+
+ <h3>Five moves. Tick them off.</h3>
+ <div class="lt-bar" aria-hidden="true"><i id="lt-fill"></i></div>
+ <p id="lt-score" aria-live="polite">0 of 5 done</p>
+ <ul class="lt-moves" id="lt-moves">
+  <li><label><input type="checkbox"><span><b>See it.</b> List every place TLS or SSH starts and ends: CDN, load balancers, API domains, your own servers, outbound calls, mail and file transfer.</span></label></li>
+  <li><label><input type="checkbox"><span><b>Switch it.</b> Turn on the managed post-quantum policies and upgrade SDKs and TLS libraries. Write the policy into your infrastructure code.</span></label></li>
+  <li><label><input type="checkbox"><span><b>Shield the long-lived.</b> Do health, financial, identity, contract and credential flows first. Marketing pages can follow.</span></label></li>
+  <li><label><input type="checkbox"><span><b>Stay swappable.</b> No hand-written algorithm lists, automatic certificate renewal, and as few TLS libraries as you can.</span></label></li>
+  <li><label><input type="checkbox"><span><b>Stop the slip.</b> Add the build check below, so a later change cannot quietly undo the work.</span></label></li>
+ </ul>
+
+ <h3>Is your client new enough? (AWS SDKs and CLI)</h3>
+ <div class="filt" id="lt-run" role="group" aria-label="Choose a runtime"></div>
+ <p class="lt-ver" id="lt-ver" aria-live="polite"></p>
+ <p style="font-size:14px">From the <a href="https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html">AWS SDK reference</a>, checked 29 December 2026. Then confirm on the wire: an upgrade is not proof.</p>
+
+ <h3>Six quiet traps (open each one)</h3>
+ <div class="lt-traps">
+  <details><summary>The console and your code disagree</summary><p>A load balancer listener made in the AWS console gets a post-quantum policy by default. One made with the CLI, CloudFormation or CDK still gets <code>ELBSecurityPolicy-2016-08</code>. Set <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code> yourself. <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">AWS docs</a></p></details>
+  <details><summary>HTTP APIs have no switch</summary><p>API Gateway HTTP APIs are fixed on the TLS_1_2 policy, which you cannot swap for a post-quantum one. Consider a CDN in front, or a REST API with an enhanced policy, and test what you get. <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-ciphers.html">AWS docs</a></p></details>
+  <details><summary>Linux has the library, policy says no</summary><p>OpenSSL 3.5 is not always enough: the system crypto policy must also allow the hybrid groups. On Amazon Linux 2023 (2023.12 or later): <code>sudo update-crypto-policies --set DEFAULT:PQ</code></p></details>
+  <details><summary>The edge is safe, the back is not</summary><p>The visitor-to-CDN connection and the CDN-to-origin connection are two separate handshakes. Test both, plus service-to-service and partner links.</p></details>
+  <details><summary>AI assistants can undo the default</summary><p>In a December 2026 study by OX Security, coding agents asked to harden TLS wrote their own algorithm list and dropped the post-quantum group in 17 of 56 runs. It was one agent, one run per task, from a vendor that sells a fix, but the lesson holds: review hand-written lists. <a href="https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/">Study</a></p></details>
+  <details><summary>Bigger first message, older boxes</summary><p>The hybrid key share makes the first handshake message larger. Some old firewalls and TLS inspection proxies drop it. Test those paths in staging before production.</p></details>
+ </div>
+
+ <h3>Guardrails you can copy</h3>
+ <div class="filt" id="lt-tabs" role="tablist" aria-label="Guardrails"><button role="tab" aria-selected="true">CI gate</button><button role="tab" aria-selected="false">AWS deny rule</button><button role="tab" aria-selected="false">AWS audit</button><button role="tab" aria-selected="false">SSH / SFTP</button><button role="tab" aria-selected="false">Code search</button></div>
+ <div class="lt-pane" id="lt-p1" role="tabpanel"><p><b>Fail the build if a host loses post-quantum key exchange.</b> Run as <code>./pq-gate.sh api.example.com www.example.com:443</code> on a runner with OpenSSL 3.5+. Tested against a hybrid server (pass), a classical-only server (fail) and OpenSSL 3.0 (cannot test). A network error also shows as FAIL.</p><div class="code"><button class="copy" data-c="lt-c1">Copy</button><pre id="lt-c1">#!/usr/bin/env bash
+# Post-quantum key exchange gate. Exit 0 = all pass, 1 = a host failed, 2 = cannot test
+G=X25519MLKEM768
+openssl list -tls-groups 2&gt;/dev/null | grep -q "$G" || { echo "Need OpenSSL 3.5 or newer"; exit 2; }
+[ $# -gt 0 ] || { echo "usage: $0 host[:port] ..."; exit 2; }
+fail=0
+for t in "$@"; do
+  h=${t%%:*}; p=443; [[ $t == *:* ]] &amp;&amp; p=${t##*:}
+  out=$(timeout 15 openssl s_client -connect "$h:$p" -servername "$h" -groups "$G" -brief &lt;/dev/null 2&gt;&amp;1)
+  if grep -q "Negotiated TLS1.3 group: $G" &lt;&lt;&lt;"$out"; then echo "PASS $t"; else echo "FAIL $t"; fail=1; fi
+done
+exit $fail
+</pre></div></div><div class="lt-pane" id="lt-p2" role="tabpanel" hidden><p><b>AWS: stop new classical-only load balancer listeners.</b> A service control policy. HTTP listeners are not affected. It does not apply to the management account, and it will block infrastructure code that relies on the old default, so try it in a test account first.</p><div class="code"><button class="copy" data-c="lt-c2">Copy</button><pre id="lt-c2">{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "OnlyPostQuantumTlsListeners",
+    "Effect": "Deny",
+    "Action": [
+      "elasticloadbalancing:CreateListener",
+      "elasticloadbalancing:ModifyListener"
+    ],
+    "Resource": "*",
+    "Condition": {
+      "ForAnyValue:StringNotLike": {
+        "elasticloadbalancing:SecurityPolicy": "*-PQ-*"
+      }
+    }
+  }]
+}</pre></div></div><div class="lt-pane" id="lt-p3" role="tabpanel" hidden><p><b>AWS: find the listeners you already have.</b> Read-only. Covers Application and Network Load Balancers.</p><div class="code"><button class="copy" data-c="lt-c3">Copy</button><pre id="lt-c3"># A deny rule does not fix listeners that already exist. List them:
+for lb in $(aws elbv2 describe-load-balancers \
+    --query 'LoadBalancers[].LoadBalancerArn' --output text); do
+  aws elbv2 describe-listeners --load-balancer-arn "$lb" \
+    --query 'Listeners[?SslPolicy &amp;&amp; !contains(SslPolicy, `-PQ-`)].[ListenerArn,SslPolicy]' \
+    --output text
+done
+# Runs against one account and region: repeat for each.</pre></div></div><div class="lt-pane" id="lt-p4" role="tabpanel" hidden><p><b>SSH and SFTP: match the setting to your version.</b> On OpenSSH 9.6, naming <code>mlkem768x25519-sha256</code> is rejected with "Bad SSH2 KexAlgorithms" (tested). Many copy-paste examples online will do exactly that.</p><div class="code"><button class="copy" data-c="lt-c4">Copy</button><pre id="lt-c4"># 1. See what YOUR version knows. An unknown name stops sshd loading.
+ssh -Q kex | grep -E 'mlkem|sntrup'
+
+# 2a. OpenSSH 9.9 or newer: prefer post-quantum, keep other defaults
+KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com
+
+# 2b. OpenSSH 9.0 to 9.8 (for example 9.6 on Ubuntu 24.04)
+KexAlgorithms ^sntrup761x25519-sha512@openssh.com
+
+# 3. Test before reloading, and keep one session open
+sudo sshd -t &amp;&amp; sudo systemctl reload ssh      # "sshd" on some distributions
+
+# Later, to REQUIRE post-quantum: remove the ^ once logs show
+# that no client still depends on a classical algorithm.</pre></div></div><div class="lt-pane" id="lt-p5" role="tabpanel" hidden><p><b>Code review: catch hand-written curve lists.</b> A search to run on your repositories, including code written by AI assistants.</p><div class="code"><button class="copy" data-c="lt-c5">Copy</button><pre id="lt-c5"># Find places where someone pinned the key exchange list by hand
+grep -rnE 'ecdhCurve|CurvePreferences|set_groups|set1_groups|ssl_ecdh_curve|SSLOpenSSLConfCmd +(Curves|Groups)|KexAlgorithms' \
+  --exclude-dir={.git,node_modules,vendor} .
+# Each hit needs a reason. If the list has no ML-KEM group,
+# it has probably switched off a safe default.</pre></div></div>
+ <p style="font-size:14px">Managed SFTP on AWS Transfer Family: use security policy <code>TransferSecurityPolicy-2025-03</code> or its FIPS variant. <a href="https://docs.aws.amazon.com/transfer/latest/userguide/post-quantum-security-policies.html">AWS docs</a>. OpenSSH versions: <a href="https://www.openssh.org/pq.html">openssh.org/pq</a>.</p>
+
+ <h3>Do now, or wait?</h3>
+ <div class="lt-two">
+  <div><b>Do now</b><ul><li>Hybrid key exchange for TLS and SSH</li><li>SDK, runtime and OpenSSH upgrades</li><li>Long-life data flows first</li><li>Supplier questions at every renewal</li><li>Trial ML-DSA if you sign firmware for long-lived devices</li></ul></div>
+  <div><b>Can follow (plan, do not rush)</b><ul><li>Public post-quantum certificates: standards are still settling; AWS targets issuing them in ACM by 31 December 2027</li><li>Replacing SSH login keys: authentication cannot be broken after the fact</li><li>Re-encrypting AES-256 data at rest</li><li>ML-KEM-1024-only profiles, unless a customer requires CNSA 2.0</li></ul></div>
  </div>
 </div></section>
 
@@ -573,10 +703,14 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
   <li><a href="https://www.nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38b-preliminary-draft.pdf">NIST SP 1800-38B (draft): cryptographic discovery tools</a></li>
   <li><a href="https://www.digicert.com/pqc-checker">DigiCert: TLS quantum readiness check</a></li>
   <li><a href="https://hackernoon.com/x25519mlkem768-explained-how-the-web-is-preparing-for-quantum-attacks">Testing X25519MLKEM768 with OpenSSL and DevTools</a></li>
-  <li><a href="https://betterstack.com/community/guides/web-servers/post-quantum-tls-clienthello-middleboxes/">Better Stack: PQ TLS and middlebox parsing bugs</a></li>
+  <li><a href="https://builder.aws.com/content/3O6fJQzkC8qsI6pagq5RGKxHA3b/getting-your-startup-ready-for-post-quantum-tls-in-2027">AWS Builder Center, Pierre-Yves Gillier: startup readiness for post-quantum TLS (Dec 2026)</a></li>
+ <li><a href="https://postquantum.com/quantum-policy/france-amf-anssi-pqc-qualification/">PostQuantum.com: ANSSI qualification dates (Dec 2026)</a></li>
+ <li><a href="https://www.openssh.org/pq.html">OpenSSH: post-quantum cryptography</a></li>
+ <li><a href="https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/">OX Security: AI coding agents and classical cryptography (Dec 2026)</a></li>
+ <li><a href="https://betterstack.com/community/guides/web-servers/post-quantum-tls-clienthello-middleboxes/">Better Stack: PQ TLS and middlebox parsing bugs</a></li>
  </ul>
 </div></section>
-<footer><a href="../">← Back to the hub</a> · Arun Ponniah · Cloud &amp; AI Security · Guidance only, checked December 2026. Confirm vendor status before you plan.</footer>
+<footer><a href="../">← Back to the hub</a> · Arun Ponniah · Cloud &amp; AI Security · Guidance only, updated 29 December 2026. Confirm vendor status before you plan.</footer>
 
 <script>
 {
@@ -602,6 +736,7 @@ const T=[
  {n:'NSA CNSA 2.0',m:[[2027,'New NSS buys, Jan 2027'],[2031,'Phase-out end 2030 · mandated 2031',1]]},
  {n:'UK NCSC',m:[[2028,'Discovery & plan'],[2031,'Priority migrations'],[2035,'Complete',1]]},
  {n:'EU roadmap',m:[[2026.9,'Start by end 2026'],[2030.9,'Critical infra',1],[2035,'As much as feasible']]},
+ {n:'ANSSI (France)',m:[[2027,'Qualification rules start'],[2030.9,'Migrate sensitive systems',1]]},
  {n:'HKMA (HK banks)',m:[[2026.5,'QPI 2.3/10 · Toolkit'],[2030,'Full readiness target',1]]}
 ];
 const pos=yr=>Math.min(100,Math.max(0,(yr-2026)/(2035-2026)*100));
@@ -684,6 +819,10 @@ $('rk').innerHTML=R.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r
 
 /* Library: [group 1-4, org, title, desc, url] */
 const LB=[
+ [2,'ANSSI (France)','Post-quantum cryptography FAQ',"France's position on priorities, hybrid schemes and product qualification (in French).",'https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/faq-pqc/'],
+ [3,'AWS','Hybrid post-quantum TLS in AWS SDKs',"Minimum SDK, runtime and CLI versions.",'https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html'],
+ [3,'AWS','Accelerating PQC migration on AWS',"The March 2027 key exchange target and certificate plans.",'https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/'],
+ [1,'OpenSSH','Post-quantum cryptography in OpenSSH',"Which versions offer, default to and warn about key exchange.",'https://www.openssh.org/pq.html'],
  [1,'NIST','FIPS 203: ML-KEM','The key-encapsulation standard (was Kyber). Replaces RSA and ECDH key exchange.','https://csrc.nist.gov/pubs/fips/203/final'],
  [1,'NIST','FIPS 204: ML-DSA','General-purpose post-quantum digital signatures (was Dilithium).','https://csrc.nist.gov/pubs/fips/204/final'],
  [1,'NIST','FIPS 205: SLH-DSA','Stateless hash-based signatures (was SPHINCS+).','https://csrc.nist.gov/pubs/fips/205/final'],
@@ -732,6 +871,22 @@ function lib(){
 }
 ['la','l1','l2','l3','l4'].forEach((id,i)=>$(id).addEventListener('click',()=>{LF=i;lib();}));lib();
 addEventListener('claude:export',e=>e.detail.setRows('#lib',LB.map(r=>({Type:['','Standards','Governments & regulators','Cloud providers','Integrators & vendors'][r[0]],Organisation:r[1],Title:r[2],Summary:r[3],Link:r[4]}))));
+
+/* Small-team fast lane */
+{
+const LM=$('lt-moves'),LK='pqc-lean';
+const boxes=[...LM.querySelectorAll('input')];
+try{JSON.parse(localStorage.getItem(LK)||'[]').forEach((v,i)=>{if(boxes[i])boxes[i].checked=!!v})}catch{}
+function score(){const n=boxes.filter(b=>b.checked).length;$('lt-fill').style.width=n*20+'%';$('lt-score').textContent=n+' of 5 done'+(n===5?'. Now keep it that way.':'');try{localStorage.setItem(LK,JSON.stringify(boxes.map(b=>b.checked)))}catch{}}
+LM.addEventListener('change',score);score();
+const RT=[['Go','1.24 or newer. On by default.'],['Node.js','22.20 (LTS) or 24.9.0 and newer. On by default.'],['Java','SDK v2 2.35.11+ with the AWS CRT HTTP client, or JDK 27+.'],['Python','Needs OpenSSL 3.5+ underneath. python.org Windows and macOS installers: 3.14.6+. On Linux also check the system crypto policy.'],['AWS CLI','Linux: v2.34.54+. macOS: Homebrew install with a current OpenSSL.'],['.NET','Linux: OpenSSL 3.5+. Windows and macOS: .NET 10+ (Windows 11 on Windows).'],['PHP / Ruby','Needs OpenSSL 3.5+ on the operating system.']];
+$('lt-run').innerHTML=RT.map((r,i)=>'<button aria-pressed="'+!i+'">'+r[0]+'</button>').join('');
+const rb=[...$('lt-run').children];
+const pick=i=>{rb.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('lt-ver').textContent=RT[i][0]+': '+RT[i][1]};
+rb.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));pick(0);
+const tb=[...$('lt-tabs').children];
+tb.forEach((b,i)=>b.addEventListener('click',()=>tb.forEach((x,j)=>{x.setAttribute('aria-selected',String(i===j));$('lt-p'+(j+1)).hidden=i!==j})));
+}
 
 /* Discovery tools: [paid, name, licence, sees, use when, watch out, url] */
 const TL=[
