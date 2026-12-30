@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compliance Atlas — Unified Control Mapping</title>
+<meta name="description" content="One map of ISO 27001, ISO 42001, NIST AI RMF, GDPR, the EU AI Act, CBUAE, HKMA, MAS and DORA across 10 shared themes, with a static self-assessment that shows your gaps, evidence to gather and risk level — no data leaves your browser.">
+<link rel="canonical" href="https://arun-cloudsec.github.io/compliance-atlas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compliance Atlas — Unified Control Mapping">
+<meta property="og:description" content="ISO 27001, ISO 42001, NIST AI RMF, GDPR, EU AI Act, CBUAE, HKMA, MAS and DORA, mapped into 10 shared themes. Check what you hold, see the gaps.">
+<meta property="og:url" content="https://arun-cloudsec.github.io/compliance-atlas/">
+<meta name="theme-color" content="#0b0c16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c16'/%3E%3Cpath d='M8 22l5-11 4 7 4-9 3 13' stroke='%238b7cf6' stroke-width='2.4' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfbfe,#0b0c16);--ink:light-dark(#13131c,#edecf7);--mut:light-dark(#53556b,#a3a3bd);
+ --line:light-dark(#dfdff0,#26273d);--card:light-dark(#ffffff,#121325);--zone:light-dark(#f3f2fb,#15162a);
+ --acc:#8b7cf6;--acc2:light-dark(#6d5ef0,#a99bff);
+ --ok:light-dark(#15803d,#4ade80);--warn:light-dark(#b45309,#fbbf24);--bad:light-dark(#b91c1c,#f87171);--okbg:light-dark(#ecfdf3,#0e2417);--warnbg:light-dark(#fffbeb,#2a2008);--badbg:light-dark(#fef2f2,#2a1414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:70px}
+body{font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc2)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:120%;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand .dot{width:11px;height:11px;border-radius:3px;background:var(--acc)}
+.topnav{display:flex;gap:16px;align-items:center;font-size:14px;font-weight:650}
+.topnav a{color:var(--mut);text-decoration:none}
+.topnav a:hover{color:var(--ink)}
+#theme{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:650}
+
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--acc2);font-weight:750;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px;margin-bottom:10px}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1.04;max-width:16ch}
+.lede{margin-top:14px;max-width:62ch;color:var(--mut);font-size:17.5px;line-height:1.55}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:108px}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--acc2)}
+.stat span{font-size:12.5px;color:var(--mut)}
+
+section{padding:40px 0}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--mut);max-width:72ch;margin-bottom:22px;font-size:15.5px;line-height:1.5}
+
+/* framework legend */
+.fwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fwcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;border-top:4px solid var(--k)}
+.fwcard h3{font-size:15.5px;font-weight:750;display:flex;align-items:center;gap:8px}
+.fwcard h3 span.sw{width:10px;height:10px;border-radius:3px;background:var(--k);flex:none}
+.fwcard p{font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.45}
+.fwcard .meta{font-size:12px;color:var(--mut);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.fwcard .meta a{font-weight:650}
+.flag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-top:8px}
+.flag.chg{background:var(--warnbg);color:var(--warn)}
+
+/* self-assessment */
+.assess{background:var(--zone);border:1px solid var(--line);border-radius:16px;padding:26px}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:18px 0 20px}
+.pick{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer}
+.pick input{margin-top:3px;width:16px;height:16px;accent-color:var(--acc)}
+.pick strong{font-size:14px;display:block}
+.pick span{font-size:12.5px;color:var(--mut)}
+.assessbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#run{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:12px 22px;font-weight:750;font-size:15px}
+#run:hover{background:var(--acc2)}
+#clearAll{background:none;border:1px solid var(--line);border-radius:9px;padding:12px 18px;font-weight:650;font-size:14px}
+.note{font-size:12.5px;color:var(--mut)}
+
+/* results */
+#results{margin-top:26px;display:none}
+.resultHead{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;flex:1;min-width:150px}
+.score b{font-size:26px;font-weight:800}
+.score span{display:block;font-size:12.5px;color:var(--mut)}
+
+/* theme cards */
+.themes{display:grid;gap:14px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.theme > button.head{width:100%;text-align:left;background:none;border:0;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.theme .idx{font-weight:800;font-size:13px;color:var(--acc2);background:color-mix(in srgb,var(--acc) 14%,transparent);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.theme .ttl{flex:1}
+.theme .ttl h3{font-size:17px;font-weight:750}
+.theme .ttl p{font-size:13.5px;color:var(--mut);margin-top:2px}
+.pill{font-size:11.5px;font-weight:750;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.chev{font-size:13px;color:var(--mut);transition:transform .15s}
+.theme.open .chev{transform:rotate(90deg)}
+.body{display:none;padding:0 20px 22px;border-top:1px solid var(--line)}
+.theme.open .body{display:block}
+.body h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:16px 0 8px}
+.chipgrid{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12.5px;font-weight:650;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--zone)}
+.chip.have{border-color:var(--ok);color:var(--ok)}
+.chip.gap{border-color:var(--bad);color:var(--bad)}
+table.map{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+table.map th,table.map td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.map th{color:var(--mut);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+table.map tr:last-child td{border-bottom:0}
+ul.ev{margin:4px 0 0 18px;font-size:13.5px;line-height:1.55}
+.xref{margin-top:14px;font-size:13.5px;background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+
+.disclaimer{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:12px;padding:18px 20px;font-size:14px;line-height:1.55;color:var(--ink)}
+.disclaimer b{color:var(--warn)}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut);font-size:13px;line-height:1.6}
+footer a{color:var(--mut)}
+.srclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 20px;margin-top:10px}
+
+@media(max-width:640px){.topnav{display:none}.pickgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topbar">
+  <a class="brand" href="../index.html"><span class="dot"></span>Compliance Atlas</a>
+  <nav class="topnav">
+    <a href="#frameworks">Frameworks</a>
+    <a href="#assess">Self-assessment</a>
+    <a href="#themes">Theme map</a>
+    <a href="../ai-governance/index.html">AI Governance Atlas →</a>
+  </nav>
+  <button id="theme" type="button">🌓 Theme</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker">Unified compliance &amp; control mapping</p>
+  <h1>One map of nine frameworks, ten shared themes.</h1>
+  <p class="lede">ISO/IEC 27001, ISO/IEC 42001, NIST AI RMF, GDPR, the EU AI Act, the UAE Central Bank (CBUAE), HKMA, MAS and the EU's DORA, cross-walked into 10 themes a senior management team can actually read — with evidence to gather, how to validate it, and a static self-assessment that runs entirely in your browser.</p>
+  <div class="stats">
+    <div class="stat"><b>9</b><span>frameworks mapped</span></div>
+    <div class="stat"><b>10</b><span>shared themes</span></div>
+    <div class="stat"><b>0</b><span>API calls — fully static</span></div>
+    <div class="stat"><b id="asof">Dec 2026</b><span>last checked</span></div>
+  </div>
+</div></section>
+
+<section id="frameworks"><div class="wrap">
+  <h2>The nine frameworks</h2>
+  <p class="sub">Theme-level today, not yet a full control-by-control cross-walk. Regulatory text changes — the flags below call out the ones that moved in 2026. Always confirm against the primary source linked on each card before you rely on it.</p>
+  <div class="fwgrid" id="fwgrid"></div>
+</div></section>
+
+<section id="assess"><div class="wrap">
+  <h2>Static self-assessment</h2>
+  <p class="sub">Tick what you currently hold, are certified against, or are formally working toward. Nothing is sent anywhere — this runs as plain JavaScript in this page and the result disappears when you close the tab.</p>
+  <div class="assess">
+    <div class="pickgrid" id="pickgrid"></div>
+    <div class="assessbar">
+      <button id="run" type="button">See my gaps and risk level</button>
+      <button id="clearAll" type="button">Clear all</button>
+      <span class="note">Example: a UAE bank pursuing ISO 42001 would tick CBUAE + ISO 27001, leave the rest unticked, and see exactly which of the 10 themes ISO 42001 still needs covered.</span>
+    </div>
+    <div id="results"></div>
+  </div>
+</div></section>
+
+<section id="themes"><div class="wrap">
+  <h2>The 10-theme control map</h2>
+  <p class="sub">Every framework's structure forced into the same ten buckets. Click a theme to see exactly which clause, article or control family of each framework lands there, what evidence to gather, and how to validate it.</p>
+  <div class="themes" id="themeList"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="disclaimer"><b>Read before you rely on this:</b> this is an informational cross-walk built to help prioritise where to look, not a legal or audit opinion, and it is not exhaustive at control level yet (see "Themes now, controls later" above). Regulatory references above were current when checked in December 2026 — the EU AI Act's high-risk timeline was deferred by the Digital Omnibus (Annex III to 2 Dec 2027, Annex I to 2 Aug 2028) and transparency duties still apply from 2 Aug 2026; MAS's TRM/Cyber Hygiene Notices were renumbered from 644/655 to FSM-N21/FSM-N22 in 2024; CBUAE's Operational Risk Management Regulation took effect 14 Sept 2026, replacing the 2018 standard; HKMA's C-RAF 2.0 and TM-C-1 (Nov 2024) are the current cyber-risk baseline. Verify every clause reference against the primary text before using it in a filing, a board paper or a customer response.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong>Primary sources</strong> — open each before you cite it:</p>
+  <div class="srclist" id="srclist"></div>
+  <p style="margin-top:16px">Part of the <a href="../index.html">AI &amp; Cloud Intelligence Hub</a>. For AI-specific depth (ISO 42001 Annex A control-by-control, NIST AI RMF, the EU AI Act, maturity self-check and board dashboard) see the <a href="../ai-governance/index.html">AI Governance Atlas</a>.</p>
+</div></footer>
+
+<script>
+/* ============================= DATA ============================= */
+const FRAMEWORKS = [
+  { id:"iso27001", name:"ISO/IEC 27001:2022", tag:"ISMS", color:"#4f8ef7",
+    blurb:"General information security management system. 93 controls across 4 themes (Organizational 37, People 8, Physical 14, Technological 34).",
+    link:"https://www.iso.org/standard/27001.html", asOf:"2022 edition" },
+  { id:"iso42001", name:"ISO/IEC 42001:2023", tag:"AIMS", color:"#14b8a6",
+    blurb:"First AI management system standard. Annex SL structure, clauses 4–10, Annex A/C/D for AI-specific risk and sector use.",
+    link:"https://www.iso.org/standard/81230.html", asOf:"2023 edition" },
+  { id:"nistaa", name:"NIST AI RMF 1.0", tag:"Voluntary", color:"#f59e0b",
+    blurb:"Govern · Map · Measure · Manage. Sector-neutral, voluntary. NIST AI 600-1 adds a generative-AI profile (12 GenAI-specific risks).",
+    link:"https://www.nist.gov/itl/ai-risk-management-framework", asOf:"Jan 2023 (600-1: Jul 2024)" },
+  { id:"gdpr", name:"GDPR", tag:"Privacy law", color:"#22c55e",
+    blurb:"EU data-protection regulation. 11 chapters, 99 articles — lawful basis, DPIA, 72-hour breach notice, DPO, cross-border transfers.",
+    link:"https://gdpr-info.eu/", asOf:"In force since 2018" },
+  { id:"euai", name:"EU AI Act", tag:"AI law", color:"#a78bfa",
+    blurb:"Four risk tiers (prohibited / high-risk / limited / minimal). High-risk obligations deferred by the 2026 Digital Omnibus.",
+    link:"https://artificialintelligenceact.eu/", asOf:"Deferral: mid-2026 Omnibus", changed:true },
+  { id:"cbuae", name:"CBUAE (UAE)", tag:"Banking regulator", color:"#fb923c",
+    blurb:"UAE Central Bank. New Operational Risk Management Regulation (ICT/cyber, BCP, outsourcing) in force 14 Sep 2026; Consumer Protection Regulation covers data handling.",
+    link:"https://www.centralbank.ae/en/", asOf:"ORM Reg. since 14 Sep 2026", changed:true },
+  { id:"hkma", name:"HKMA (Hong Kong)", tag:"Banking regulator", color:"#ef4444",
+    blurb:"Supervisory Policy Manual modules TM-G-1/G-2, TM-E-1, TM-C-1, OR-1/OR-2, plus the Cyber Resilience Assessment Framework (C-RAF 2.0).",
+    link:"https://www.hkma.gov.hk/eng/", asOf:"TM-C-1 Nov 2024 · C-RAF 2.0", changed:true },
+  { id:"mas", name:"MAS (Singapore)", tag:"Banking regulator", color:"#06b6d4",
+    blurb:"Notice on Technology Risk Management (FSM-N21) and Notice on Cyber Hygiene (FSM-N22) — binding since May 2024, replacing Notices 644/655.",
+    link:"https://www.mas.gov.sg/regulation/cyber-security", asOf:"FSM-N21/N22 since May 2024", changed:true },
+  { id:"dora", name:"EU DORA", tag:"Operational resilience law", color:"#8b5cf6",
+    blurb:"Five pillars: ICT risk management, incident reporting, resilience testing, third-party risk, information sharing. Applies since 17 Jan 2025.",
+    link:"https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en", asOf:"Applicable since Jan 2025" },
+];
+const FW = Object.fromEntries(FRAMEWORKS.map(f=>[f.id,f]));
+
+/* Each theme: mapping{} holds a short clause/article reference per framework id
+   that applies ("" / omitted = framework doesn't really address this theme). */
+const THEMES = [
+  { id:"gov", name:"Governance & Accountability",
+    blurb:"Policy, board/management-body ownership, roles & responsibilities, risk appetite.",
+    evidence:["Approved information-security / AI policy with a review date","Board or management-body minutes showing risk-appetite sign-off","RACI or org chart naming a security/AI owner"],
+    validate:"Trace one control back to the policy clause that mandates it, and one policy clause forward to an owner who can explain it.",
+    mapping:{ iso27001:"Clause 5 (Leadership); Annex A 5.1–5.4", iso42001:"Clause 5 (Leadership); Annex A 5.2–5.3 (AI policy, roles)", nistaa:"Govern function (1.1–1.7)", gdpr:"Art. 5(2) accountability; Art. 24", euai:"Art. 4a AI literacy; provider/deployer governance duties",
+      cbuae:"Operational Risk Mgmt Regulation (Sep 2026) — board accountability; Corporate Governance Regulations", hkma:"SPM TM-G-1; OR-1 board accountability", mas:"TRM Guidelines — board & senior-management oversight", dora:"Ch. II Art. 5 — ICT governance, management-body accountability" } },
+  { id:"risk", name:"Risk Management & Assessment",
+    blurb:"Identifying, assessing and treating risk on a defined cycle.",
+    evidence:["Risk register with dates and owners","Risk assessment methodology document","Evidence of periodic re-assessment (not a one-off)"],
+    validate:"Pick a risk on the register and confirm its treatment plan is actually implemented, not just logged.",
+    mapping:{ iso27001:"Clause 6.1, 8.2 (risk assessment & treatment)", iso42001:"Clause 6.1.2/6.1.3; Clause 8.2 (AI impact assessment)", nistaa:"Map & Measure functions", gdpr:"Art. 35 DPIA; Art. 24", euai:"Art. 9 — risk management system for high-risk AI",
+      cbuae:"Operational Risk Mgmt Regulation — critical-operations risk identification", hkma:"SPM OR-1 Operational Risk Management", mas:"TRM Guidelines risk-assessment chapter", dora:"Ch. II Art. 6–9 — ICT risk management framework" } },
+  { id:"data", name:"Data Protection & Privacy",
+    blurb:"Lawful basis, minimisation, data quality/provenance for AI, cross-border transfer.",
+    evidence:["Record of Processing Activities (RoPA)","Data classification / handling standard","DPIA for any high-risk processing or AI training data"],
+    validate:"Sample one data flow and confirm its lawful basis and retention period are documented, not assumed.",
+    mapping:{ iso27001:"Annex A 5.34 (privacy/PII), 8.11 (data masking)", iso42001:"Clause 7.2/8.1; Annex A data quality & provenance", nistaa:"Map 1–5 (data-related); GenAI profile privacy risks", gdpr:"Core: Art. 5, 6, 25 (privacy by design), 32, 44–50 (transfers)", euai:"Art. 10 — data & data governance for high-risk AI",
+      cbuae:"Consumer Protection Regulation (Circular 8/2020); 2025 federal data-protection decree-law", hkma:"SPM TM-E-1 — customer data security in e-banking", mas:"Notice on Cyber Hygiene + PDPA cross-reference", dora:"Not a direct pillar — cross-reference GDPR" } },
+  { id:"access", name:"Access Control & Identity",
+    blurb:"Authentication, privileged access, segregation of duties.",
+    evidence:["Privileged-access inventory with last review date","MFA enforcement evidence for admin accounts","Joiner/mover/leaver access-revocation log"],
+    validate:"Pull one privileged account and confirm its access was approved, is still needed, and is logged.",
+    mapping:{ iso27001:"Annex A 5.15–5.18, 8.2–8.5", iso42001:"Annex A (AI system access controls, inherits ISO 27001 where applicable)", nistaa:"Manage 2 (resourcing/access in deployment)", gdpr:"Art. 32 (security incl. access control)", euai:"Art. 14 — human oversight (control over AI decisions)",
+      cbuae:"Cyber Risk & Operational Resilience Framework — IAM control family", hkma:"C-RAF 2.0 identity & access management family", mas:"Cyber Hygiene Notice — measure 1 of 6, administrative accounts", dora:"Ch. II Art. 9 — ICT security policies incl. access control" } },
+  { id:"vendor", name:"Third-Party & Outsourcing Risk",
+    blurb:"Supplier due diligence, contract terms, concentration risk, AI supply chain.",
+    evidence:["Register of ICT/outsourcing third parties with criticality rating","Contract clauses on security, audit rights, exit","Evidence of ongoing supplier monitoring, not just onboarding"],
+    validate:"Check one critical vendor contract for the specific clause that lets you audit or exit it.",
+    mapping:{ iso27001:"Annex A 5.19–5.23 (supplier relationships)", iso42001:"Annex A — AI supply chain, third-party & customer relationships", nistaa:"Map 3 (third-party AI components); Manage 1", gdpr:"Art. 28 — processor obligations", euai:"Provider vs. deployer obligations; GPAI model-provider duties",
+      cbuae:"Outsourcing Regulation for Banks (Circular 14/2021) + Outsourcing Standards", hkma:"SPM SA-2 — third-party dependency management", mas:"Notice 658 (Outsourcing for Banks); Guidelines on Outsourcing", dora:"Ch. V Art. 28–44 — ICT third-party risk, register of information, critical providers" } },
+  { id:"incident", name:"Incident Management & Breach Reporting",
+    blurb:"Detection, response, and the regulator/customer notification clock.",
+    evidence:["Incident response plan with named roles","Log of the last tested tabletop exercise","Breach-notification timeline mapped per regulator"],
+    validate:"Time a mock incident end-to-end against the fastest reporting clock you're subject to (as low as 4 hours for CBUAE).",
+    mapping:{ iso27001:"Annex A 5.24–5.28", iso42001:"Clause 10.1 nonconformity/corrective action (AI incident handling, emerging)", nistaa:"Manage 4 — AI incident response", gdpr:"Art. 33 — 72-hour notice to authority; Art. 34 — notice to data subjects", euai:"Art. 73 — serious-incident reporting for high-risk AI (Annex III timeline deferred)",
+      cbuae:"Operational Risk Mgmt Regulation — fast incident reporting (reported as low as 4 hours)", hkma:"SPM TM-C-1 cyber incident response; C-RAF", mas:"TRM Guidelines incident notification (typically ~1 hour)", dora:"Ch. III Art. 17–23 — ICT incident classification & major-incident reporting" } },
+  { id:"bcp", name:"Business Continuity & Operational Resilience",
+    blurb:"BCP/DR planning, critical-operations mapping, resilience testing.",
+    evidence:["Business impact analysis naming critical operations","DR test results from the last 12 months","RTO/RPO targets per critical system"],
+    validate:"Confirm the last DR test's actual recovery time against the documented RTO — don't take the plan's word for it.",
+    mapping:{ iso27001:"Annex A 5.29–5.30 — ICT readiness for business continuity", iso42001:"Clause 8 operation planning (not a primary focus)", nistaa:"Manage 2 — resourcing/contingency", gdpr:"Art. 32(1)(c) — ability to restore availability", euai:"Art. 15 — accuracy, robustness, cybersecurity (resilience angle)",
+      cbuae:"BCMS per ISO 22301; ORM Reg. critical-operations contingency plans", hkma:"SPM OR-2 Operational Resilience; TM-G-2 Business Continuity Planning", mas:"TRM Guidelines — business continuity chapter", dora:"Ch. IV Art. 24–27 — resilience testing incl. TLPT every 3 years" } },
+  { id:"ai", name:"AI & Model Risk Governance",
+    blurb:"AI-specific lifecycle risk: classification, bias, transparency, human oversight.",
+    evidence:["AI system inventory with risk classification", "Model/impact-assessment records before deployment","Human-oversight mechanism for high-risk use cases"],
+    validate:"For full control-by-control depth on this theme (ISO 42001 Annex A, NIST AI RMF subcategories, EU AI Act Art. 9–15/50/53), use the AI Governance Atlas linked below rather than this summary.",
+    mapping:{ iso27001:"Not AI-specific — general ISMS only", iso42001:"Full subject: Cl. 6.1.2/6.1.3, 8.2–8.4; Annex A", nistaa:"All 4 functions, esp. Measure & Manage; AI 600-1 GenAI profile", gdpr:"Art. 22 — automated decision-making & profiling", euai:"Core subject: Art. 6 classification; Art. 9–15 high-risk; Art. 50 transparency; Art. 53 GPAI",
+      cbuae:"Not yet a dedicated AI regulation — watch the UAE national AI/cloud security policy", hkma:"HKMA Generative AI guidance / AI chatbot guiding principles (consumer protection angle)", mas:"MAS FEAT Principles (Fairness, Ethics, Accountability, Transparency) — Veritas initiative", dora:"Not AI-specific — cross-reference EU AI Act" } },
+  { id:"tech", name:"Technology & Cryptography Controls",
+    blurb:"Encryption, logging, malware defence, secure development, patching.",
+    evidence:["Encryption standard for data at rest and in transit","Patch-cadence SLA and last compliance report","Logging/SIEM coverage map vs. critical assets"],
+    validate:"Confirm encryption-in-transit on one customer-facing endpoint with a live check, not a policy citation.",
+    mapping:{ iso27001:"Annex A Clause 8 — 34 technological controls (crypto 8.24, logging 8.15, malware 8.7…)", iso42001:"Annex A technological controls for AI components", nistaa:"Measure function — technical testing, red-teaming", gdpr:"Art. 32 — encryption/pseudonymisation named explicitly", euai:"Art. 15 — accuracy, robustness, cybersecurity",
+      cbuae:"Cyber Risk & Operational Resilience Framework — cryptography control family", hkma:"C-RAF 2.0 technical control families", mas:"Cyber Hygiene Notice — patching, baseline standards, network security devices", dora:"Ch. II Art. 9 — protection/prevention measures incl. encryption" } },
+  { id:"audit", name:"Audit, Monitoring & Continuous Improvement",
+    blurb:"Internal audit, management review, post-market/ongoing monitoring.",
+    evidence:["Internal audit schedule and last report","Management-review minutes with action items closed out","Post-deployment monitoring log for AI systems"],
+    validate:"Confirm at least one finding from the last internal audit has a closed-out remediation record, not just an open ticket.",
+    mapping:{ iso27001:"Clause 9 (monitoring, internal audit, mgmt review); Clause 10 (improvement)", iso42001:"Clause 9 (performance evaluation, internal audit); Clause 10", nistaa:"Measure 4 (feedback on efficacy); Manage 4", gdpr:"Art. 5(2) demonstrable compliance; Art. 58 supervisory audit powers", euai:"Art. 17 quality management system; Art. 72 post-market monitoring",
+      cbuae:"Annual internal-controls report to Board and CBUAE", hkma:"Ongoing supervisory reviews (TM-C-1 §3.6); C-RAF reassessment cycle", mas:"MAS risk assessment of FIs based on guideline observance", dora:"Ch. IV testing cadence; oversight framework for critical ICT third-party providers" } },
+];
+
+/* ============================= RENDER: legend ============================= */
+document.getElementById("fwgrid").innerHTML = FRAMEWORKS.map(f => `
+  <div class="fwcard" style="--k:${f.color}">
+    <h3><span class="sw"></span>${f.name}</h3>
+    <p>${f.blurb}</p>
+    <div class="meta"><a href="${f.link}" target="_blank" rel="noopener noreferrer">Primary source →</a></div>
+    ${f.changed ? `<span class="flag chg">⚠ changed in 2026 — ${f.asOf}</span>` : `<span class="flag" style="background:var(--zone);color:var(--mut)">${f.asOf}</span>`}
+  </div>`).join("");
+
+document.getElementById("srclist").innerHTML = FRAMEWORKS.map(f => `<a href="${f.link}" target="_blank" rel="noopener noreferrer">${f.name}</a>`).join("");
+
+/* ============================= RENDER: self-assessment picker ============================= */
+document.getElementById("pickgrid").innerHTML = FRAMEWORKS.map(f => `
+  <label class="pick"><input type="checkbox" value="${f.id}"><span><strong>${f.name}</strong><span>${f.tag}</span></span></label>`).join("");
+
+document.getElementById("clearAll").addEventListener("click", () => {
+  document.querySelectorAll('.pick input').forEach(i => i.checked = false);
+  document.getElementById("results").style.display = "none";
+});
+
+function applicableFrameworks(theme){
+  return FRAMEWORKS.filter(f => theme.mapping[f.id] && !/^not /i.test(theme.mapping[f.id]));
+}
+
+document.getElementById("run").addEventListener("click", () => {
+  const held = new Set([...document.querySelectorAll('.pick input:checked')].map(i => i.value));
+  const res = document.getElementById("results");
+  let highGaps = 0, medGaps = 0, lowGaps = 0;
+  const cards = THEMES.map(t => {
+    const applicable = applicableFrameworks(t);
+    const haveCount = applicable.filter(f => held.has(f.id)).length;
+    const pct = applicable.length ? Math.round(100 * haveCount / applicable.length) : 0;
+    let level = "bad", label = "High gap";
+    if(pct >= 70){ level="ok"; label="Low gap"; lowGaps++; }
+    else if(pct >= 35){ level="warn"; label="Medium gap"; medGaps++; }
+    else { highGaps++; }
+    const chips = applicable.map(f => `<span class="chip ${held.has(f.id)?'have':'gap'}">${held.has(f.id)?'✓':'✗'} ${f.name}</span>`).join("");
+    return `<div class="theme" data-id="${t.id}">
+      <button type="button" class="head">
+        <span class="idx">${THEMES.indexOf(t)+1}</span>
+        <span class="ttl"><h3>${t.name}</h3><p>${t.blurb}</p></span>
+        <span class="pill ${level}">${label} · ${pct}%</span>
+        <span class="chev">▸</span>
+      </button>
+      <div class="body">
+        <h4>Coverage from what you ticked</h4>
+        <div class="chipgrid">${chips || '<span class="note">No framework in scope maps to this theme.</span>'}</div>
+        <h4>Evidence to gather</h4>
+        <ul class="ev">${t.evidence.map(e=>`<li>${e}</li>`).join("")}</ul>
+        <h4>How to validate it</h4>
+        <p style="font-size:13.5px">${t.validate}</p>
+      </div>
+    </div>`;
+  }).join("");
+  res.innerHTML = `
+    <div class="resultHead">
+      <div class="score"><b style="color:var(--bad)">${highGaps}</b><span>themes with a high gap</span></div>
+      <div class="score"><b style="color:var(--warn)">${medGaps}</b><span>themes with a medium gap</span></div>
+      <div class="score"><b style="color:var(--ok)">${lowGaps}</b><span>themes well covered</span></div>
+    </div>
+    <div class="themes">${cards}</div>`;
+  res.style.display = "block";
+  res.querySelectorAll(".theme .head").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
+  res.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ============================= RENDER: full theme map ============================= */
+document.getElementById("themeList").innerHTML = THEMES.map((t,i) => `
+  <div class="theme" data-id="${t.id}">
+    <button type="button" class="head">
+      <span class="idx">${i+1}</span>
+      <span class="ttl"><h3>${t.name}</h3><p>${t.blurb}</p></span>
+      <span class="chev">▸</span>
+    </button>
+    <div class="body">
+      <h4>Where each framework addresses this</h4>
+      <table class="map"><tbody>
+        ${FRAMEWORKS.map(f => `<tr><th style="color:${f.color}">${f.name}</th><td>${t.mapping[f.id] || '<span class="note">Not a direct focus area</span>'}</td></tr>`).join("")}
+      </tbody></table>
+      <h4>Evidence to gather</h4>
+      <ul class="ev">${t.evidence.map(e=>`<li>${e}</li>`).join("")}</ul>
+      <h4>How to validate it</h4>
+      <p style="font-size:13.5px">${t.validate}</p>
+      ${t.id === "ai" ? `<div class="xref">For control-by-control AI governance depth — 31 baseline controls, maturity self-check, board dashboard — see the <a href="../ai-governance/index.html">AI Governance Atlas →</a></div>` : ""}
+    </div>
+  </div>`).join("");
+
+document.querySelectorAll("#themeList .head").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
+
+/* ============================= theme toggle ============================= */
+const tbtn = document.getElementById("theme");
+function applyTheme(mode){ document.documentElement.dataset.theme = mode; localStorage.setItem("ca-theme", mode); }
+tbtn.addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(cur);
+});
+try { const saved = localStorage.getItem("ca-theme"); if(saved) applyTheme(saved); } catch(e){}
+</script>
+</body>
+</html>
